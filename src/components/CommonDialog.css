@@ -1,0 +1,99 @@
+/*
+Chinchón
+Copyright (C) 2026 Adrián Romero
+SPDX-License-Identifier: MIT
+*/
+
+html:has(.dialogcommon-modal[open]) {
+    overflow: hidden;
+}
+
+.dialogcommon-modal {
+    --duration: var(--motion-quick);
+
+    box-sizing: border-box;
+    padding: 0;
+    margin: auto;
+    width: 20rem;
+    max-width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    color: var(--text);
+    background-color: var(--bg-light);
+    border: none;
+    box-shadow: 0px 0px 2px 2px hsl(0 0% 20%);
+    border-radius: 15px;
+    overflow: auto;
+    transition:
+        scale var(--duration) var(--motion-out),
+        opacity var(--duration) var(--motion-out),
+        overlay var(--duration) var(--motion-out) allow-discrete,
+        display var(--duration) var(--motion-out) allow-discrete;
+
+    &[open] {
+        --duration: var(--motion-standard);
+        scale: 1;
+        opacity: 1;
+        @starting-style {
+            scale: 0.94;
+            opacity: 0;
+        }
+    }
+    &:not([open]) {
+        pointer-events: none;
+        scale: 0.97;
+        opacity: 0;
+    }
+
+    &::backdrop {
+        background-color: transparent;
+        backdrop-filter: none;
+        transition:
+            background-color var(--duration) var(--motion-out),
+            backdrop-filter var(--duration) var(--motion-out),
+            overlay var(--duration) var(--motion-out) allow-discrete;
+    }
+
+    &[open]::backdrop {
+        background-color: hsl(0 0% 0% /0.5);
+        backdrop-filter: blur(2px);
+        @starting-style {
+            background-color: transparent;
+            backdrop-filter: none;
+        }
+    }
+
+    > .dialogcommon-modal-container {
+        display: grid;
+        gap: 1rem;
+        padding: 1rem;
+    }
+}
+
+.dialogcommon-modal-title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 621px) {
+    .dialogcommon-modal > .dialogcommon-modal-container {
+        padding: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .dialogcommon-modal > .dialogcommon-modal-container {
+        padding: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dialogcommon-modal,
+    .dialogcommon-modal::backdrop {
+        transition: none;
+    }
+}

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#573256" />
+        <title>Acerca de Chinchón</title>
+        <link rel="stylesheet" href="./informacion.css" />
+        <style>
+            .mqtt-notice {
+                background: #fff3d4;
+                border-inline-start: 4px solid #98743c;
+                border-radius: 0.4rem;
+                padding: 1rem;
+            }
+            table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+            td,
+            th {
+                padding: 0.5rem;
+                text-align: left;
+                border-bottom: 1px solid #d5cccb;
+            }
+            code {
+                overflow-wrap: anywhere;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <nav><a href="./">← Volver al juego</a></nav>
+            <h1>Acerca de Chinchón</h1>
+            <p>
+                Chinchón es una versión independiente del juego de cartas
+                tradicional para dos a cinco personas. Se juega desde el
+                navegador y puede instalarse como aplicación. El dispositivo del
+                anfitrión reparte las cartas y aplica las reglas. Un servidor
+                MQTT, también llamado broker, comunica los dispositivos.
+            </p>
+            <p>
+                <a href="#como-jugar">Ir a las reglas del juego</a> ·
+                <a id="creditos" href="./creditos.html">Licencias y créditos</a>
+            </p>
+
+            <h2 id="como-jugar">Cómo jugar</h2>
+            <p>
+                Jugáis de dos a cinco amigos. Cada persona tiene siete cartas y
+                busca formar grupos. Las cartas que quedan sueltas suman puntos
+                en contra. Gana quien consiga un chinchón o quien termine con
+                menos puntos.
+            </p>
+            <h3>Preparad la mesa</h3>
+            <ol>
+                <li>
+                    Abrid el juego en cada móvil. Tocad el perfil para elegir un
+                    alias y un animal.
+                </li>
+                <li>
+                    Tocad el engranaje de la portada para abrir
+                    <strong>Conexión MQTT</strong>. Introducid la misma
+                    dirección MQTT sobre WebSocket en todos los dispositivos y,
+                    si el broker las pide, las credenciales de cada persona.
+                    Pulsad <strong>Aceptar</strong> para guardar los cambios. En
+                    GitHub Pages usad una dirección que empiece por
+                    <code>wss://</code>. Si todavía no tenéis un servidor,
+                    consultad <a href="#elegir-broker">cómo elegir un broker</a>.
+                    El móvil necesita conexión a internet o a la red del
+                    broker.
+                </li>
+                <li>
+                    Elegid un código de partida. Una persona pulsa
+                    <strong>Crear</strong> y las demás escriben el mismo código
+                    y pulsan <strong>Unirme</strong>. Cuando estén todos, el
+                    anfitrión pulsa <strong>Comenzar</strong>. Otros grupos
+                    pueden usar el mismo broker con otro código.
+                </li>
+            </ol>
+            <p>
+                El móvil del anfitrión reparte las cartas y lleva la partida.
+                Mantened la página abierta, en especial en ese móvil. Tras un
+                corte breve de red, dejad la pestaña abierta para que la
+                conexión se recupere. Si alguien sale de la partida o cierra la
+                página del anfitrión, el grupo tendrá que crear otra.
+            </p>
+            <h3>Cuando te toque</h3>
+            <ol>
+                <li>
+                    Roba una carta del mazo boca abajo o toma la visible del
+                    descarte. Ahora tienes ocho.
+                </li>
+                <li>
+                    Toca la carta que quieras dejar. Si robaste del descarte,
+                    elige otra distinta.
+                </li>
+                <li>
+                    Pulsa <strong>Descartar</strong> para pasar el turno, o
+                    <strong>Cerrar ronda</strong> si las siete que conservas
+                    cumplen las condiciones de cierre. Puedes seguir jugando
+                    aunque ya puedas cerrar.
+                </li>
+            </ol>
+            <h3>Qué cartas combinan</h3>
+            <p>
+                Un <strong>trío o cuarteto</strong> reúne tres o cuatro cartas
+                del mismo número. Una <strong>escalera</strong> reúne al menos
+                tres consecutivas del mismo palo. Una carta sólo puede
+                pertenecer a un grupo. Se juega con 40 cartas y sin comodines.
+            </p>
+            <p>
+                El orden es as, 2, 3, 4, 5, 6, 7, sota, caballo y rey. Por
+                ejemplo, <strong>6, 7 y sota de copas</strong> forman escalera.
+                El as siempre va antes del 2.
+            </p>
+            <h3>Cómo cerrar y contar los puntos</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Qué conservas al cerrar</th>
+                        <th>Qué ocurre</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Una escalera de siete</td>
+                        <td>¡Chinchón! Ganas la partida.</td>
+                    </tr>
+                    <tr>
+                        <td>Siete cartas ligadas en dos grupos</td>
+                        <td>Restas 10 puntos.</td>
+                    </tr>
+                    <tr>
+                        <td>Seis ligadas y una suelta del as al 5</td>
+                        <td>Sumas el valor de la suelta.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                Por ejemplo, con tres doses, el 4, 5 y 6 de bastos y un as de
+                oros, puedes cerrar por un punto. Dos sueltas impiden cerrar
+                incluso si suman menos de cinco.
+            </p>
+            <p>
+                Al cierre se muestran las manos. El juego busca la combinación
+                que menos puntos deja a cada rival. Cada cual cuenta sus propias
+                sueltas. El as vale 1, del 2 al 7 vale su número, la sota vale
+                8, el caballo 9 y el rey 10. Un rival con siete ligadas suma
+                cero.
+            </p>
+            <p>
+                Si se agota el mazo, se conserva la carta visible y se baraja el
+                resto del descarte. Si nadie cierra en 80 turnos, todos suman el
+                valor de sus sueltas. El anfitrión abre la siguiente ronda y
+                cambia el jugador que empieza.
+            </p>
+            <p>
+                Cuando alguien alcanza o supera <strong>100 puntos</strong>,
+                gana quien tenga el total más bajo. Si hay empate en el mínimo,
+                la victoria es compartida. Los totales pueden ser negativos.
+            </p>
+            <h2>Instala Chinchón como aplicación</h2>
+            <p>Abre la portada de Chinchón en el navegador de tu dispositivo.</p>
+            <ul>
+                <li>
+                    <strong>Android (Chrome).</strong> Abre el menú y busca
+                    <strong>Instalar</strong> o
+                    <strong>Añadir a pantalla de inicio</strong>.
+                </li>
+                <li>
+                    <strong>iPhone y iPad (Safari).</strong> Pulsa
+                    <strong>Compartir → Añadir a pantalla de inicio</strong>.
+                    Si aparece <strong>Abrir como app web</strong>, actívalo y
+                    pulsa <strong>Añadir</strong>.
+                </li>
+                <li>
+                    <strong>Mac (Safari, macOS Sonoma 14 o posterior).</strong>
+                    Selecciona <strong>Archivo → Añadir al Dock</strong>.
+                </li>
+                <li>
+                    <strong>Windows, Mac y Ubuntu (Chrome).</strong> Pulsa el
+                    icono de instalación de la barra de direcciones si aparece,
+                    o busca <strong>Instalar página como aplicación</strong> en
+                    el menú.
+                </li>
+                <li>
+                    <strong>Windows (Edge).</strong> Pulsa el icono de
+                    instalación de la barra de direcciones si aparece, o
+                    selecciona
+                    <strong>
+                        Más herramientas → Aplicaciones → Instalar este sitio
+                        como una aplicación
+                    </strong>.
+                </li>
+            </ul>
+
+            <h2>Qué funciona sin conexión</h2>
+            <p>
+                Abre Chinchón al menos una vez con conexión desde el icono
+                instalado para que la aplicación guarde sus archivos. Una vez
+                guardados, puedes volver a abrir la portada y consultar esta
+                guía sin conexión a internet.
+            </p>
+            <p>
+                Para crear una sala, unirte o seguir jugando, todos los
+                dispositivos deben poder conectarse al mismo broker MQTT.
+                Podéis jugar sin salida a internet si el broker está en vuestra
+                red local y es accesible para todos. Con la versión de GitHub
+                Pages, ese broker debe tener una dirección <code>wss://</code>
+                con un certificado de confianza. Al recuperar la conexión, la
+                aplicación puede descargar las versiones publicadas en GitHub
+                Pages.
+            </p>
+
+            <h2 id="elegir-broker">Cómo elegir un broker MQTT</h2>
+            <p>
+                Usad un broker propio o gestionado que admita MQTT sobre
+                WebSocket. Para limitar el acceso a vuestras partidas, elegid
+                uno con autenticación y permisos de lectura y escritura
+                restringidos al grupo o a la sala.
+            </p>
+            <p>
+                Para una prueba puntual podéis introducir
+                <code>wss://test.mosquitto.org:8081/mqtt</code> y dejar las
+                credenciales vacías. Mosquitto ofrece este servidor público
+                para pruebas. Su operador pide evitar el abuso, el envío de
+                contenido sensible y depender del servicio para tareas
+                importantes. La conexión puede interrumpirse.
+                <a href="https://test.mosquitto.org/">Información del operador</a>.
+            </p>
+
+            <h2>Privacidad de las partidas</h2>
+            <p class="mqtt-notice">
+                <strong>
+                    En un broker MQTT público, cualquiera con acceso de lectura
+                    puede ver los datos de la partida en tiempo real, incluidas
+                    las manos enviadas a cada invitado.
+                </strong>
+                Quien tenga permiso de escritura también puede enviar mensajes
+                a los temas de la partida. El código de sala identifica la mesa.
+                Una conexión <code>wss://</code> cifra el trayecto hasta el
+                broker. El acceso a los mensajes depende de los permisos
+                configurados en ese servidor.
+            </p>
+            <ul>
+                <li>
+                    Se publican el alias, el número del avatar, un identificador
+                    derivado del código de sala, identificadores aleatorios de
+                    sesión y avisos de conexión. Usa un alias y un código de
+                    sala que no incluyan nombres reales, datos de contacto ni
+                    secretos.
+                </li>
+                <li>
+                    También se publican las jugadas, los turnos, las
+                    puntuaciones, las cartas visibles, la mano de cada invitado
+                    y el recuento al cerrar la ronda. El orden del mazo
+                    pendiente se conserva en el navegador del anfitrión.
+                </li>
+                <li>
+                    Si configuras un usuario y contraseña MQTT, se envían al
+                    broker al conectar para autenticarte y quedan fuera de los
+                    mensajes de partida. El operador del broker puede conocer la
+                    dirección IP desde la que te conectas.
+                </li>
+                <li>
+                    El navegador guarda el perfil, el código de sala y la
+                    dirección del broker. Las credenciales MQTT se conservan
+                    en memoria durante la visita.
+                </li>
+            </ul>
+            <p>
+                En la versión alojada en GitHub Pages, GitHub registra la
+                dirección IP de los visitantes por motivos de seguridad.
+                <a href="https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages">Información de GitHub Pages</a>.
+            </p>
+
+            <a href="./">Volver a Chinchón</a>
+        </main>
+    </body>
+</html>

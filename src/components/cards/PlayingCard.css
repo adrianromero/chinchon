@@ -1,0 +1,23 @@
+/* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+:root {
+    --playing-card-ratio: 50 / 77;
+}
+
+.playing-card {
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--playing-card-ratio);
+    user-select: none;
+    pointer-events: none;
+}
+.playing-card > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.playing-card-index {
+    font:
+        800 36px Grandstander,
+        system-ui,
+        sans-serif;
+}

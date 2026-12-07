@@ -1,0 +1,39 @@
+/*
+Chinchón
+Copyright (C) 2025 Adrián Romero
+SPDX-License-Identifier: MIT
+*/
+
+.stack-container {
+    --toolbar-max-width: 1040px;
+    --screen-gap: 16px;
+    --screen-inset: 12px;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+        env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.stack-layer {
+    min-width: 0;
+    max-width: 1120px;
+    margin-inline: auto;
+}
+
+@media (min-width: 621px) {
+    .stack-container {
+        --screen-gap: 18px;
+        --screen-inset: 20px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .stack-container {
+        --screen-gap: 20px;
+        --screen-inset: 32px;
+    }
+}
+
+@media (max-height: 700px) {
+    .stack-container {
+        --screen-gap: 10px;
+    }
+}

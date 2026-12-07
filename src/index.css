@@ -1,0 +1,117 @@
+/*
+Chinchón
+Copyright (C) 2025 Adrián Romero
+SPDX-License-Identifier: MIT
+*/
+@font-face {
+    font-family: Grandstander;
+    src: url("/fonts/Grandstander-VariableFont_wght.ttf");
+}
+
+@font-face {
+    font-family: Sono;
+    src: url("/fonts/Sono-VariableFont_MONO,wght.ttf");
+}
+
+/* Palette generated thanks to www.iamsajid.com */
+:root {
+    --motion-quick: 150ms;
+    --motion-standard: 240ms;
+    --motion-travel: 360ms;
+    --motion-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+    --bg-dark: hsl(305 6% 90%);
+    --bg: hsl(305 12% 95%);
+    --bg-light: hsl(305 100% 100%);
+    --text: hsl(304 17% 5%);
+    --text-muted: hsl(304 3% 28%);
+    --highlight: hsl(305 100% 100%);
+    --border: hsl(305 2% 51%);
+    --border-muted: hsl(305 3% 62%);
+    --primary: hsl(301 34% 29%);
+    --secondary: hsl(135 59% 21%);
+    --danger: hsl(9 21% 41%);
+    --warning: hsl(52 23% 34%);
+    --success: hsl(147 19% 36%);
+    --info: hsl(218, 48%, 34%);
+    --action: hsl(200 100% 16%);
+
+    --color-gray-100: hsl(305 6% 80%);
+}
+
+body.dark {
+    --bg-dark: hsl(304 14% 1%);
+    --bg: hsl(304 9% 4%);
+    --bg-light: hsl(304 5% 9%);
+    --text: hsl(305 25% 95%);
+    --text-muted: hsl(305 4% 70%);
+    --highlight: hsl(304 3% 39%);
+    --border: hsl(304 3% 28%);
+    --border-muted: hsl(304 5% 18%);
+    --primary: hsl(303 40% 72%);
+    --secondary: hsl(128 34% 64%);
+    --danger: hsl(9 26% 64%);
+    --warning: hsl(52 19% 57%);
+    --success: hsl(146 17% 59%);
+    --info: hsl(217 28% 65%);
+    --action: hsl(194 100% 40%);
+
+    --color-gray-100: hsl(304 14% 21%);
+}
+
+:root {
+    user-select: none;
+    font-family: Grandstander;
+    font-size: 100%;
+}
+
+@media (min-width: 621px) {
+    :root {
+        font-size: 106.25%;
+    }
+}
+
+@media (min-width: 1024px) {
+    :root {
+        font-size: 112.5%;
+    }
+}
+
+@media (display-mode: standalone) {
+    html,
+    body {
+        overscroll-behavior: none;
+    }
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+html,
+body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+
+    -webkit-touch-callout: none;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    touch-action: manipulation;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}

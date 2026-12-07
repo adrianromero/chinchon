@@ -1,0 +1,133 @@
+/*
+Chinchón
+Copyright (C) 2025-2026 Adrián Romero
+SPDX-License-Identifier: MIT
+*/
+
+.chinchoncommons-button {
+    --button-color: var(--primary);
+    --button-padding: 0.65em 1.2em;
+    --button-radius: 20px;
+    --button-size: 44px;
+    --button-font-size: 1rem;
+    --button-font-weight: 400;
+    --button-background: color-mix(
+        in hsl shorter hue,
+        var(--button-color) 90%,
+        #ffffff 10%
+    );
+    --button-hover-background: var(--button-color);
+    --button-active-background: color-mix(
+        in hsl shorter hue,
+        var(--button-color) 60%,
+        #ffffff 40%
+    );
+    --button-ring: color-mix(
+        in hsl shorter hue,
+        var(--button-color) 50%,
+        #ffffff 50%
+    );
+
+    box-sizing: border-box;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--button-size);
+    min-width: var(--button-size);
+    padding: var(--button-padding);
+    color: var(--highlight);
+    background-color: var(--button-background);
+    border: none;
+    border-radius: var(--button-radius);
+    font-family: Grandstander;
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
+    text-align: center;
+    text-decoration: none;
+    touch-action: manipulation;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease-in,
+        box-shadow 150ms ease-in,
+        transform 150ms ease-in;
+}
+
+.chinchoncommons-secondary,
+.chinchoncommons-icon {
+    --button-color: var(--secondary);
+}
+
+.chinchoncommons-icon {
+    --button-padding: 0;
+    --button-radius: 12px;
+    width: var(--button-size);
+    height: var(--button-size);
+    flex-shrink: 0;
+}
+
+.chinchoncommons-icon > svg {
+    width: 1em;
+    height: 1em;
+}
+
+.chinchoncommons-start {
+    --button-padding: 0.75em 1.2em;
+    --button-font-size: 1.2rem;
+    --button-font-weight: 800;
+}
+
+.chinchoncommons-compact {
+    --button-padding: 0.4em 0.75em;
+    --button-size: 36px;
+    --button-font-size: 0.8rem;
+}
+
+.chinchoncommons-user {
+    --button-color: var(--color-gray-100);
+    --button-padding: 0.3em 0.75em;
+}
+
+.chinchoncommons-button:disabled {
+    background-color: color-mix(
+        in hsl shorter hue,
+        var(--border-muted) 60%,
+        #ffffff 40%
+    );
+    color: color-mix(in hsl shorter hue, var(--text-muted) 60%, #ffffff 40%);
+    cursor: default;
+}
+
+@media (hover: hover) {
+    .chinchoncommons-button:hover:not(:disabled) {
+        box-shadow: 0 0 0 5px var(--button-ring);
+        background-color: var(--button-hover-background);
+    }
+}
+
+.chinchoncommons-button:focus-visible {
+    outline: 2px solid var(--button-color);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px var(--button-ring);
+    background-color: var(--button-hover-background);
+}
+
+.chinchoncommons-button:active:not(:disabled) {
+    transform: scale(0.94);
+    background-color: var(--button-active-background);
+}
+
+.chinchoncommons-graphic {
+    --button-padding: 0;
+    --button-radius: 8%;
+    --button-size: 0px;
+    --button-background: transparent;
+    --button-hover-background: transparent;
+    --button-active-background: transparent;
+    color: inherit;
+}
+
+.chinchoncommons-graphic:disabled {
+    color: inherit;
+    background-color: transparent;
+}

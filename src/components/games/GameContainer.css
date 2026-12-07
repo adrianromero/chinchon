@@ -1,0 +1,66 @@
+/*
+Chinchón
+Copyright (C) 2025-2026 Adrián Romero
+SPDX-License-Identifier: MIT
+*/
+
+.gamecont-notice {
+    text-align: center;
+    padding: 0.6rem;
+    background: #ffe6aa;
+    color: #382b10;
+}
+
+.gamecont-screen {
+    --table-inset: 10px;
+    margin-inline: auto;
+    max-width: var(--toolbar-max-width);
+}
+
+.gamecont-notice {
+    margin: 0 var(--table-inset);
+}
+
+.gamecont-notices {
+    display: grid;
+}
+
+.gamecont-notice {
+    grid-area: 1 / 1;
+}
+
+.gamecont-notice-enter {
+    opacity: 0;
+}
+
+.gamecont-notice-enter-to {
+    animation: gamecont-notice-in var(--motion-standard) var(--motion-out) both;
+}
+
+.gamecont-notice-exit-to {
+    animation: gamecont-notice-out var(--motion-quick) ease-in both;
+}
+
+@keyframes gamecont-notice-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes gamecont-notice-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@media (min-width: 621px) {
+    .gamecont-screen {
+        --table-inset: 16px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .gamecont-screen {
+        --table-inset: 26px;
+    }
+}

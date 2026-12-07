@@ -1,0 +1,43 @@
+# Storybook de Chinchón
+
+Ejecuta `npm run storybook` y abre [el catálogo local](http://localhost:6006/). Las historias usan los componentes del juego, el mismo CSS y datos de ejemplo. Puedes cambiar el tamaño de la ventana para revisar los tramos de ancho. Las pantallas de sala y mesa se pueden probar sin un broker MQTT.
+
+| Grupo | Qué revisar |
+| --- | --- |
+| Componentes | [Botones](http://localhost:6006/?path=/story/componentes-botones--primario) con variantes y estados, [campos](http://localhost:6006/?path=/story/componentes-campos--alias), [barra de herramientas](http://localhost:6006/?path=/story/componentes-barra-de-herramientas--con-perfil) y [diálogos](http://localhost:6006/?path=/story/componentes-dialogos--opciones). |
+| Entrada al juego | [Portada](http://localhost:6006/?path=/story/pantallas-portada--normal), [perfil](http://localhost:6006/?path=/story/pantallas-perfil--editar-perfil), [conexión MQTT](http://localhost:6006/?path=/story/pantallas-conexion-mqtt--configuracion) y [sala](http://localhost:6006/?path=/story/pantallas-sala-de-juego--conectando), desde el intento de conexión hasta el inicio o el error. |
+| Partida | [Mesa de juego](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--robar) con robo, descarte, pausa, recuento, fin y reconexión. Las jugadas de la historia se aplican al motor local con una baraja de ejemplo. |
+| Baraja | [Baraja completa](http://localhost:6006/?path=/story/baraja--completa), con las 48 caras y el reverso. |
+
+## Revisar las animaciones
+
+| Historia | Cómo reproducir la transición |
+| --- | --- |
+| [Portada, perfil y opciones](http://localhost:6006/?path=/story/pantallas-navegaci%C3%B3n--portada-perfil-y-opciones) | Abre la edición del perfil o la configuración MQTT desde la portada. Usa **Cancelar** para volver. En el perfil también puedes cambiar de avatar. |
+| [De la sala a la mesa](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--de-la-sala-a-la-mesa) | Pulsa **Comenzar**. Desde las opciones de partida, usa **Salir** para volver a la sala. |
+| [Abrir y cerrar diálogos](http://localhost:6006/?path=/story/componentes-dialogos--abrir-y-cerrar) | Pulsa **Abrir diálogo** y ciérralo con **Continuar**, Escape o un clic en el fondo. |
+| [Cambio de turno](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--cambio-de-turno) y [jugadas propias](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--jugadas-propias) | En **Jugadas propias**, roba del mazo o del descarte. En ambas historias, selecciona una carta y descártala para ver el viaje de la carta y el relevo de turno. |
+| [Jugadas remotas](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--jugadas-remotas) | Usa los botones de simulación para que otro jugador robe y descarte. Las cartas se desplazan entre las pilas y su avatar. |
+| [Ordenar la mano](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--ordenar-la-mano) | Alterna entre ordenar por palo y por número. Puedes seleccionar una carta antes de ordenar y comprobar que sigue marcada. |
+| [Reparto](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--reparto), [cierre y recuento](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--cerrar-y-recontar) y [resultado final](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--resultado-final) | Pulsa **Reiniciar escena** para repetir el reparto o el resultado. En la historia de cierre, selecciona el **3 de bastos**, pulsa **Cerrar ronda** y después **Siguiente ronda**. |
+| [Reponer el mazo](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--reponer-el-mazo) | Roba la última carta y descarta para ver cómo se repone el mazo. |
+| [Reconexión](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--reconectando) | Alterna entre simular la reconexión y recuperarla para ver entrar y salir el aviso. |
+
+Usa **Reiniciar escena** para repetir las jugadas. También puedes activar la preferencia de movimiento reducido del sistema o emularla en el navegador para comparar el resultado.
+
+## Probar las historias
+
+Instala Chromium para Playwright una vez con `npx playwright install chromium`. Ejecuta `npm run test:storybook` para renderizar todas las historias en el navegador y ejecutar sus funciones `play`. Si ya tienes Google Chrome instalado, puedes usar `STORYBOOK_CHROME=1 npm run test:storybook`. El panel de pruebas de Storybook permite ver los resultados y volver a ejecutar las historias en desarrollo.
+
+Las pruebas interactivas comprueban acciones como aceptar con el teclado, validar formularios, empezar una partida, robar y descartar, cerrar la pausa y avanzar de ronda. Las historias sin `play` se comprueban renderizándolas en el navegador.
+
+## Revisar desde un agente o un script
+
+Consulta [el índice JSON local](http://localhost:6006/index.json) para obtener el identificador, nombre y archivo de cada historia. Puedes abrir una historia sin el panel lateral con `iframe.html?id=<id>&viewMode=story`.
+
+```sh
+npm run --silent test:storybook -- stories/Mesa.stories.tsx --reporter=json --outputFile=.vitest/mesa.json
+npm run build-storybook
+```
+
+El primer comando prueba solo las historias de la mesa y guarda los resultados en `.vitest/mesa.json`. La compilación estática guarda el catálogo y su índice en `storybook-static/`. Las pruebas del motor y de la conexión siguen disponibles con `npm test`.

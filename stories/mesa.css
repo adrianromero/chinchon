@@ -1,0 +1,13 @@
+/* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.table-story-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+}
+
+.table-story-controls > button {
+    font-size: 0.85rem;
+}

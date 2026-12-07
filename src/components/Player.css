@@ -1,0 +1,70 @@
+/*
+Chinchón
+Copyright (C) 2026 Adrián Romero
+SPDX-License-Identifier: MIT
+*/
+
+.chinchonplayer-container {
+    --_container-gap: var(--container-gap, 5px);
+    --_container-direction: var(--container-direction, row);
+    --_font-size: var(--font-size, 0.8rem);
+    --_font-weight: var(--font-weight, 800);
+    --_icon-size: var(--icon-size, 40px);
+    --_box-size: var(--box-size, 1px);
+
+    display: flex;
+    flex-direction: var(--_container-direction);
+    align-items: center;
+    justify-content: center;
+    gap: var(--_container-gap);
+    font-family: Grandstander;
+    font-size: var(--_font-size);
+    font-weight: var(--_font-weight);
+    color: var(--text);
+}
+.chinchonplayer-iconcontainer {
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+    background-color: color-mix(
+        in hsl shorter hue,
+        var(--bg-light) 50%,
+        #ffffff 50%
+    );
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px var(--_box-size) var(--_box-size) var(--border);
+    overflow: hidden;
+}
+.chinchonplayer-icon {
+    width: 110%;
+    height: auto;
+    object-fit: contain;
+}
+
+.chinchonplayer-name {
+    display: inline-block;
+    max-width: 7em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chinchonplayer-button {
+    --container-gap: 10px;
+    --container-direction: row-reverse;
+    --font-size: 1.2em;
+    --font-weight: 800;
+    --icon-size: 32px;
+    --box-size: 1px;
+}
+
+.chinchonplayer-big {
+    --container-gap: 10px;
+    --container-direction: column;
+    --font-size: 1.25rem;
+    --font-weight: 800;
+    --icon-size: 96px;
+    --box-size: 2px;
+}

@@ -1,0 +1,32 @@
+/* Copyright (C) 2025-2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.chinchon-lobby {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.chinchon-lobby > :not(.chinchon-toolbar) {
+    --screen-gap: 16px;
+    --screen-inset: 12px;
+    box-sizing: border-box;
+    max-inline-size: 392px;
+    margin-inline: auto;
+}
+.chinchon-lobby-room {
+    margin-block: 0;
+    padding: var(--screen-gap) var(--screen-inset);
+    font-family: Sono, monospace;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+}
+.chinchon-lobby p {
+    margin: var(--screen-gap) var(--screen-inset);
+}
+.chinchonconnect-player {
+    padding: var(--screen-gap);
+    display: flex;
+    justify-content: center;
+}
+.chinchon-lobby-current > .chinchoncommons-status-container {
+    padding-block-start: 0;
+}

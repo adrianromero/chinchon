@@ -1,0 +1,58 @@
+.baraja-gallery {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 1.5rem 1rem 3rem;
+    background: #f2efe9;
+    color: #302830;
+    font-family: Grandstander, system-ui, sans-serif;
+}
+.baraja-gallery > h1,
+.baraja-gallery > section {
+    max-width: 87rem;
+    margin-inline: auto;
+}
+.baraja-gallery h1 {
+    margin-block: 0.4em;
+    font-size: 2rem;
+    color: #53374b;
+}
+.baraja-gallery section + section {
+    margin-top: 1.5rem;
+}
+.baraja-gallery h2 {
+    text-transform: capitalize;
+    margin: 0 0 0.6rem;
+    font-size: 1.2rem;
+}
+.baraja-gallery ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.7rem), 1fr));
+    gap: 0.6rem;
+}
+
+@media (min-width: 621px) {
+    .baraja-gallery {
+        padding-inline: 1.75rem;
+    }
+    .baraja-gallery h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .baraja-gallery {
+        padding-inline: 2.5rem;
+    }
+    .baraja-gallery h1 {
+        font-size: 3rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .baraja-gallery ul {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+}

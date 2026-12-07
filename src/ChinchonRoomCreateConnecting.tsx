@@ -1,0 +1,72 @@
+/*
+Chinchón
+Copyright (C) 2025-2026 Adrián Romero
+SPDX-License-Identifier: MIT
+*/
+
+import RoomLobby from "./components/RoomLobby";
+import { createEffect, onMount, type Component } from "solid-js";
+
+import {
+    useCommConnectGame,
+    useCommGame,
+    useCommPlayer,
+} from "./gamecomm/CommContextHooks";
+import {
+    useAccountContext,
+    type Account,
+} from "./components/gamenames/Account";
+import { useRoomContext } from "./components/gamenames/Room";
+
+type ChinchonRoomCreateConnectingProps = {
+    navigateBack: () => void;
+    route: (page: string) => void;
+};
+const ChinchonRoomCreateConnecting: Component<
+    ChinchonRoomCreateConnectingProps
+> = ({ navigateBack, route }) => {
+    const { status, lastError, startGameRoom, stopRoom, stopGame } =
+        useCommConnectGame();
+
+    const { gamePlayers } = useCommGame();
+    const { networkNotice } = useCommPlayer();
+    const [account] = useAccountContext();
+    const [room] = useRoomContext();
+
+    onMount(() => {
+        startGameRoom(room(), account().name, {
+            name: account().name,
+            avatar: account().avatar,
+        });
+    });
+
+    createEffect(() => {
+        if (status() === "CONNECTED-READY") {
+            route("game");
+        }
+    });
+
+    return (
+        <RoomLobby
+            room={room()}
+            account={account()}
+            status={status()}
+            error={lastError()}
+            onBack={() => {
+                stopGame();
+                navigateBack();
+            }}
+            host={{
+                players: gamePlayers().map(player => ({
+                    id: player.conn,
+                    account: player.metadata as Account,
+                    class: "chinchonplayers-player-fade",
+                })),
+                networkNotice: networkNotice(),
+                onStart: stopRoom,
+            }}
+        />
+    );
+};
+
+export default ChinchonRoomCreateConnecting;

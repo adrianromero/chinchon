@@ -1,0 +1,422 @@
+// Copyright (c) 2026 Adrián Romero
+// SPDX-License-Identifier: MIT
+
+import {
+    createEffect,
+    createMemo,
+    createSignal,
+    Match as Screen,
+    Show,
+    Switch,
+} from "solid-js";
+import type { Meta, StoryObj } from "storybook-solidjs-vite";
+import { expect, fn, waitFor } from "storybook/test";
+import RoomLobby from "../src/components/RoomLobby";
+import ScreenTransition, {
+    changeScreen,
+} from "../src/components/ScreenTransition";
+import Button from "../src/components/Button";
+import ChinchonTable from "../src/components/games/ChinchonTable";
+import { game, type Match } from "../src/components/games/chinchon/engine";
+import { deck } from "../src/components/games/chinchon/hands";
+import {
+    sameCard,
+    type Action,
+    type Card,
+} from "../src/components/games/chinchon/model";
+import { isAction } from "../src/components/games/chinchon/protocol";
+import { CommPlayer, HOST_PLAYER } from "../src/gamecomm/CommContextHooks";
+import "./mesa.css";
+
+type Stage =
+    | "draw"
+    | "stockLow"
+    | "discard"
+    | "other"
+    | "results"
+    | "finished"
+    | "reconnect"
+    | "ended";
+
+const accounts = [
+    { name: "Lola", avatar: 2 },
+    { name: "Trotacartas", avatar: 18 },
+    { name: "Pipirucho", avatar: 21 },
+    { name: "Cascaplumas", avatar: 9 },
+    { name: "Mirlitón", avatar: 32 },
+];
+const closingHand: Card[] = [
+    { suit: "oros", rank: 5 },
+    { suit: "oros", rank: 6 },
+    { suit: "oros", rank: 7 },
+    { suit: "copas", rank: 10 },
+    { suit: "copas", rank: 11 },
+    { suit: "copas", rank: 12 },
+    { suit: "bastos", rank: 2 },
+    { suit: "bastos", rank: 3 },
+];
+const host = {
+    conn: HOST_PLAYER,
+    label: accounts[0].name,
+    metadata: accounts[0],
+};
+
+function applyAction(match: Match, action: Action, conn = HOST_PLAYER) {
+    return game.next(match, {
+        id: "storybook",
+        conn,
+        payload: action,
+    });
+}
+
+function exampleMatch(stage: Stage): Match {
+    const cards = deck();
+    const mixed = cards.map(
+        (_, index) => cards[(index * 13 + 19) % cards.length],
+    );
+    const dealt =
+        stage === "discard"
+            ? [
+                  ...closingHand.slice(0, 7),
+                  ...mixed.filter(
+                      card => !closingHand.some(c => sameCard(c, card)),
+                  ),
+                  closingHand[7],
+              ]
+            : mixed;
+    const initial: Match = {
+        seats: accounts.map((account, index) => ({
+            id: index === 0 ? HOST_PLAYER : "invited-" + index,
+            account,
+            hand: dealt.slice(index * 7, index * 7 + 7),
+            score: stage === "finished" && index === 1 ? 99 : 0,
+        })),
+        stock: dealt.slice(36),
+        pile: [dealt[35]],
+        current: stage === "other" ? 1 : 0,
+        round: 1,
+        turn: stage === "results" || stage === "finished" ? 80 : 1,
+        revision: 0,
+        phase: "draw",
+        forbidden: null,
+        result: null,
+        winners: [],
+    };
+
+    if (stage === "stockLow") {
+        initial.pile.unshift(
+            ...initial.stock.splice(0, initial.stock.length - 1),
+        );
+    }
+
+    if (stage !== "discard" && stage !== "results" && stage !== "finished") {
+        return initial;
+    }
+
+    const drawn = applyAction(initial, {
+        type: "draw",
+        from: "stock",
+        revision: initial.revision,
+    });
+    if (stage === "discard") return drawn;
+
+    return applyAction(drawn, {
+        type: "discard",
+        card: drawn.seats[0].hand.at(-1)!,
+        close: false,
+        revision: drawn.revision,
+    });
+}
+
+function TableExample(props: {
+    stage: Stage;
+    replay?: boolean;
+    remote?: boolean;
+    networkControl?: boolean;
+    navigateAway?: () => void;
+    onBack: () => void;
+    onAction: (action: Action) => void;
+}) {
+    const [match, setMatch] = createSignal(exampleMatch(props.stage));
+    const [visible, setVisible] = createSignal(true);
+    const [scene, setScene] = createSignal(1);
+    const [reconnecting, setReconnecting] = createSignal(
+        props.stage === "reconnect",
+    );
+    const [connected, setConnected] = createSignal(props.stage !== "ended");
+    const reset = () => {
+        setMatch(exampleMatch(props.stage));
+        setConnected(props.stage !== "ended");
+        setVisible(true);
+        setReconnecting(props.stage === "reconnect");
+        setScene(scene => scene + 1);
+    };
+    createEffect(reset);
+    const message = createMemo(() => ({
+        id: "storybook",
+        payload: connected() ? game.message(match(), host) : null,
+    }));
+    const networkNotice = () =>
+        reconnecting() ? "Reconectando con el broker…" : "";
+
+    const remoteAction = (action: Action) =>
+        setMatch(state =>
+            applyAction(state, action, state.seats[state.current].id),
+        );
+    const remoteTurn = () => match().seats[match().current].id !== HOST_PLAYER;
+    const remoteDraw = (from: "stock" | "discard") =>
+        remoteAction({ type: "draw", from, revision: match().revision });
+    const remoteDiscard = () => {
+        const card = match().seats[match().current].hand.find(
+            card => !match().forbidden || !sameCard(card, match().forbidden!),
+        );
+        if (card)
+            remoteAction({
+                type: "discard",
+                card,
+                close: false,
+                revision: match().revision,
+            });
+    };
+
+    return (
+        <Show
+            when={visible()}
+            fallback={<Button onClick={reset}>Volver a la mesa</Button>}
+        >
+            <CommPlayer.Provider
+                value={{
+                    conn: () => (connected() ? HOST_PLAYER : ""),
+                    networkNotice,
+                    playerMessage: message,
+                    playerDispatch: value => {
+                        if (!isAction(value) || networkNotice()) return;
+                        props.onAction(value);
+                        setMatch(state => applyAction(state, value));
+                    },
+                    stopConn: () => setConnected(false),
+                }}
+            >
+                <Show when={props.replay}>
+                    <div class="table-story-controls">
+                        <Button onClick={reset}>Reiniciar escena</Button>
+                        <Show when={props.networkControl}>
+                            <Button
+                                onClick={() => setReconnecting(value => !value)}
+                            >
+                                {reconnecting()
+                                    ? "Recuperar conexión"
+                                    : "Simular reconexión"}
+                            </Button>
+                        </Show>
+                        <Show when={props.remote}>
+                            <Button
+                                disabled={
+                                    !remoteTurn() || match().phase !== "draw"
+                                }
+                                onClick={() => remoteDraw("stock")}
+                            >
+                                Simular robo remoto del mazo
+                            </Button>
+                            <Button
+                                disabled={
+                                    !remoteTurn() ||
+                                    match().phase !== "draw" ||
+                                    !match().pile.length
+                                }
+                                onClick={() => remoteDraw("discard")}
+                            >
+                                Simular robo remoto del descarte
+                            </Button>
+                            <Button
+                                disabled={
+                                    !remoteTurn() || match().phase !== "discard"
+                                }
+                                onClick={remoteDiscard}
+                            >
+                                Simular descarte remoto
+                            </Button>
+                        </Show>
+                    </div>
+                </Show>
+                <Show when={scene()} keyed>
+                    {_scene => (
+                        <ChinchonTable
+                            navigateBack={
+                                props.navigateAway ??
+                                (() => {
+                                    props.onBack();
+                                    setVisible(false);
+                                })
+                            }
+                        />
+                    )}
+                </Show>
+            </CommPlayer.Provider>
+        </Show>
+    );
+}
+
+const meta = {
+    title: "Pantallas/Mesa de juego",
+    component: TableExample,
+    parameters: { layout: "fullscreen" },
+    args: { stage: "draw", onBack: fn(), onAction: fn() },
+} satisfies Meta<typeof TableExample>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Robar: Story = {};
+export const JugadasPropias: Story = { args: { replay: true } };
+export const OrdenarLaMano: Story = {
+    args: { stage: "discard", replay: true },
+};
+export const Descartar: Story = { args: { stage: "discard" } };
+export const CambioDeTurno: Story = {
+    args: { stage: "discard", replay: true },
+};
+export const TurnoDeOtroJugador: Story = { args: { stage: "other" } };
+export const JugadasRemotas: Story = {
+    args: { stage: "other", replay: true, remote: true },
+};
+export const ReponerElMazo: Story = {
+    args: { stage: "stockLow", replay: true },
+};
+export const Reparto: Story = { args: { replay: true } };
+export const CerrarYRecontar: Story = {
+    args: { stage: "discard", replay: true },
+};
+export const Recuento: Story = {
+    args: { stage: "results", replay: true },
+    play: async ({ canvas }) => {
+        const toolbar = canvas
+            .getByRole("button", { name: "Opciones de partida" })
+            .closest("header")!
+            .getBoundingClientRect();
+        const table = canvas.getByRole("main").getBoundingClientRect();
+        await expect(toolbar.left).toBeCloseTo(table.left, 1);
+        await expect(toolbar.right).toBeCloseTo(table.right, 1);
+    },
+};
+export const ResultadoFinal: Story = {
+    args: { stage: "finished", replay: true },
+    play: Recuento.play,
+};
+export const Reconectando: Story = {
+    args: { stage: "reconnect", replay: true, networkControl: true },
+};
+export const PartidaInterrumpida: Story = { args: { stage: "ended" } };
+export const RobarYDescartar: Story = {
+    args: { onAction: fn() },
+    play: async ({ args, canvas, userEvent }) => {
+        await userEvent.click(
+            canvas.getByRole("button", { name: "Robar del mazo" }),
+        );
+        await expect(canvas.getByText(/Elige un descarte/)).toBeVisible();
+        const drawn = canvas.getByRole("button", {
+            description: "Carta nueva del mazo",
+        });
+        await expect(drawn).toHaveClass("table-card-new");
+        await expect(drawn).toBeEnabled();
+        await expect(getComputedStyle(drawn).outlineStyle).toBe("dashed");
+        await userEvent.click(drawn);
+        await userEvent.click(
+            canvas.getByRole("button", { name: "Descartar" }),
+        );
+        await expect(args.onAction).toHaveBeenLastCalledWith(
+            expect.objectContaining({ type: "discard" }),
+        );
+        await expect(canvas.getByText("Turno 2/80")).toBeVisible();
+        await expect(
+            canvas.queryByRole("button", {
+                description: "Carta nueva del mazo",
+            }),
+        ).toBeNull();
+    },
+};
+export const RobarDelDescarte: Story = {
+    play: async ({ canvas, userEvent }) => {
+        await userEvent.click(
+            canvas.getByRole("button", { name: "Robar del descarte" }),
+        );
+        const drawn = canvas.getByRole("button", {
+            description: "Carta robada del descarte",
+        });
+        await expect(drawn).toHaveClass("table-card-forbidden");
+        await expect(drawn).toBeDisabled();
+        await expect(getComputedStyle(drawn).outlineStyle).toBe("dashed");
+    },
+};
+export const SiguienteRonda: Story = {
+    args: { stage: "results", onAction: fn() },
+    play: async ({ args, canvas, userEvent }) => {
+        await userEvent.click(
+            canvas.getByRole("button", { name: "Siguiente ronda" }),
+        );
+        await expect(args.onAction).toHaveBeenCalledWith(
+            expect.objectContaining({ type: "nextRound" }),
+        );
+        await expect(canvas.getByText("Ronda 2")).toBeVisible();
+    },
+};
+export const PausarYContinuar: Story = {
+    play: async ({ canvas, userEvent }) => {
+        await userEvent.click(
+            canvas.getByRole("button", { name: "Opciones de partida" }),
+        );
+        const dialog = await canvas.findByRole("dialog", { name: "Opciones" });
+        await expect(dialog.querySelector("button")).toHaveFocus();
+        await userEvent.click(
+            canvas.getByRole("button", { name: "Continuar" }),
+        );
+        await waitFor(() => expect(canvas.queryByRole("dialog")).toBeNull());
+    },
+};
+
+function LobbyToTable() {
+    type Page = "lobby" | "table" | "outside";
+    const [page, setPage] = createSignal<Page>("lobby");
+    const navigate = (next: Page) => changeScreen(() => setPage(next));
+
+    return (
+        <ScreenTransition>
+            <Switch>
+                <Screen when={page() === "lobby"}>
+                    <RoomLobby
+                        room="MESA-27"
+                        account={accounts[0]}
+                        status="CONNECTED"
+                        error=""
+                        host={{
+                            players: accounts.map((account, index) => ({
+                                id: String(index),
+                                account,
+                            })),
+                            networkNotice: "",
+                            onStart: () => navigate("table"),
+                        }}
+                        onBack={() => navigate("outside")}
+                    />
+                </Screen>
+                <Screen when={page() === "table"}>
+                    <TableExample
+                        stage="draw"
+                        navigateAway={() => navigate("lobby")}
+                        onBack={() => {}}
+                        onAction={() => {}}
+                    />
+                </Screen>
+                <Screen when={page() === "outside"}>
+                    <Button onClick={() => navigate("lobby")}>
+                        Volver a la sala
+                    </Button>
+                </Screen>
+            </Switch>
+        </ScreenTransition>
+    );
+}
+
+export const DeLaSalaALaMesa: Story = {
+    render: () => <LobbyToTable />,
+};

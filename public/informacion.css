@@ -1,0 +1,66 @@
+/* Copyright (c) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+@font-face {
+    font-family: Grandstander;
+    src: url("./fonts/Grandstander-VariableFont_wght.ttf");
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #f7f3ed;
+    color: #262125;
+    font:
+        1.04rem/1.6 system-ui,
+        sans-serif;
+}
+main {
+    max-width: 45rem;
+    margin: auto;
+    padding: 2rem 1.1rem 4rem;
+}
+a {
+    color: #593458;
+}
+h1,
+h2,
+h3 {
+    font-family: Grandstander, system-ui;
+    line-height: 1.2;
+    color: #523051;
+}
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+h2 {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+}
+h3 {
+    font-size: 1.2rem;
+    margin-top: 1.65rem;
+}
+li + li {
+    margin-top: 0.45rem;
+}
+.chinchon-credits {
+    margin-top: 2rem;
+}
+@media (min-width: 621px) {
+    main {
+        padding-inline: 2rem;
+    }
+    h1 {
+        font-size: 3.25rem;
+    }
+}
+@media (min-width: 1024px) {
+    main {
+        padding-inline: 3rem;
+    }
+    h1 {
+        font-size: 4rem;
+    }
+}

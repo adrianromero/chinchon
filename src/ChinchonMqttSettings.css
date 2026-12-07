@@ -1,0 +1,18 @@
+/* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.chinchonmqtt-fields {
+    display: grid;
+    justify-items: center;
+    gap: var(--screen-gap);
+    padding: var(--screen-gap) var(--screen-inset);
+}
+
+.chinchonmqtt-fields h1 {
+    margin: 0;
+    text-align: center;
+}
+
+.chinchonmqtt-fields p {
+    margin: 0;
+    font-size: 0.9rem;
+}

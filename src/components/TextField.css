@@ -1,0 +1,57 @@
+/*
+Chinchón
+Copyright (C) 2025-2026 Adrián Romero
+SPDX-License-Identifier: MIT
+*/
+
+.chinchoncommons-inputcontainer {
+    position: relative;
+    width: min(100%, 20rem);
+}
+
+.chinchoncommons-input {
+    font-family: Grandstander;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    box-sizing: border-box;
+    padding: 1rem 0.6rem 0.25rem;
+    width: 100%;
+    min-height: 3rem;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    background-color: var(--bg-light);
+    transition: all 150ms ease-in;
+}
+
+.chinchoncommons-inputlabel {
+    position: absolute;
+    top: 0.3rem;
+    left: 1rem;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+}
+
+@media (hover: hover) {
+    .chinchoncommons-input:hover {
+        outline: none;
+        border-color: var(--primary);
+    }
+}
+
+.chinchoncommons-input:focus {
+    outline: none;
+    box-shadow: 0px 0px 0px 4px
+        color-mix(in hsl shorter hue, var(--primary) 50%, #ffffff 50%);
+}
+
+.chinchon-field-room {
+    font-family: Sono, monospace;
+    letter-spacing: -0.05em;
+}
+
+.chinchon-field-connection {
+    font-size: 1.125rem;
+    text-align: left;
+}

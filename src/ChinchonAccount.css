@@ -1,0 +1,101 @@
+/*
+Chinchón
+Copyright (C) 2025 Adrián Romero
+SPDX-License-Identifier: MIT
+*/
+
+.chinchonaccount-selectavatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: var(--screen-gap) var(--screen-inset);
+}
+
+.chinchonaccount-avatarcontainer {
+    width: 150px;
+    max-width: 60%;
+    aspect-ratio: 1;
+    background-color: color-mix(
+        in hsl shorter hue,
+        var(--bg-light) 50%,
+        #ffffff 50%
+    );
+    border-radius: 50%;
+    display: grid;
+    grid-template-areas: "stack";
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px 2px 2px var(--border);
+    overflow: hidden;
+}
+.chinchonaccount-avatar {
+    grid-area: stack;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.avatar-transition-next-enter-active,
+.avatar-transition-next-exit-active {
+    transition:
+        opacity var(--motion-standard),
+        transform var(--motion-standard) var(--motion-out);
+}
+.avatar-transition-next-enter,
+.avatar-transition-next-exit-to {
+    opacity: 0;
+    transform: translateX(-100px);
+}
+.avatar-transition-next-enter {
+    transform: translateX(100px);
+}
+
+.avatar-transition-prev-enter-active,
+.avatar-transition-prev-exit-active {
+    transition:
+        opacity var(--motion-standard),
+        transform var(--motion-standard) var(--motion-out);
+}
+.avatar-transition-prev-enter,
+.avatar-transition-prev-exit-to {
+    opacity: 0;
+    transform: translateX(100px);
+}
+.avatar-transition-prev-enter {
+    transform: translateX(-100px);
+}
+
+.chinchonaccount-selectname {
+    padding: var(--screen-gap) var(--screen-inset);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+@media (min-width: 621px) {
+    .chinchonaccount-avatarcontainer {
+        width: 180px;
+    }
+}
+
+@media (max-height: 700px) {
+    .chinchonaccount-avatarcontainer {
+        width: 100px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .avatar-transition-next-enter-active,
+    .avatar-transition-next-exit-active,
+    .avatar-transition-prev-enter-active,
+    .avatar-transition-prev-exit-active {
+        transition: opacity 1ms;
+    }
+
+    .chinchonaccount-avatar {
+        transform: none;
+    }
+}

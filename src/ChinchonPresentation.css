@@ -1,0 +1,107 @@
+/* Copyright (C) 2025-2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.chinchongame-home {
+    --screen-gap: 16px;
+    --screen-inset: 12px;
+    box-sizing: border-box;
+    min-height: calc(
+        100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+    );
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(min-content, 1fr) auto minmax(0, 1fr) auto;
+    row-gap: var(--screen-gap);
+    align-items: center;
+    justify-items: center;
+    padding: 0 var(--screen-inset) var(--screen-gap);
+}
+.chinchongame-home > .chinchon-toolbar {
+    justify-self: stretch;
+    margin-inline: calc(-1 * var(--screen-inset));
+}
+.chinchongame-home .chinchoncommons-user {
+    max-width: 100%;
+}
+.chinchongame-home .chinchonplayer-iconcontainer {
+    flex-shrink: 0;
+}
+.chinchongame-artwork {
+    align-self: end;
+    width: min(100%, 300px);
+}
+.chinchongame-fan {
+    position: relative;
+    aspect-ratio: 2 / 1;
+}
+.chinchongame-fan-card {
+    position: absolute;
+    bottom: 0;
+    left: calc(37% + var(--fan-offset) * 4.3%);
+    width: 26%;
+    transform: rotate(calc(var(--fan-offset) * 10deg));
+    transform-origin: center bottom;
+    filter: drop-shadow(0 1px 2px rgb(46 31 16 / 25%));
+}
+.chinchongame-title {
+    position: relative;
+    width: 93%;
+    margin: -4% auto 0;
+    animation: chinchongame-title-rubber-band 3.4s ease-in-out infinite;
+}
+.chinchongame-title img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@keyframes chinchongame-title-rubber-band {
+    from,
+    86%,
+    to {
+        scale: 1;
+    }
+    28% {
+        scale: 1.06 0.95;
+    }
+    40% {
+        scale: 0.96 1.04;
+    }
+    53% {
+        scale: 1.025 0.98;
+    }
+    65% {
+        scale: 0.99 1.01;
+    }
+    76% {
+        scale: 1.005 0.995;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chinchongame-title {
+        animation: none;
+    }
+}
+.chinchongame-controls {
+    display: grid;
+    justify-items: stretch;
+    gap: var(--screen-gap);
+    width: min(100%, 368px);
+}
+.chinchongame-roomform {
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+    text-align: center;
+}
+.chinchongame-roomform .chinchoncommons-inputcontainer {
+    width: 100%;
+}
+.chinchongame-gamebuttons {
+    display: grid;
+    gap: 8px;
+}
+.chinchongame-home > .chinchon-credits {
+    grid-row: -2 / -1;
+    justify-self: stretch;
+}

@@ -1,0 +1,289 @@
+// Copyright (c) 2026 Adrián Romero
+// SPDX-License-Identifier: MIT
+
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { render } from "solid-js/web";
+import Client from "../src/gamecomm/ComClientProvider";
+import Host from "../src/gamecomm/CommGameProvider";
+import {
+    useCommConnectClient,
+    useCommConnectGame,
+    useCommGame,
+    useCommPlayer,
+} from "../src/gamecomm/CommContextHooks";
+import type { openLink, Packet } from "../src/gamecomm/mqttRoom";
+
+const { sockets } = vi.hoisted(() => ({
+    sockets: [] as {
+        room: string;
+        id: string;
+        paths: string[];
+        active: boolean;
+        events: Parameters<typeof openLink>[5];
+        send: (path: string, packet: Packet) => void;
+    }[],
+}));
+vi.mock("../src/gamecomm/mqttRoom", async importOriginal => {
+    const actual =
+        await importOriginal<typeof import("../src/gamecomm/mqttRoom")>();
+    const open: typeof openLink = (
+        room,
+        id,
+        paths,
+        _willPath,
+        _will,
+        events,
+    ) => {
+        const socket = {
+            room,
+            id,
+            paths,
+            active: true,
+            events,
+            send(path: string, packet: Packet) {
+                for (const other of sockets) {
+                    if (
+                        other.room === room &&
+                        other.active &&
+                        other.paths.some(
+                            filter =>
+                                filter === path ||
+                                (filter === "from/+" &&
+                                    /^from\/[^/]+$/.test(path)),
+                        )
+                    )
+                        other.events.message(path, packet);
+                }
+            },
+        };
+        sockets.push(socket);
+        return {
+            send: socket.send,
+            ready: () => socket.active,
+            close: () => {
+                socket.active = false;
+            },
+        };
+    };
+    return { ...actual, openLink: open };
+});
+const account = { name: "Lola", avatar: 1 };
+const cleanups: (() => void)[] = [];
+function host(room = "MESA") {
+    let host!: ReturnType<typeof useCommConnectGame>,
+        game!: ReturnType<typeof useCommGame>,
+        player!: ReturnType<typeof useCommPlayer>;
+    const Probe = () => {
+        host = useCommConnectGame();
+        game = useCommGame();
+        player = useCommPlayer();
+        return null;
+    };
+    cleanups.push(
+        render(
+            () => (
+                <Host validateAction={p => p === "robar"}>
+                    <Probe />
+                </Host>
+            ),
+            document.createElement("div"),
+        ),
+    );
+    host.startGameRoom(room, account.name, account);
+    const socket = sockets.at(-1)!;
+    socket.events.online();
+    vi.advanceTimersByTime(1200);
+    return { host, game, player, socket };
+}
+function guest(room = "MESA") {
+    let client!: ReturnType<typeof useCommConnectClient>,
+        player!: ReturnType<typeof useCommPlayer>;
+    const Probe = () => {
+        client = useCommConnectClient();
+        player = useCommPlayer();
+        return null;
+    };
+    cleanups.push(
+        render(
+            () => (
+                <Client
+                    validateAction={p => p === "robar"}
+                    parseMessage={p => (typeof p === "string" ? p : null)}
+                >
+                    <Probe />
+                </Client>
+            ),
+            document.createElement("div"),
+        ),
+    );
+    client.connectRoom(room, account.name, account);
+    const socket = sockets.at(-1)!;
+    socket.events.online();
+    return { client, player, socket };
+}
+beforeEach(() => {
+    vi.useFakeTimers();
+});
+afterEach(() => {
+    while (cleanups.length) cleanups.pop()!();
+    sockets.length = 0;
+    vi.useRealTimers();
+});
+
+it("separa dos salas, respeta aforo y empieza con al menos dos participantes", () => {
+    const a = host("A"),
+        b = host("B");
+    a.host.stopRoom();
+    expect(a.host.status()).toBe("CONNECTED");
+    const alice = guest("A"),
+        bob = guest("B");
+    expect(a.game.gamePlayers().map(p => p.conn)).toEqual([
+        "master-connection",
+        alice.player.conn(),
+    ]);
+    expect(b.game.gamePlayers().map(p => p.conn)).toEqual([
+        "master-connection",
+        bob.player.conn(),
+    ]);
+    guest("A");
+    guest("A");
+    guest("A");
+    expect(guest("A").client.lastError()).toBe("room-full");
+    a.host.stopRoom();
+    expect(a.host.status()).toBe("CONNECTED-READY");
+    a.game.gameDispatch(alice.player.conn(), "vista de Alicia");
+    expect(alice.player.playerMessage().payload).toBe("vista de Alicia");
+    expect(bob.player.playerMessage().payload).toBe(null);
+    expect(guest("A").client.lastError()).toBe("room-full");
+});
+it("detecta anfitrión previo y sala inexistente", () => {
+    const first = host();
+    expect(host().host.lastError()).toBe("unavailable-id");
+    expect(first.host.status()).toBe("CONNECTED");
+    const other = guest("OTRA");
+    vi.advanceTimersByTime(20_001);
+    expect(other.client.lastError()).toBe("connection-timeout");
+});
+it("ignora sondeos con identificadores que no genera el juego", () => {
+    const h = host();
+    const g = guest();
+    const candidate = crypto.randomUUID();
+    g.socket.paths.push("to/" + candidate);
+    const message = vi.spyOn(g.socket.events, "message");
+
+    h.socket.events.message("host", {
+        type: "claim",
+        epoch: candidate,
+        claimId: { note: "dato local" },
+    });
+
+    expect(message).not.toHaveBeenCalled();
+});
+it("rechaza comandos duplicados, inválidos o asociados a una revisión obsoleta", () => {
+    const h = host(),
+        g = guest();
+    h.host.stopRoom();
+    h.game.gameDispatch(g.player.conn(), "vista1");
+    g.player.playerDispatch("robar");
+    const accepted = h.game.gameMessage();
+    expect(accepted.payload).toBe("robar");
+    expect(accepted.conn).toBe(g.player.conn());
+    const from = "from/" + g.player.conn(),
+        args = {
+            type: "action",
+            epoch: h.socket.id,
+            revision: 1,
+            sequence: 1,
+            action: "robar",
+        };
+    g.socket.send(from, args);
+    expect(h.game.gameMessage()).toBe(accepted);
+    h.game.gameDispatch(g.player.conn(), "vista2");
+    g.socket.send(from, { ...args, sequence: 2 });
+    g.socket.send(from, {
+        ...args,
+        sequence: 3,
+        revision: 2,
+        action: "inventada",
+    });
+    expect(h.game.gameMessage()).toBe(accepted);
+});
+it("recupera la vista tras reconectar sin volver a inicializar la partida", () => {
+    const h = host(),
+        g = guest();
+    h.host.stopRoom();
+    const start = h.game.gameMessage();
+    h.game.gameDispatch(g.player.conn(), "mano1");
+    g.socket.active = false;
+    g.socket.events.offline();
+    h.socket.events.message("from/" + g.player.conn(), { type: "offline" });
+    h.game.gameDispatch(g.player.conn(), "mano2");
+    expect(g.player.playerMessage().payload).toBe("mano1");
+    expect(h.player.networkNotice()).toContain("Lola");
+    g.socket.active = true;
+    g.socket.events.online();
+    expect(g.player.playerMessage().payload).toBe("mano2");
+    expect(h.player.networkNotice()).toBe("");
+    expect(h.game.gameMessage()).toBe(start);
+    expect(g.client.status()).toBe("CONNECTED-READY");
+});
+it("descarta vistas mal formadas y paquetes de una sesión anterior", () => {
+    const h = host(),
+        g = guest();
+    h.host.stopRoom();
+    h.game.gameDispatch(g.player.conn(), { invalid: true });
+    expect(g.client.status()).toBe("CONNECTED");
+    g.socket.events.message("to/" + g.player.conn(), {
+        epoch: crypto.randomUUID(),
+        type: "view",
+        view: "otra",
+        revision: 2,
+    });
+    expect(g.player.playerMessage().payload).toBe(null);
+});
+it("libera plazas en el vestíbulo y comunica la salida explícita durante el juego", () => {
+    const h = host(),
+        first = guest();
+    first.client.disconnect();
+    expect(h.game.gamePlayers()).toHaveLength(1);
+    const g = guest(),
+        observer = guest();
+    h.host.stopRoom();
+    h.game.gameDispatch(g.player.conn(), "mano");
+    g.client.disconnect();
+    expect(h.host.lastError()).toBe("client:remote-disconnect");
+    expect(observer.client.lastError()).toBe("client:remote-disconnect");
+});
+
+it("el anfitrión reconectado cede el código si otro ya está en la sala", () => {
+    const returning = host();
+    const oldGuest = guest();
+    returning.host.stopRoom();
+    returning.socket.active = false;
+    returning.socket.events.offline();
+    const owner = host();
+    returning.socket.active = true;
+    returning.socket.events.online();
+    vi.advanceTimersByTime(1200);
+    expect(returning.host.lastError()).toBe("unavailable-id");
+    expect(oldGuest.client.lastError()).toBe("client:remote-disconnect");
+    expect(owner.host.status()).toBe("CONNECTED");
+});
+
+it("el anfitrión reanuda conservando reparto y jugadores si el código sigue libre", () => {
+    const h = host(),
+        g = guest();
+    h.host.stopRoom();
+    h.game.gameDispatch(g.player.conn(), "mano");
+    const start = h.game.gameMessage();
+    h.socket.active = false;
+    h.socket.events.offline();
+    h.socket.active = true;
+    h.socket.events.online();
+    vi.advanceTimersByTime(1200);
+    expect(h.game.gameMessage()).toBe(start);
+    expect(h.host.status()).toBe("CONNECTED-READY");
+    expect(h.game.gamePlayers()).toHaveLength(2);
+    expect(h.player.networkNotice()).toBe("");
+    expect(g.player.playerMessage().payload).toBe("mano");
+});

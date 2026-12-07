@@ -1,0 +1,44 @@
+/* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.screen-transition {
+    view-transition-name: chinchon-screen;
+}
+
+:root:has(.screen-transition) {
+    view-transition-name: none;
+}
+
+::view-transition {
+    pointer-events: none;
+}
+
+::view-transition-group(chinchon-screen) {
+    animation-duration: var(--motion-standard);
+}
+
+::view-transition-old(chinchon-screen),
+::view-transition-new(chinchon-screen) {
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(chinchon-screen) {
+    animation: screen-out var(--motion-quick) ease-in both;
+}
+
+::view-transition-new(chinchon-screen) {
+    animation: screen-in var(--motion-standard) var(--motion-out) both;
+}
+
+@keyframes screen-out {
+    to {
+        opacity: 0;
+        translate: 0 -8px;
+    }
+}
+
+@keyframes screen-in {
+    from {
+        opacity: 0;
+        translate: 0 12px;
+    }
+}

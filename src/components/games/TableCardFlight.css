@@ -1,0 +1,130 @@
+/* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.table-card-flight {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 3;
+    width: var(--flight-width);
+    pointer-events: none;
+    animation: table-card-flight var(--motion-travel) var(--motion-out) both;
+
+    &[data-flight="local-draw"] {
+        --flight-to-scale: var(--flight-destination-scale);
+    }
+
+    &[data-flight="local-discard"] {
+        --flight-from-scale: var(--flight-origin-scale);
+    }
+
+    &[data-flight="remote-draw"] {
+        --flight-to-scale: 0.35;
+        --flight-to-opacity: 0;
+    }
+
+    &[data-flight="remote-discard"] {
+        --flight-from-scale: 0.4;
+        --flight-from-opacity: 0;
+    }
+}
+
+.chinchon-table:has([data-flight$="-discard"]) .table-discard > .playing-card {
+    opacity: 0;
+}
+
+[data-flight="local-draw"] > .table-card-flight-art {
+    animation: table-card-arrival var(--motion-travel) var(--motion-out) both;
+    perspective: 400px;
+}
+
+.table-card-flight-flip {
+    display: grid;
+    transform-style: preserve-3d;
+    animation: table-card-flip var(--motion-travel) linear both;
+
+    > .playing-card {
+        grid-area: 1 / 1;
+        backface-visibility: hidden;
+    }
+
+    > .playing-card:last-child {
+        transform: rotateY(180deg);
+    }
+}
+
+@keyframes table-card-flip {
+    from,
+    57% {
+        transform: rotateY(0);
+    }
+    94%,
+    to {
+        transform: rotateY(180deg);
+    }
+}
+
+@keyframes table-card-arrival {
+    from,
+    55% {
+        scale: 1;
+    }
+    70% {
+        scale: 0.9;
+    }
+    91% {
+        scale: 1.07;
+    }
+    to {
+        scale: 1;
+    }
+}
+
+@keyframes table-card-flight {
+    from {
+        translate: var(--flight-from-x) var(--flight-from-y);
+        scale: var(--flight-from-scale, 1);
+        rotate: var(--flight-from-angle);
+        opacity: var(--flight-from-opacity, 1);
+    }
+    25%,
+    65% {
+        opacity: 1;
+    }
+    to {
+        translate: var(--flight-to-x) var(--flight-to-y);
+        scale: var(--flight-to-scale, 1);
+        rotate: 0deg;
+        opacity: var(--flight-to-opacity, 1);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .chinchon-table:has([data-stock-refill]) .table-deck {
+        animation: table-stock-refill var(--motion-travel) var(--motion-out)
+            both;
+    }
+}
+
+@keyframes table-stock-refill {
+    from,
+    60% {
+        opacity: 0.55;
+        scale: 0.86;
+    }
+    87% {
+        opacity: 1;
+        scale: 1.05;
+    }
+    to {
+        scale: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .table-card-flight {
+        animation-duration: 1ms;
+        visibility: hidden;
+    }
+    .chinchon-table:has([data-flight]) .table-discard > .playing-card {
+        opacity: 1;
+    }
+}

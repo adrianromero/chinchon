@@ -1,0 +1,50 @@
+/* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.chinchon-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--screen-gap);
+    padding: 10px var(--screen-inset);
+}
+
+.chinchon-toolbar .chinchoncommons-button {
+    --button-font-size: medium;
+}
+
+.chinchon-toolbar-branded {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--toolbar-max-width);
+    margin-inline: auto;
+}
+
+.chinchon-toolbar-brand {
+    margin: 0;
+    /* Reserva espacio para dos acciones de texto en las barras estrechas. */
+    width: clamp(
+        44px,
+        100vw - 212px - 2 * (var(--screen-gap) + var(--screen-inset)),
+        128px
+    );
+    max-width: 100%;
+}
+
+.chinchon-toolbar-brand img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.chinchon-toolbar-start {
+    flex: 1;
+    min-width: 0;
+}
+
+.chinchon-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--screen-gap);
+    min-width: 0;
+}

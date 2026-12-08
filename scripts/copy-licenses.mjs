@@ -67,13 +67,13 @@ await writeFile(
     notices
         .replace(
             "[Índice de documentación](README.md)",
-            "[Licencias y créditos](creditos.html)",
+            "[Guía del juego](guia.html)",
         )
         .replace("(../LICENSE)", "(LICENSE)")
         .replaceAll("(../public/fonts/", "(fonts/")
         .replace(
-            "(biblioteca-nacional/README.md)",
-            "(creditos.html#baraja-historica)",
+            "[Procedencia de la baraja](biblioteca-nacional/README.md) · ",
+            "",
         )
         .replace(`(${mqttNoticesPath})`, "(THIRD_PARTY_LICENSES.txt)") +
         "\nConsulta los [textos completos de las licencias y avisos del juego](THIRD_PARTY_LICENSES.txt).\n",

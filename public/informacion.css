@@ -49,6 +49,9 @@ li + li {
     margin-top: 2rem;
 }
 @media (min-width: 621px) {
+    :root {
+        font-size: 106.25%;
+    }
     main {
         padding-inline: 2rem;
     }
@@ -57,10 +60,24 @@ li + li {
     }
 }
 @media (min-width: 1024px) {
+    :root {
+        font-size: 112.5%;
+    }
     main {
         padding-inline: 3rem;
     }
     h1 {
         font-size: 4rem;
     }
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1.5rem auto;
+    border-radius: 0.75rem;
+}
+.titulo {
+    max-width: 22rem;
 }

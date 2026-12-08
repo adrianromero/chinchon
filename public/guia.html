@@ -6,6 +6,7 @@
         <meta name="theme-color" content="#573256" />
         <title>Acerca de Chinchón</title>
         <link rel="stylesheet" href="./informacion.css" />
+        <link rel="stylesheet" href="./creditos.css" />
         <style>
             .mqtt-notice {
                 background: #fff3d4;
@@ -31,6 +32,13 @@
     <body>
         <main>
             <nav><a href="./">← Volver al juego</a></nav>
+            <img
+                class="titulo"
+                src="./images/logos/chinchon-title.webp"
+                width="1172"
+                height="342"
+                alt=""
+            />
             <h1>Acerca de Chinchón</h1>
             <p>
                 Chinchón es una versión independiente del juego de cartas
@@ -41,7 +49,7 @@
             </p>
             <p>
                 <a href="#como-jugar">Ir a las reglas del juego</a> ·
-                <a id="creditos" href="./creditos.html">Licencias y créditos</a>
+                <a href="#privacidad">Privacidad</a>
             </p>
 
             <h2 id="como-jugar">Cómo jugar</h2>
@@ -65,9 +73,9 @@
                     Pulsad <strong>Aceptar</strong> para guardar los cambios. En
                     GitHub Pages usad una dirección que empiece por
                     <code>wss://</code>. Si todavía no tenéis un servidor,
-                    consultad <a href="#elegir-broker">cómo elegir un broker</a>.
-                    El móvil necesita conexión a internet o a la red del
-                    broker.
+                    consultad
+                    <a href="#elegir-broker">cómo elegir un broker</a>. El móvil
+                    necesita conexión a internet o a la red del broker.
                 </li>
                 <li>
                     Elegid un código de partida. Una persona pulsa
@@ -84,6 +92,12 @@
                 conexión se recupere. Si alguien sale de la partida o cierra la
                 página del anfitrión, el grupo tendrá que crear otra.
             </p>
+            <img
+                src="./images/sala.png"
+                width="960"
+                height="540"
+                alt="Sala MESA-27 con dos jugadores y el botón Comenzar disponible para Lola."
+            />
             <h3>Cuando te toque</h3>
             <ol>
                 <li>
@@ -101,6 +115,12 @@
                     aunque ya puedas cerrar.
                 </li>
             </ol>
+            <img
+                src="./images/mesa.png"
+                width="840"
+                height="440"
+                alt="Turno de Lola en una mesa de cinco. Puede robar del mazo o tomar el cinco de bastos del descarte."
+            />
             <h3>Qué cartas combinan</h3>
             <p>
                 Un <strong>trío o cuarteto</strong> reúne tres o cuatro cartas
@@ -160,7 +180,9 @@
                 la victoria es compartida. Los totales pueden ser negativos.
             </p>
             <h2>Instala Chinchón como aplicación</h2>
-            <p>Abre la portada de Chinchón en el navegador de tu dispositivo.</p>
+            <p>
+                Abre la portada de Chinchón en el navegador de tu dispositivo.
+            </p>
             <ul>
                 <li>
                     <strong>Android (Chrome).</strong> Abre el menú y busca
@@ -169,8 +191,8 @@
                 </li>
                 <li>
                     <strong>iPhone y iPad (Safari).</strong> Pulsa
-                    <strong>Compartir → Añadir a pantalla de inicio</strong>.
-                    Si aparece <strong>Abrir como app web</strong>, actívalo y
+                    <strong>Compartir → Añadir a pantalla de inicio</strong>. Si
+                    aparece <strong>Abrir como app web</strong>, actívalo y
                     pulsa <strong>Añadir</strong>.
                 </li>
                 <li>
@@ -189,8 +211,8 @@
                     selecciona
                     <strong>
                         Más herramientas → Aplicaciones → Instalar este sitio
-                        como una aplicación
-                    </strong>.
+                        como una aplicación </strong
+                    >.
                 </li>
             </ul>
 
@@ -203,10 +225,10 @@
             </p>
             <p>
                 Para crear una sala, unirte o seguir jugando, todos los
-                dispositivos deben poder conectarse al mismo broker MQTT.
-                Podéis jugar sin salida a internet si el broker está en vuestra
-                red local y es accesible para todos. Con la versión de GitHub
-                Pages, ese broker debe tener una dirección <code>wss://</code>
+                dispositivos deben poder conectarse al mismo broker MQTT. Podéis
+                jugar sin salida a internet si el broker está en vuestra red
+                local y es accesible para todos. Con la versión de GitHub Pages,
+                ese broker debe tener una dirección <code>wss://</code>
                 con un certificado de confianza. Al recuperar la conexión, la
                 aplicación puede descargar las versiones publicadas en GitHub
                 Pages.
@@ -222,22 +244,24 @@
             <p>
                 Para una prueba puntual podéis introducir
                 <code>wss://test.mosquitto.org:8081/mqtt</code> y dejar las
-                credenciales vacías. Mosquitto ofrece este servidor público
-                para pruebas. Su operador pide evitar el abuso, el envío de
-                contenido sensible y depender del servicio para tareas
-                importantes. La conexión puede interrumpirse.
-                <a href="https://test.mosquitto.org/">Información del operador</a>.
+                credenciales vacías. Mosquitto ofrece este servidor público para
+                pruebas. Su operador pide evitar el abuso, el envío de contenido
+                sensible y depender del servicio para tareas importantes. La
+                conexión puede interrumpirse.
+                <a href="https://test.mosquitto.org/"
+                    >Información del operador</a
+                >.
             </p>
 
-            <h2>Privacidad de las partidas</h2>
+            <h2 id="privacidad">Privacidad de las partidas</h2>
             <p class="mqtt-notice">
                 <strong>
                     En un broker MQTT público, cualquiera con acceso de lectura
                     puede ver los datos de la partida en tiempo real, incluidas
                     las manos enviadas a cada invitado.
                 </strong>
-                Quien tenga permiso de escritura también puede enviar mensajes
-                a los temas de la partida. El código de sala identifica la mesa.
+                Quien tenga permiso de escritura también puede enviar mensajes a
+                los temas de la partida. El código de sala identifica la mesa.
                 Una conexión <code>wss://</code> cifra el trayecto hasta el
                 broker. El acceso a los mensajes depende de los permisos
                 configurados en ese servidor.
@@ -264,17 +288,33 @@
                 </li>
                 <li>
                     El navegador guarda el perfil, el código de sala y la
-                    dirección del broker. Las credenciales MQTT se conservan
-                    en memoria durante la visita.
+                    dirección del broker. Las credenciales MQTT se conservan en
+                    memoria durante la visita.
                 </li>
             </ul>
             <p>
                 En la versión alojada en GitHub Pages, GitHub registra la
                 dirección IP de los visitantes por motivos de seguridad.
-                <a href="https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages">Información de GitHub Pages</a>.
+                <a
+                    href="https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages"
+                    >Información de GitHub Pages</a
+                >.
             </p>
 
             <a href="./">Volver a Chinchón</a>
+            <footer class="chinchon-credits">
+                <span>Copyright © 2025–2026 Adrián Romero</span>
+                <div class="chinchon-credits-links">
+                    <a
+                        href="https://github.com/adrianromero/minibaraja/blob/HEAD/LICENSE"
+                        >Licencia MIT</a
+                    >
+                    <a
+                        href="https://github.com/adrianromero/minibaraja/blob/HEAD/docs/THIRD_PARTY_NOTICES.md"
+                        >Créditos</a
+                    >
+                </div>
+            </footer>
         </main>
     </body>
 </html>

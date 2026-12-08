@@ -6,29 +6,12 @@ Juego de cartas para dos a cinco amigos, pensado para el móvil y adaptable a ta
 
 ## Índice de documentación
 
-Todo desarrollo nuevo parte de la rama activa en el directorio principal del proyecto. Consulta el [procedimiento para iniciar una iteración](iteraciones.md#punto-de-partida).
-
-| Quiero… | Documento de referencia | Cómo comprobarlo |
-| --- | --- | --- |
-| Jugar o explicar una partida | [Acerca de Chinchón, privacidad y cómo jugar](../public/guia.html) | Abre la opción **Acerca de Chinchón** o visita [la página en desarrollo](http://localhost:3000/guia.html). |
-| Cambiar las reglas | [Reglamento de esta mesa](reglas.md) | [Ejemplos de puntuación](reglas.md#ejemplos-para-verificar-una-implementación) y [pruebas del motor](../tests/chinchon.test.ts). |
-| Entender el reparto, los mensajes o la reconexión | [Arquitectura y protocolo MQTT](arquitectura.md) | [Prueba de dos salas en un broker real](../tests/mqtt-broker.test.tsx). |
-| Ajustar una pantalla | [Resoluciones y criterios de ajuste](diseno/pantallas.md) | [Revisión de la mesa de cinco jugadores](verificacion/iteracion-2.md#pantallas-y-jugabilidad). |
-| Revisar la interfaz de forma aislada | [Catálogo y pruebas de Storybook](diseno/storybook.md) | Componentes y pantallas con datos de ejemplo y pruebas de interacción en navegador. |
-| Retocar las cartas | [Composición y referencias de la baraja](diseno/baraja.md) | [Galería en Storybook](diseno/baraja.md#ilustraciones-de-la-baraja) y [pruebas de cartas](../tests/cards.test.tsx). |
-| Cambiar el logo o los iconos | [Originales de diseño](diseno/README.md) y [procedencia de la identidad](diseno/identidad.md) | [Generador de iconos](../scripts/generate-pwa-assets.mjs). |
-| Ejecutar, probar o publicar | [Desarrollo](#desarrollo) y [publicación](#publicación-en-github-pages) | [Verificación continua](../.github/workflows/check.yml) y [despliegue](../.github/workflows/pages.yml). |
-| Consultar los créditos del juego | [Licencias y créditos](../public/creditos.html) | Abre **Licencias y créditos** desde la guía. |
-| Revisar la distribución | [Licencia del proyecto](../LICENSE) y [avisos de terceros](THIRD_PARTY_NOTICES.md) | Licencias de [Grandstander](../public/fonts/Grandstander-VariableFont_wght-OFL.txt) y [Sono](../public/fonts/Sono-OFL.txt). |
-
-### Evidencias de verificación
-
-| Versión | Qué se puede reconstruir |
-| --- | --- |
-| Juego completo | [Plan de trabajo](iteraciones.md#primera-implementación) y [pruebas de partida, instalación y actualización](verificacion/partida.md). |
-| Iteración 2 | [Revisión de los cambios y correcciones](verificacion/iteracion-2.md) y [mediciones de las pantallas](diseno/pantallas.md#comprobaciones-en-chrome-de-la-iteración-2). |
-
-Para documentar una nueva iteración, actualiza los documentos afectados, añade las pruebas y capturas a `docs/verificacion/` y enlaza el informe desde esta tabla. [Proceso de cierre](iteraciones.md#cómo-cerrar-una-iteración)
+- [Reglamento](reglas.md) y [ejemplos de partidas en las pruebas del motor](../tests/chinchon.test.ts).
+- [Arquitectura, protocolo MQTT y reconexión](arquitectura.md).
+- [Pantallas y diseño adaptable](diseno/pantallas.md) y [catálogo de Storybook](diseno/storybook.md).
+- [Identidad visual y originales](diseno/README.md), [composición de los naipes](diseno/baraja.md) y [baraja histórica de la BNE](biblioteca-nacional/README.md).
+- [Desarrollo local](#desarrollo) y [publicación en GitHub Pages](#publicación-en-github-pages).
+- [Licencias y créditos](THIRD_PARTY_NOTICES.md).
 
 ## Desarrollo
 

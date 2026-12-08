@@ -1,10 +1,6 @@
 # Arquitectura de Chinchón
 
-[Índice de documentación](README.md#índice-de-documentación) · [Reglas](reglas.md) · [Pantallas](diseno/pantallas.md) · [Revisión de la iteración 2](verificacion/iteracion-2.md)
-
-## Base de partida
-
-La iteración 2 conserva el motor y el protocolo de la primera implementación (`1ce4ab1`). Amplía la presentación con la [baraja ilustrada](diseno/baraja.md) y el [diseño adaptable](diseno/pantallas.md). El [índice de cambios por componente](iteraciones.md#qué-actualizar-en-cada-cambio) enlaza las implementaciones y sus pruebas.
+[Índice de documentación](README.md#índice-de-documentación) · [Reglas](reglas.md) · [Pantallas](diseno/pantallas.md)
 
 ## Contrato de integración
 

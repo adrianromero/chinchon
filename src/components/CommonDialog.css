@@ -79,18 +79,6 @@ html:has(.dialogcommon-modal[open]) {
     overflow-wrap: anywhere;
 }
 
-@media (min-width: 621px) {
-    .dialogcommon-modal > .dialogcommon-modal-container {
-        padding: 1.5rem;
-    }
-}
-
-@media (min-width: 1024px) {
-    .dialogcommon-modal > .dialogcommon-modal-container {
-        padding: 2rem;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .dialogcommon-modal,
     .dialogcommon-modal::backdrop {

@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 15px;
+    gap: var(--screen-gap);
     padding: var(--screen-gap) var(--screen-inset);
 }
 
@@ -68,23 +68,15 @@ SPDX-License-Identifier: MIT
 
 .chinchonaccount-selectname {
     padding: var(--screen-gap) var(--screen-inset);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
+    display: grid;
+    justify-items: center;
+    gap: var(--screen-gap);
 }
 
-@media (min-width: 621px) {
-    .chinchonaccount-avatarcontainer {
-        width: 180px;
-    }
-}
-
-@media (max-height: 700px) {
-    .chinchonaccount-avatarcontainer {
-        width: 100px;
-    }
+.chinchonaccount-selectname p {
+    margin: 0;
+    font-size: 0.9rem;
+    text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

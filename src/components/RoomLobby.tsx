@@ -26,7 +26,7 @@ type RoomLobbyProps = {
 
 export default function RoomLobby(props: RoomLobbyProps) {
     return (
-        <main class="chinchon-lobby">
+        <div class="chinchon-lobby">
             <Toolbar logo>
                 <Button variant="secondary" onClick={props.onBack}>
                     Volver
@@ -77,6 +77,6 @@ export default function RoomLobby(props: RoomLobbyProps) {
                     </section>
                 )}
             </Show>
-        </main>
+        </div>
     );
 }

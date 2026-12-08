@@ -232,7 +232,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
         setFlight(undefined);
         setClosing(false);
     }
-    let tableRoot!: HTMLElement;
+    let tableRoot!: HTMLDivElement;
     const pile = (from: "stock" | "discard") =>
         tableRoot?.querySelector<HTMLElement>(
             from === "stock" ? ".table-deck" : ".table-discard",
@@ -381,7 +381,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
             : "Tu turno · Elige un descarte";
     };
     const table = (
-        <main class="chinchon-table" ref={tableRoot}>
+        <div class="chinchon-table" ref={tableRoot}>
             <Show when={flight()} keyed>
                 {current => (
                     <TableCardFlight
@@ -602,7 +602,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                     </>
                 )}
             </Show>
-        </main>
+        </div>
     );
     return (
         <GameContainer

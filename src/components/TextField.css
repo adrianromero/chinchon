@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 
 .chinchoncommons-inputcontainer {
     position: relative;
-    width: min(100%, 20rem);
+    width: min(100%, var(--form-width, 20rem));
 }
 
 .chinchoncommons-input {
@@ -14,10 +14,11 @@ SPDX-License-Identifier: MIT
     text-align: center;
     font-size: 1.6rem;
     font-weight: 800;
+    line-height: 1.15;
     box-sizing: border-box;
-    padding: 1rem 0.6rem 0.25rem;
+    padding: 1.1rem 0.75rem 0.25rem;
     width: 100%;
-    min-height: 3rem;
+    height: 3.5rem;
     border: 2px solid var(--border);
     border-radius: 5px;
     color: var(--text);
@@ -29,7 +30,7 @@ SPDX-License-Identifier: MIT
     position: absolute;
     top: 0.3rem;
     left: 1rem;
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
 }
 

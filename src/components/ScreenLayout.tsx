@@ -7,7 +7,7 @@ import "./ScreenLayout.css";
 export default function ScreenLayout(props: ParentProps) {
     return (
         <div class="stack-container">
-            <div class="stack-layer">{props.children}</div>
+            <main class="stack-layer">{props.children}</main>
         </div>
     );
 }

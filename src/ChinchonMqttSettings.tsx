@@ -26,76 +26,74 @@ export function MqttSettingsForm(props: {
     const canAccept = () => validBroker(broker());
 
     return (
-        <main>
-            <form
-                noValidate
-                onSubmit={event => {
-                    event.preventDefault();
-                    if (!canAccept()) return;
-                    props.onAccept({
-                        broker: broker(),
-                        username: username(),
-                        password: password(),
-                    });
-                }}
-            >
-                <Toolbar logo>
-                    <Button
-                        variant="secondary"
-                        type="button"
-                        onClick={props.onCancel}
-                    >
-                        Cancelar
-                    </Button>
-                    <Button type="submit" disabled={!canAccept()}>
-                        Aceptar
-                    </Button>
-                </Toolbar>
-                <div class="chinchonmqtt-fields">
-                    <h1>Conexión MQTT</h1>
-                    <TextField
-                        label="Dirección del broker"
-                        variant="connection"
-                        id="mqtt-url"
-                        type="url"
-                        autocomplete="off"
-                        spellcheck={false}
-                        value={broker()}
-                        onInput={e => setBroker(e.currentTarget.value)}
-                        aria-invalid={!canAccept()}
-                        aria-describedby={
-                            !canAccept() ? "mqtt-url-error" : undefined
-                        }
-                    />
-                    <Show when={!canAccept()}>
-                        <p id="mqtt-url-error" role="alert">
-                            {location.protocol === "https:"
-                                ? "Introduce una dirección segura wss://."
-                                : "Introduce una dirección ws:// o wss://."}
-                        </p>
-                    </Show>
-                    <TextField
-                        label="Usuario (opcional)"
-                        variant="connection"
-                        id="mqtt-user"
-                        autocomplete="off"
-                        autocapitalize="off"
-                        spellcheck={false}
-                        value={username()}
-                        onInput={e => setUsername(e.currentTarget.value)}
-                    />
-                    <TextField
-                        label="Contraseña (opcional)"
-                        variant="connection"
-                        id="mqtt-password"
-                        type="password"
-                        autocomplete="off"
-                        value={password()}
-                        onInput={e => setPassword(e.currentTarget.value)}
-                    />
-                </div>
-            </form>
-        </main>
+        <form
+            noValidate
+            onSubmit={event => {
+                event.preventDefault();
+                if (!canAccept()) return;
+                props.onAccept({
+                    broker: broker(),
+                    username: username(),
+                    password: password(),
+                });
+            }}
+        >
+            <Toolbar logo>
+                <Button
+                    variant="secondary"
+                    type="button"
+                    onClick={props.onCancel}
+                >
+                    Cancelar
+                </Button>
+                <Button type="submit" disabled={!canAccept()}>
+                    Aceptar
+                </Button>
+            </Toolbar>
+            <div class="chinchonmqtt-fields">
+                <h1>Conexión MQTT</h1>
+                <TextField
+                    label="Dirección del broker"
+                    variant="connection"
+                    id="mqtt-url"
+                    type="url"
+                    autocomplete="off"
+                    spellcheck={false}
+                    value={broker()}
+                    onInput={e => setBroker(e.currentTarget.value)}
+                    aria-invalid={!canAccept()}
+                    aria-describedby={
+                        !canAccept() ? "mqtt-url-error" : undefined
+                    }
+                />
+                <Show when={!canAccept()}>
+                    <p id="mqtt-url-error" role="alert">
+                        {location.protocol === "https:"
+                            ? "Introduce una dirección segura wss://."
+                            : "Introduce una dirección ws:// o wss://."}
+                    </p>
+                </Show>
+                <TextField
+                    label="Usuario (opcional)"
+                    variant="connection"
+                    id="mqtt-user"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck={false}
+                    value={username()}
+                    onInput={e => setUsername(e.currentTarget.value)}
+                />
+                <TextField
+                    label="Contraseña (opcional)"
+                    variant="connection"
+                    id="mqtt-password"
+                    type="password"
+                    autocomplete="off"
+                    value={password()}
+                    onInput={e => setPassword(e.currentTarget.value)}
+                />
+            </div>
+        </form>
     );
 }
 

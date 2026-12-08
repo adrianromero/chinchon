@@ -3,6 +3,7 @@
 
 import { createSignal, Match, Switch } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
+import { expect } from "storybook/test";
 import ChinchonAccount from "../src/ChinchonAccount";
 import { MqttSettingsForm } from "../src/ChinchonMqttSettings";
 import { HomeScreen } from "../src/ChinchonPresentation";
@@ -61,4 +62,36 @@ const meta = {
 } satisfies Meta<typeof NavigationExample>;
 
 export default meta;
-export const PortadaPerfilYOpciones: StoryObj<typeof meta> = {};
+export const PortadaPerfilYOpciones: StoryObj<typeof meta> = {
+    play: async ({ canvas, userEvent }) => {
+        const toolbarTop = (button: HTMLElement) =>
+            button.closest("header")!.getBoundingClientRect().top;
+        const navigate = async (button: HTMLElement) => {
+            await userEvent.click(button);
+            await button.ownerDocument.activeViewTransition?.finished;
+        };
+        const homeTop = toolbarTop(
+            canvas.getByRole("button", { name: "Conexión MQTT" }),
+        );
+
+        await navigate(canvas.getByRole("button", { name: "Lola" }));
+        await expect(
+            await canvas.findByRole("textbox", { name: "Alias" }),
+        ).toBeVisible();
+        const profileBack = canvas.getByRole("button", { name: "Cancelar" });
+        await expect(toolbarTop(profileBack)).toBeCloseTo(homeTop, 1);
+        await navigate(profileBack);
+
+        await navigate(
+            await canvas.findByRole("button", { name: "Conexión MQTT" }),
+        );
+        await expect(
+            await canvas.findByRole("textbox", {
+                name: "Dirección del broker",
+            }),
+        ).toBeVisible();
+        const mqttBack = canvas.getByRole("button", { name: "Cancelar" });
+        await expect(toolbarTop(mqttBack)).toBeCloseTo(homeTop, 1);
+        await navigate(mqttBack);
+    },
+};

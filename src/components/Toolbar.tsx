@@ -14,10 +14,7 @@ export default function Toolbar(props: {
     children: JSX.Element;
 }) {
     return (
-        <header
-            class="chinchon-toolbar"
-            classList={{ "chinchon-toolbar-branded": !!props.logo }}
-        >
+        <header class="chinchon-toolbar">
             <div class="chinchon-toolbar-start">
                 <Show when={props.logo} fallback={props.start} keyed>
                     {logo => (

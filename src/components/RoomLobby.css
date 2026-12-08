@@ -5,8 +5,6 @@
     overflow-wrap: anywhere;
 }
 .chinchon-lobby > :not(.chinchon-toolbar) {
-    --screen-gap: 16px;
-    --screen-inset: 12px;
     box-sizing: border-box;
     max-inline-size: 392px;
     margin-inline: auto;

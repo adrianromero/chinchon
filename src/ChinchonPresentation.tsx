@@ -39,7 +39,7 @@ export function HomeScreen(props: HomeScreenProps) {
     const canJoin = () => Boolean(props.room.trim()) && props.brokerAvailable;
 
     return (
-        <main class="chinchongame-home">
+        <div class="chinchongame-home">
             <Toolbar
                 start={
                     <Button
@@ -72,36 +72,36 @@ export function HomeScreen(props: HomeScreenProps) {
                     <CircleQuestionMark aria-hidden="true" />
                 </ButtonLink>
             </Toolbar>
-            <div class="chinchongame-artwork">
-                <div
-                    class="chinchongame-fan"
-                    role="img"
-                    aria-label="Escalera del as al siete de oros"
-                >
-                    <For each={coinRun}>
-                        {rank => (
-                            <div
-                                class="chinchongame-fan-card"
-                                style={{ "--fan-offset": 4 - rank }}
-                                aria-hidden="true"
-                            >
-                                <PlayingCard suit="oros" rank={rank} />
-                            </div>
-                        )}
-                    </For>
+            <div class="chinchongame-content">
+                <div class="chinchongame-artwork">
+                    <div
+                        class="chinchongame-fan"
+                        role="img"
+                        aria-label="Escalera del as al siete de oros"
+                    >
+                        <For each={coinRun}>
+                            {rank => (
+                                <div
+                                    class="chinchongame-fan-card"
+                                    style={{ "--fan-offset": 4 - rank }}
+                                    aria-hidden="true"
+                                >
+                                    <PlayingCard suit="oros" rank={rank} />
+                                </div>
+                            )}
+                        </For>
+                    </div>
+                    <h1 class="chinchongame-title">
+                        <img
+                            src={chinchonTitle}
+                            alt="Chinchón"
+                            width="1172"
+                            height="342"
+                            draggable={false}
+                        />
+                    </h1>
                 </div>
-                <h1 class="chinchongame-title">
-                    <img
-                        src={chinchonTitle}
-                        alt="Chinchón"
-                        width="1172"
-                        height="342"
-                        draggable={false}
-                    />
-                </h1>
-            </div>
-            <div class="chinchongame-controls">
-                <div class="chinchongame-roomform">
+                <div class="chinchongame-controls">
                     <TextField
                         label={t("game")}
                         variant="room"
@@ -112,34 +112,34 @@ export function HomeScreen(props: HomeScreenProps) {
                         autocapitalize="off"
                         spellcheck="false"
                     />
-                </div>
-                <div class="chinchongame-gamebuttons">
-                    <Show when={!props.brokerAvailable}>
+                    <div class="chinchongame-gamebuttons">
+                        <Show when={!props.brokerAvailable}>
+                            <Button
+                                variant="secondary"
+                                onClick={() => props.navigate("mqtt")}
+                            >
+                                Configurar conexión MQTT
+                            </Button>
+                        </Show>
                         <Button
-                            variant="secondary"
-                            onClick={() => props.navigate("mqtt")}
+                            variant="prominent"
+                            onClick={() => {
+                                if (canJoin()) props.navigate("join");
+                            }}
+                            disabled={!canJoin()}
                         >
-                            Configurar conexión MQTT
+                            {t("join_game")}
                         </Button>
-                    </Show>
-                    <Button
-                        variant="prominent"
-                        onClick={() => {
-                            if (canJoin()) props.navigate("join");
-                        }}
-                        disabled={!canJoin()}
-                    >
-                        {t("join_game")}
-                    </Button>
-                    <Button
-                        variant="prominent"
-                        onClick={() => {
-                            if (canJoin()) props.navigate("create");
-                        }}
-                        disabled={!canJoin()}
-                    >
-                        {t("create_game")}
-                    </Button>
+                        <Button
+                            variant="prominent"
+                            onClick={() => {
+                                if (canJoin()) props.navigate("create");
+                            }}
+                            disabled={!canJoin()}
+                        >
+                            {t("create_game")}
+                        </Button>
+                    </div>
                 </div>
             </div>
             <footer class="chinchon-credits">
@@ -153,7 +153,7 @@ export function HomeScreen(props: HomeScreenProps) {
                     </a>
                 </div>
             </footer>
-        </main>
+        </div>
     );
 }
 

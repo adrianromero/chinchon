@@ -4,28 +4,24 @@
     display: flex;
     align-items: center;
     gap: var(--screen-gap);
-    padding: 10px var(--screen-inset);
+    padding: 10px var(--screen-inset) 4px;
 }
 
 .chinchon-toolbar .chinchoncommons-button {
     --button-font-size: medium;
 }
 
-.chinchon-toolbar-branded {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: var(--toolbar-max-width);
-    margin-inline: auto;
+.chinchon-toolbar .chinchoncommons-user {
+    max-width: 100%;
+}
+
+.chinchon-toolbar .chinchonplayer-iconcontainer {
+    flex-shrink: 0;
 }
 
 .chinchon-toolbar-brand {
     margin: 0;
-    /* Reserva espacio para dos acciones de texto en las barras estrechas. */
-    width: clamp(
-        44px,
-        100vw - 212px - 2 * (var(--screen-gap) + var(--screen-inset)),
-        128px
-    );
+    width: 128px;
     max-width: 100%;
 }
 

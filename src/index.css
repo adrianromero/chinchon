@@ -64,18 +64,6 @@ body.dark {
     font-size: 100%;
 }
 
-@media (min-width: 621px) {
-    :root {
-        font-size: 106.25%;
-    }
-}
-
-@media (min-width: 1024px) {
-    :root {
-        font-size: 112.5%;
-    }
-}
-
 @media (display-mode: standalone) {
     html,
     body {

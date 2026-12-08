@@ -16,7 +16,7 @@ Las medidas son **ancho × alto del área disponible para la página, en píxele
 | Ancho disponible | Fuente base de la aplicación | Composición |
 | --- | --- | --- |
 | Menos de 621 px | 100 % | Portada en una columna y mano de hasta cuatro cartas por fila. |
-| De 621 a menos de 1024 px | 106,25 % | Portada en dos columnas y mano de hasta ocho cartas por fila. |
+| De 621 a menos de 1024 px | 106,25 % | Portada en dos columnas si hay 700 px de alto o menos y mano de hasta ocho cartas por fila. |
 | Desde 1024 px | 112,5 % | Misma estructura con más espacio entre elementos. |
 
 Todas las pantallas, la guía y la galería usan los mismos umbrales de ancho. A **700 px de alto o menos**, la aplicación reduce los espacios verticales y reorganiza las salas y la mesa cuando dispone de al menos 621 px de ancho. Los tamaños de letra se mantienen dentro de cada tramo de ancho.
@@ -24,6 +24,7 @@ Todas las pantallas, la guía y la galería usan los mismos umbrales de ancho. A
 ## Criterios de ajuste
 
 - La portada, el perfil, las salas y el turno de juego deben caber en las ventanas de referencia. El ancho y el alto determinan la composición.
+- La portada reserva las zonas seguras del dispositivo y sitúa los créditos al pie del área útil. Si falta altura, la página puede desplazarse hasta los créditos.
 - La prueba de mesa incluye cinco jugadores, una mano de ocho cartas y las acciones para descartar o cerrar. Las cartas se pueden tocar sin solaparse y se conservan la selección y el foco de teclado.
 - El recuento debe permitir inspeccionar los cinco resultados conservando accesible el avance de ronda. La guía mantiene el desplazamiento vertical de lectura.
 - Se comprueba también un ancho de 320 píxeles CSS. El zoom, el teclado virtual y los nombres largos pueden necesitar desplazamiento vertical. En estas condiciones se conserva el acceso a todo el contenido y se evita el desplazamiento horizontal de la página. [Reflujo del contenido, W3C](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)

@@ -58,6 +58,53 @@ function CardFrame() {
     );
 }
 
+function JokerIndex() {
+    return (
+        <svg
+            x="7"
+            y="7"
+            width="30"
+            height="30"
+            viewBox="0 0 30 30"
+            aria-hidden="true"
+            color="#2b2928"
+        >
+            <g fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="15" cy="15" r="13" />
+                <path
+                    d="M15 5
+                       C17.5 5 17.5 8.5 19.5 10.5
+                       C21.5 12.5 25 12.5 25 15
+                       C25 17.5 21.5 17.5 19.5 19.5
+                       C17.5 21.5 17.5 25 15 25
+                       C12.5 25 12.5 21.5 10.5 19.5
+                       C8.5 17.5 5 17.5 5 15
+                       C5 12.5 8.5 12.5 10.5 10.5
+                       C12.5 8.5 12.5 5 15 5Z"
+                />
+            </g>
+            <path
+                fill="currentColor"
+                d="M15 10
+                   Q16.2 13.8 20 15 Q16.2 16.2 15 20
+                   Q13.8 16.2 10 15 Q13.8 13.8 15 10Z"
+            />
+        </svg>
+    );
+}
+
+function CardIllustration(props: { file: string }) {
+    return (
+        <image
+            x="5"
+            y="42"
+            width="90"
+            height="106"
+            href={`${art}${props.file}.webp`}
+        />
+    );
+}
+
 function FaceArt(props: Face) {
     const layout = () => pipLayout(props.suit, props.rank);
     return (
@@ -79,53 +126,45 @@ function FaceArt(props: Face) {
                     }
                 />
             </g>
-            <g transform="translate(0 14)">
-                <Show
-                    when={layout()}
-                    fallback={
-                        <image
-                            x="5"
-                            y="28"
-                            width="90"
-                            height="106"
-                            href={`${art}${props.suit}-${props.rank}.webp`}
-                        />
-                    }
-                >
-                    {numbered => (
-                        <g class="playing-card-pips">
-                            <For each={numbered().marks}>
-                                {([x, y, angle = 0, options]) => {
-                                    const size = () =>
-                                        options?.size ?? numbered().size;
-                                    const asset = () =>
-                                        options?.asset ?? numbered().asset;
-                                    return (
-                                        <image
-                                            href={`${art}motivos/${asset()}.webp`}
-                                            x={-size() / 2}
-                                            y={-size() / 2}
-                                            width={size()}
-                                            height={size()}
-                                            transform={`translate(${x} ${y}) rotate(${angle})`}
-                                        />
-                                    );
-                                }}
-                            </For>
-                            <Show when={numbered().separator}>
-                                <image
-                                    class="playing-card-separator"
-                                    href={`${art}motivos/separador.webp`}
-                                    x="23"
-                                    y="75"
-                                    width="54"
-                                    height="8"
-                                />
-                            </Show>
-                        </g>
-                    )}
-                </Show>
-            </g>
+            <Show
+                when={layout()}
+                fallback={
+                    <CardIllustration file={`${props.suit}-${props.rank}`} />
+                }
+            >
+                {numbered => (
+                    <g class="playing-card-pips" transform="translate(0 14)">
+                        <For each={numbered().marks}>
+                            {([x, y, angle = 0, options]) => {
+                                const size = () =>
+                                    options?.size ?? numbered().size;
+                                const asset = () =>
+                                    options?.asset ?? numbered().asset;
+                                return (
+                                    <image
+                                        href={`${art}motivos/${asset()}.webp`}
+                                        x={-size() / 2}
+                                        y={-size() / 2}
+                                        width={size()}
+                                        height={size()}
+                                        transform={`translate(${x} ${y}) rotate(${angle})`}
+                                    />
+                                );
+                            }}
+                        </For>
+                        <Show when={numbered().separator}>
+                            <image
+                                class="playing-card-separator"
+                                href={`${art}motivos/separador.webp`}
+                                x="23"
+                                y="75"
+                                width="54"
+                                height="8"
+                            />
+                        </Show>
+                    </g>
+                )}
+            </Show>
         </>
     );
 }
@@ -147,13 +186,12 @@ export default function PlayingCard(props: Props) {
                     <>
                         <CardFrame />
                         {props.joker ? (
-                            <image
-                                x="5"
-                                y="15"
-                                width="90"
-                                height="124"
-                                href={`${art}comodin-${props.joker}.webp`}
-                            />
+                            <>
+                                <JokerIndex />
+                                <CardIllustration
+                                    file={`comodin-${props.joker}`}
+                                />
+                            </>
                         ) : (
                             <FaceArt suit={props.suit} rank={props.rank} />
                         )}

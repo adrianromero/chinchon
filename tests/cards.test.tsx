@@ -98,9 +98,10 @@ it("muestra la ilustración del comodín sin número ni palo", () => {
             target.querySelector('svg[role="img"]')?.getAttribute("aria-label"),
         ).toBe("Comodín");
         expect(target.querySelector(".playing-card-frame")).not.toBeNull();
+        expect(target.querySelector("text")).toBeNull();
         expect(
-            target.querySelector('text, svg[aria-hidden="true"]'),
-        ).toBeNull();
+            target.querySelector('svg[aria-hidden="true"] circle'),
+        ).not.toBeNull();
         for (const variant of [1, 2, 3] as const) {
             setJoker(variant);
             expect(target.querySelector("image")?.getAttribute("href")).toMatch(

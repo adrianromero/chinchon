@@ -36,8 +36,8 @@ Las doce figuras humanas se generaron individualmente con ImageGen. Se usó el o
 
 ## Comodines
 
-Los tres comodines muestran a bufones humanos alegres en pasos de baile distintos. El vestuario, con mangas acuchilladas, calzas y capuchas con cascabeles, toma como referencia la indumentaria de las figuras. Comparten el marco de las demás cartas y ocupan el centro, sin número ni símbolo de palo.
+Los tres comodines muestran a bufones humanos alegres en pasos de baile distintos. El vestuario, con mangas acuchilladas, calzas y capuchas con cascabeles, toma como referencia la indumentaria de las figuras. En la banda superior llevan un sello circular SVG gris oscuro, del tamaño visual de la numeración y simétrico en los dos ejes.
 
 > In the same style, draw a cheerful Spanish Renaissance court jester with a pointed cloth hood and bells. Use three distinct poses: a high-knee step with lifted hands, a leap with a tambourine, and a turn with one foot lifted and a flaring cape. Keep the complete figure on a transparent background without suit motifs, numerals or lettering.
 
-Las quince ilustraciones se exportan como WebP con transparencia de 480 px de alto en `public/images/cartas/`. Se recorta el lienzo alrededor de la silueta y se conserva la proporción. El SVG de la carta mide 100 × 154 unidades. El arte de las figuras va debajo del índice, en una caja de 90 × 106, y el de los comodines va centrado en una caja de 90 × 124.
+Las quince ilustraciones se exportan como WebP con transparencia de 480 px de alto en `public/images/cartas/`. Se recorta el lienzo alrededor de la silueta y se conserva la proporción. El SVG de la carta mide 100 × 154 unidades. Las figuras y los comodines comparten una caja de 90 × 106 debajo de la banda superior.

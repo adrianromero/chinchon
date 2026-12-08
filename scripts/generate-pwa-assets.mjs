@@ -4,6 +4,7 @@
 import { readFile, mkdir } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { minimal2023Preset } from "@vite-pwa/assets-generator/config";
 import { instructions } from "@vite-pwa/assets-generator/api/instructions";
 import { generateAssets } from "@vite-pwa/assets-generator/api/generate-assets";
 
@@ -15,7 +16,10 @@ const output = process.argv[2]
 const instruction = await instructions({
     imageResolver: () => readFile(source),
     imageName: fileURLToPath(source),
-    preset: "minimal-2023",
+    preset: {
+        ...minimal2023Preset,
+        apple: { ...minimal2023Preset.apple, padding: 0.06 },
+    },
     htmlLinks: { xhtml: false, includeId: false },
     basePath: "/",
     resolveSvgName: name => basename(name),

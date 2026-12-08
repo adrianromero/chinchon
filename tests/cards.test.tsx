@@ -89,6 +89,29 @@ it("mantiene el reverso oculto al alternarlo con una cara", () => {
     }
 });
 
+it("muestra la ilustración del comodín sin número ni palo", () => {
+    const target = document.createElement("div");
+    const [joker, setJoker] = createSignal<1 | 2 | 3>(1);
+    const dispose = render(() => <PlayingCard joker={joker()} />, target);
+    try {
+        expect(
+            target.querySelector('svg[role="img"]')?.getAttribute("aria-label"),
+        ).toBe("Comodín");
+        expect(target.querySelector(".playing-card-frame")).not.toBeNull();
+        expect(
+            target.querySelector('text, svg[aria-hidden="true"]'),
+        ).toBeNull();
+        for (const variant of [1, 2, 3] as const) {
+            setJoker(variant);
+            expect(target.querySelector("image")?.getAttribute("href")).toMatch(
+                new RegExp(`/cartas/comodin-${variant}\\.webp$`),
+            );
+        }
+    } finally {
+        dispose();
+    }
+});
+
 it("alterna colores y orientaciones en las dos filas del seis de bastos", () => {
     const target = document.createElement("div");
     const dispose = render(

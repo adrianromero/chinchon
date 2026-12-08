@@ -2,11 +2,11 @@
 
 [Índice de documentación](../README.md#índice-de-documentación) · [Identidad visual](identidad.md) · [Criterios de pantalla](pantallas.md) · [Pruebas de cartas](../../tests/cards.test.tsx)
 
-Ejecuta `npm run storybook` y abre la historia [Baraja → Completa](http://localhost:6006/?path=/story/baraja--completa). Muestra las 48 caras y el reverso con el mismo componente que usa la mano, el descarte y el recuento. Para generar una copia estática del catálogo, ejecuta `npm run build-storybook`. La salida queda en `storybook-static/`.
+Ejecuta `npm run storybook` y abre la historia [Baraja → Completa](http://localhost:6006/?path=/story/baraja--completa). Muestra las 48 cartas de los cuatro palos, tres comodines y el reverso con el mismo componente que usa la mano, el descarte y el recuento. Para generar una copia estática del catálogo, ejecuta `npm run build-storybook`. La salida queda en `storybook-static/`.
 
 ## Composición
 
-Chinchón reparte del as al siete, sota, caballo y rey de cada palo. La galería incluye también el ocho y el nueve de los cuatro palos.
+Chinchón reparte del as al siete, sota, caballo y rey de cada palo. La galería incluye también el ocho y el nueve de los cuatro palos y los tres comodines.
 
 **Imágenes procedentes de los fondos de la Biblioteca Nacional de España.** *Simeón Durá*, signatura EPH/1268/1–EPH/1268/48. La baraja del juego adapta sus motivos, composiciones y reverso a la identidad de Chinchón. [Ficha y condiciones de reutilización](../biblioteca-nacional/README.md).
 
@@ -30,16 +30,14 @@ Las cuatro ilustraciones de los ases se generaron con ImageGen y se exportaron c
 
 ## Figuras
 
-Las doce figuras actuales combinan las poses, el vestuario y los accesorios de las sotas, caballos y reyes de Simeón Durá con los animales de Chinchón. Cada palo conserva su especie, con rasgos distintos para la sota, el caballo y el rey. Las ilustraciones se generaron con ImageGen y se exportaron como WebP con transparencia en `public/images/cartas/`.
+Las doce figuras humanas se generaron individualmente con ImageGen. Se usó el original de Simeón Durá de cada carta como referencia para la pose, el vestuario, el emblema y la orientación del caballo. Los ases y los motivos actuales de la baraja guiaron el color, el trazo y el sombreado.
 
-> Generate a transparent three-column sprite sheet with the standing page, mounted knight and crowned king. Use the corresponding Simeón Durá figures for their poses, costumes, accessories and horse direction. Adapt the people into three distinct animals of the same species for each suit. Match the current aces' warm dark outlines, saturated colors and restrained cel shading. Omit paper, frames, shadows, text and numbers.
+> Create a single isolated full-body sprite for the Chinchón Spanish playing card deck. Use the corresponding Simeón Durá figure for the historical design, pose, facing direction, costume and placement of suit objects. Use the current aces and pips for warm dark-brown ink contours, bright enamel colors and restrained two-tone cel shading. Keep the period costume shapes and stylized human proportions. Show the complete silhouette, including headgear, hands, props and feet or hooves. Use true transparency and omit paper, scenery, shadows, borders, letters and indices.
 
-La primera serie de figuras se generó con ImageGen usando como referencia de estilo la antigua ilustración de portada con los cuatro animales. En esa serie se preservó un espacio superior para que el índice no se superpusiera a los sombreros, coronas o armas.
+## Comodines
 
-Para diferenciar a los animales de cada palo, se conservaron las sotas y se retocaron localmente los rostros de caballos y reyes con variantes de ImageGen. También se igualó al plumaje o al pelaje el color de la mano que sostiene las riendas en los caballos de copas y bastos.
+Los tres comodines muestran a bufones humanos alegres en pasos de baile distintos. El vestuario, con mangas acuchilladas, calzas y capuchas con cascabeles, toma como referencia la indumentaria de las figuras. Comparten el marco de las demás cartas y ocupan el centro, sin número ni símbolo de palo.
 
-> Edit the twelve existing transparent court illustrations as a contact sheet. Preserve pose, costume, palette, props and horses. Give the knights and kings distinct expressions, brows, markings and muzzle or bill shapes while keeping each suit's species. Match the duck's rein hand to its yellow plumage and the orange animal's rein hand to its fur.
+> In the same style, draw a cheerful Spanish Renaissance court jester with a pointed cloth hood and bells. Use three distinct poses: a high-knee step with lifted hands, a leap with a tambourine, and a turn with one foot lifted and a flaring cape. Keep the complete figure on a transparent background without suit motifs, numerals or lettering.
 
-Prompt utilizado:
-
-> Create one professional game asset: a perfectly regular character sprite sheet with exactly 4 columns by 3 rows for the twelve court cards of Chinchón's Spanish deck. Transparent background. All twelve must be SEPARATE full-body illustrations, centered in their own equally sized tile with generous clear margins, no overlaps or scenery. Canvas landscape 4:3. Use the reference project's cute happy expressive cartoon animal faces, bold warm dark outlines, Spanish Renaissance clothes, flat saturated colors with sparing cel shading. Row 1: four STANDING young animal pages wearing feather caps and short tunics. Row 2: four little animal KNIGHTS visibly RIDING full four-legged horses in side view with saddle and reins. Row 3: four animal KINGS standing with big unmistakable gold crown, ermine cloak and royal robes. Column 1 all hold a large round decorated GOLD COIN, burgundy/gold costumes, animals pig or boar. Column 2 all hold an upright gilt drinking GOBLET, deep blue costumes, animals duck. Column 3 all hold an upright ceremonial steel SWORD, red and turquoise costumes, animals ram. Column 4 all hold a thick wooden leafy CLUB, green costumes, animals fox. Each courtier must actually hold their suit object, readable silhouette, show heads, legs, crowns, props, feet in full leaving air around them. Exactly 12 cells on strict regular 4-column 3-row grid. Do not draw cards, numbers, lettering, badges, frames, labels, gridlines, or titles. Retain the charm of the animals in the reference, without any text from the logo.
+Las quince ilustraciones se exportan como WebP con transparencia de 480 px de alto en `public/images/cartas/`. Se recorta el lienzo alrededor de la silueta y se conserva la proporción. El SVG de la carta mide 100 × 154 unidades. El arte de las figuras va debajo del índice, en una caja de 90 × 106, y el de los comodines va centrado en una caja de 90 × 124.

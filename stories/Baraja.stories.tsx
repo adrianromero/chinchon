@@ -8,6 +8,7 @@ import { suits } from "../src/components/games/chinchon/model";
 import "./baraja.css";
 
 const galleryRanks = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+const jokers = [1, 2, 3] as const;
 
 function Gallery() {
     return (
@@ -29,6 +30,18 @@ function Gallery() {
                     </section>
                 )}
             </For>
+            <section>
+                <h2>Comodines</h2>
+                <ul>
+                    <For each={jokers}>
+                        {joker => (
+                            <li>
+                                <PlayingCard joker={joker} />
+                            </li>
+                        )}
+                    </For>
+                </ul>
+            </section>
             <section>
                 <h2>Reverso</h2>
                 <ul>

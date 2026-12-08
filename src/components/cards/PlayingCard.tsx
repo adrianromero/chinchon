@@ -9,10 +9,18 @@ import SuitIndex from "./SuitIndex";
 import "./PlayingCard.css";
 
 export type CardSuit = Card["suit"];
-type Face = { suit: CardSuit; rank: Card["rank"] | 8 | 9; faceDown?: false };
-type Back = { faceDown: true; suit?: never; rank?: never };
+type Face = {
+    suit: CardSuit;
+    rank: Card["rank"] | 8 | 9;
+    faceDown?: false;
+    joker?: never;
+};
+type Back = { faceDown: true; suit?: never; rank?: never; joker?: never };
+type Joker = { joker: 1 | 2 | 3; faceDown?: false; suit?: never; rank?: never };
 type Language = "es" | "en";
-type Props = (Face | Back) & { lang?: Language };
+type Props = (Face | Back | Joker) & { lang?: Language };
+
+const art = `${import.meta.env.BASE_URL}images/cartas/`;
 
 const suits = {
     oros: { ink: "#79501e", en: "coins" },
@@ -34,22 +42,26 @@ export function cardName(suit: CardSuit, rank: number, lang: Language = "es") {
         : `${name} de ${suit}`;
 }
 
+function CardFrame() {
+    return (
+        <rect
+            class="playing-card-frame"
+            x="1"
+            y="1"
+            width="98"
+            height="152"
+            rx="6"
+            fill="#fff9e9"
+            stroke="#514638"
+            stroke-width="1.8"
+        />
+    );
+}
+
 function FaceArt(props: Face) {
     const layout = () => pipLayout(props.suit, props.rank);
-    const art = `${import.meta.env.BASE_URL}images/cartas/`;
     return (
         <>
-            <rect
-                class="playing-card-frame"
-                x="1"
-                y="1"
-                width="98"
-                height="152"
-                rx="6"
-                fill="#fff9e9"
-                stroke="#514638"
-                stroke-width="1.8"
-            />
             <g fill={suits[props.suit].ink}>
                 <text x="8" y="35" class="playing-card-index">
                     {props.rank}
@@ -119,22 +131,34 @@ function FaceArt(props: Face) {
 }
 
 export default function PlayingCard(props: Props) {
+    const label = () => {
+        if (props.faceDown)
+            return props.lang === "en" ? "Face-down card" : "Carta boca abajo";
+        if (props.joker) return props.lang === "en" ? "Joker" : "Comodín";
+        return cardName(props.suit, props.rank, props.lang);
+    };
+
     return (
         <span class="playing-card">
-            <svg
-                viewBox="0 0 100 154"
-                role="img"
-                aria-label={
-                    props.faceDown
-                        ? props.lang === "en"
-                            ? "Face-down card"
-                            : "Carta boca abajo"
-                        : cardName(props.suit, props.rank, props.lang)
-                }
-            >
-                <Show when={!props.faceDown} fallback={<CardBack />}>
-                    <FaceArt suit={props.suit!} rank={props.rank!} />
-                </Show>
+            <svg viewBox="0 0 100 154" role="img" aria-label={label()}>
+                {props.faceDown ? (
+                    <CardBack />
+                ) : (
+                    <>
+                        <CardFrame />
+                        {props.joker ? (
+                            <image
+                                x="5"
+                                y="15"
+                                width="90"
+                                height="124"
+                                href={`${art}comodin-${props.joker}.webp`}
+                            />
+                        ) : (
+                            <FaceArt suit={props.suit} rank={props.rank} />
+                        )}
+                    </>
+                )}
             </svg>
         </span>
     );

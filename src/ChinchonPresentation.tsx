@@ -145,10 +145,10 @@ export function HomeScreen(props: HomeScreenProps) {
             <footer class="chinchon-credits">
                 <span>Copyright © 2025–2026 Adrián Romero</span>
                 <div class="chinchon-credits-links">
-                    <a href="https://github.com/adrianromero/minibaraja/blob/HEAD/LICENSE">
+                    <a href="https://github.com/adrianromero/chinchon/blob/HEAD/LICENSE">
                         Licencia MIT
                     </a>
-                    <a href="https://github.com/adrianromero/minibaraja/blob/HEAD/docs/THIRD_PARTY_NOTICES.md">
+                    <a href="https://github.com/adrianromero/chinchon/blob/HEAD/docs/THIRD_PARTY_NOTICES.md">
                         Créditos
                     </a>
                 </div>

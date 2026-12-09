@@ -17,6 +17,7 @@ export default defineConfig({
             workbox: {
                 skipWaiting: true,
                 clientsClaim: true,
+                navigateFallbackDenylist: [/^\/(?:[^/?]+\/)*storybook(?:[/?]|$)/],
                 globPatterns: ["**/*.{js,css,html,ico,png,ttf,webp,svg}"],
                 maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
             },

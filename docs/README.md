@@ -38,7 +38,7 @@ El último comando sirve la versión de producción en la subruta para verificar
 
 ## Publicación en GitHub Pages
 
-En **Settings → Pages → Build and deployment**, selecciona **GitHub Actions**. Desde **Actions**, puedes ejecutar manualmente **Publicar Chinchón**. El [flujo de publicación](../.github/workflows/pages.yml) instala las dependencias, ejecuta las pruebas y genera `dist/` con la ruta del sitio facilitada por Pages. Si las comprobaciones pasan, se publica el sitio. La URL pública aparece en el entorno `github-pages`. [Documentación de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+En **Settings → Pages → Build and deployment**, selecciona **GitHub Actions**. Desde **Actions**, puedes ejecutar manualmente **Publicar Chinchón**. El [flujo de publicación](../.github/workflows/pages.yml) instala las dependencias, ejecuta las pruebas y genera `dist/` con la ruta del sitio facilitada por Pages. Después compila Storybook y lo añade en `dist/storybook/`. Si las comprobaciones pasan, se publica el sitio. La URL pública del juego aparece en el entorno `github-pages` y el catálogo se abre añadiendo `storybook/` a esa URL. [Documentación de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 Para jugar desde Pages, proporciona a los jugadores una URL `wss://` de un broker accesible desde sus móviles, su usuario y contraseña cuando proceda y el mismo código de sala. Para un broker privado, habilita un listener WebSocket con TLS y certificado de confianza. El código de sala distingue las conversaciones de cada grupo. Los permisos de acceso a los topics dependen del broker.
 

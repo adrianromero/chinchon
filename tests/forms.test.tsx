@@ -77,7 +77,7 @@ it("edita MQTT desde la portada y aplica los cambios solo al aceptar", () => {
                 ?.getAttribute("href"),
         ).toBe(import.meta.env.BASE_URL + "guia.html");
         expect(initial.broker).toBe("");
-        type(root.querySelector<HTMLInputElement>("#gameinput")!, "ABC123");
+        type(root.querySelector<HTMLInputElement>("#gameinput")!, "LUNAROJA");
         expect(button("Crear un juego nuevo").disabled).toBe(true);
         expect(button("Unirme a un juego").disabled).toBe(true);
         button("Configurar conexión MQTT").click();

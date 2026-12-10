@@ -20,7 +20,7 @@ Forma grupos de cartas del mismo valor o escaleras del mismo palo. Al cerrar la 
 
 1. Abre el juego y elige tu alias y tu avatar.
 2. En **Conexión MQTT**, configura el mismo servidor WebSocket que el resto del grupo. Si juegas desde GitHub Pages, usa una dirección `wss://`.
-3. Comparte un código de sala. Una persona pulsa **Crear un juego nuevo** y las demás, **Unirme a un juego**. Cuando estéis todos, el anfitrión pulsa **Comenzar**.
+3. El anfitrión usa el código propuesto o escribe uno de al menos ocho letras, lo comparte en privado y pulsa **Crear un juego nuevo**. Los demás escriben ese código y pulsan **Unirme a un juego**. Cuando estéis todos, el anfitrión pulsa **Comenzar**.
 
 El navegador del anfitrión reparte y lleva la cuenta. Mantened la partida abierta y la conexión al servidor activa. Puedes instalar Chinchón como aplicación y consultar la ayuda sin conexión tras la primera carga.
 

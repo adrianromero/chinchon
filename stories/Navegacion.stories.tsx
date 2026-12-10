@@ -16,7 +16,7 @@ import I18NProvider from "../src/Localization";
 function NavigationExample() {
     const [page, setPage] = createSignal("presentation");
     const account = createSignal({ name: "Lola", avatar: 2 });
-    const [room, setRoom] = createSignal("MESA-27");
+    const [room, setRoom] = createSignal("LUNAROJA");
     const navigate = (next: string) => changeScreen(() => setPage(next));
     const back = () => navigate("presentation");
 

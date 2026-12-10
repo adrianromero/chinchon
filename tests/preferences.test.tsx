@@ -67,10 +67,11 @@ it("mantiene perfil y sala operativos si localStorage no está disponible", () =
     });
     const { account, room, dispose } = mount();
     try {
+        const code = "LUNAROJA";
         account[1]({ name: "Ana", avatar: 1 });
-        room[1]("ABC123");
+        room[1](code);
         expect(account[0]()).toEqual({ name: "Ana", avatar: 1 });
-        expect(room[0]()).toBe("ABC123");
+        expect(room[0]()).toBe(code);
     } finally {
         dispose();
     }

@@ -13,13 +13,13 @@ import {
     useCommPlayer,
 } from "../src/gamecomm/CommContextHooks";
 import { mqttSettings } from "../src/Config";
+import { generateRoomCode } from "../src/commons/roomCode";
 
 // Explicit opt-in keeps ordinary CI independent of network/broker availability.
 it.runIf(process.env.CHINCHON_TEST_BROKER)(
     "intercambia acciones y vistas en dos salas concurrentes por MQTT real",
     async () => {
         mqttSettings.setBroker(process.env.CHINCHON_TEST_BROKER!);
-        const prefix = "TEST-" + crypto.randomUUID().slice(0, 8);
         const cleanup: (() => void)[] = [];
         function mount(room: string) {
             let host!: ReturnType<typeof useCommConnectGame>,
@@ -63,14 +63,14 @@ it.runIf(process.env.CHINCHON_TEST_BROKER)(
             );
             const account = { name: "Prueba", avatar: 0 };
             host.startGameRoom(room, account.name, account);
-            client.connectRoom(room, account.name, account);
+            client.connectRoom(room.toLowerCase(), account.name, account);
             return { host, game, player };
         }
         const wait = (f: () => void) =>
             vi.waitFor(f, { timeout: 10_000, interval: 25 });
         try {
-            const a = mount(prefix + "-A"),
-                b = mount(prefix + "-B");
+            const a = mount(generateRoomCode()),
+                b = mount("RincónDeMontaña" + generateRoomCode());
             await wait(() => {
                 expect(a.game.gamePlayers()).toHaveLength(2);
                 expect(b.game.gamePlayers()).toHaveLength(2);

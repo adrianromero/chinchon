@@ -15,7 +15,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Alias: Story = {};
 export const CodigoDeSala: Story = {
-    args: { label: "Juego", value: "MESA-27", variant: "room" },
+    args: {
+        label: "Juego",
+        value: "LUNAROJA",
+        variant: "room",
+    },
 };
 export const DireccionMqtt: Story = {
     args: {

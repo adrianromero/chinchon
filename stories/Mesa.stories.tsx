@@ -384,7 +384,7 @@ function LobbyToTable() {
             <Switch>
                 <Screen when={page() === "lobby"}>
                     <RoomLobby
-                        room="MESA-27"
+                        room="LUNAROJA"
                         account={accounts[0]}
                         status="CONNECTED"
                         error=""

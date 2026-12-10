@@ -78,12 +78,13 @@
                     necesita conexión a internet o a la red del broker.
                 </li>
                 <li>
-                    Elegid un código de partida. Una persona pulsa
-                    <strong>Crear un juego nuevo</strong> y las demás escriben
-                    el mismo código y pulsan <strong>Unirme a un juego</strong>.
-                    Cuando estén todos, el anfitrión pulsa
-                    <strong>Comenzar</strong>. Otros grupos pueden usar el mismo
-                    broker con otro código.
+                    El anfitrión usa el código propuesto en el campo
+                    <strong>Juego</strong> o escribe uno de al menos ocho
+                    letras. Lo comparte en privado, por escrito o de palabra, y
+                    pulsa <strong>Crear un juego nuevo</strong>. Las demás
+                    personas escriben el mismo código y pulsan
+                    <strong>Unirme a un juego</strong>. Cuando estén todos, el
+                    anfitrión pulsa <strong>Comenzar</strong>.
                 </li>
             </ol>
             <p>
@@ -97,7 +98,7 @@
                 src="./images/sala.png"
                 width="1520"
                 height="928"
-                alt="Sala MESA-27 con dos jugadores y el botón Comenzar disponible para Lola."
+                alt="Sala de ejemplo con dos jugadores y el botón Comenzar disponible para Lola."
             />
             <h3>Cuando te toque</h3>
             <ol>
@@ -257,35 +258,32 @@
             <h2 id="privacidad">Privacidad de las partidas</h2>
             <p class="mqtt-notice">
                 <strong>
-                    En un broker MQTT público, cualquiera con acceso de lectura
-                    puede ver los datos de la partida en tiempo real, incluidas
-                    las manos enviadas a cada invitado.
+                    Los navegadores cifran los mensajes de la partida con el
+                    código secreto de sala antes de enviarlos al broker MQTT.
                 </strong>
-                Quien tenga permiso de escritura también puede enviar mensajes a
-                los temas de la partida. El código de sala identifica la mesa.
-                Una conexión <code>wss://</code> cifra el trayecto hasta el
-                broker. El acceso a los mensajes depende de los permisos
-                configurados en ese servidor.
+                Comparte el código solo con tu grupo. Cualquiera que lo conozca
+                y acceda al tráfico de la sala puede descifrar sus mensajes.
+                Para que el código sea más difícil de adivinar, elige uno más
+                largo y poco predecible.
             </p>
             <ul>
                 <li>
-                    Se publican el alias, el número del avatar, un identificador
-                    derivado del código de sala, identificadores aleatorios de
-                    sesión y avisos de conexión. Usa un alias y un código de
-                    sala que no incluyan nombres reales, datos de contacto ni
-                    secretos.
+                    El broker puede ver los temas MQTT, que contienen un
+                    identificador derivado del código y, en algunas rutas, un
+                    identificador aleatorio de conexión. También puede observar
+                    cuándo se envían los mensajes y su tamaño.
                 </li>
                 <li>
-                    También se publican las jugadas, los turnos, las
-                    puntuaciones, las cartas visibles, la mano de cada invitado
-                    y el recuento al cerrar la ronda. El orden del mazo
+                    Los alias, las jugadas, las manos, las puntuaciones y los
+                    avisos de conexión viajan cifrados. El orden del mazo
                     pendiente se conserva en el navegador del anfitrión.
                 </li>
                 <li>
                     Si configuras un usuario y contraseña MQTT, se envían al
-                    broker al conectar para autenticarte y quedan fuera de los
-                    mensajes de partida. El operador del broker puede conocer la
-                    dirección IP desde la que te conectas.
+                    broker al conectar para autenticarte. Una conexión
+                    <code>wss://</code> protege ese trayecto. El operador del
+                    broker puede conocer la dirección IP desde la que te
+                    conectas.
                 </li>
                 <li>
                     El navegador guarda el perfil, el código de sala y la

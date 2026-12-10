@@ -13,7 +13,7 @@ const meta = {
     component: RoomLobby,
     parameters: { layout: "fullscreen" },
     args: {
-        room: "MESA-27",
+        room: "LUNAROJA",
         account: guest.account,
         status: "CONNECTING",
         error: "",

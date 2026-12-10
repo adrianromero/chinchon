@@ -7,6 +7,8 @@ import { expect, fn } from "storybook/test";
 import { HomeScreen } from "../src/ChinchonPresentation";
 import I18NProvider from "../src/Localization";
 
+const exampleCode = "LUNAROJA";
+
 function HomeExample(props: {
     initialRoom: string;
     brokerAvailable: boolean;
@@ -32,7 +34,7 @@ const meta = {
     title: "Pantallas/Portada",
     component: HomeExample,
     parameters: { layout: "fullscreen" },
-    args: { initialRoom: "MESA-27", brokerAvailable: true, navigate: fn() },
+    args: { initialRoom: exampleCode, brokerAvailable: true, navigate: fn() },
 } satisfies Meta<typeof HomeExample>;
 
 export default meta;
@@ -45,9 +47,14 @@ export const UnirseConCodigo: Story = {
     play: async ({ args, canvas, userEvent }) => {
         const join = canvas.getByRole("button", { name: /unirme/i });
         await expect(join).toBeDisabled();
-        const code = canvas.getByRole("textbox", { name: "Juego" });
-        await userEvent.type(code, "mesa-27");
-        await expect(code).toHaveValue("mesa-27");
+        const code = canvas.getByRole("textbox", {
+            name: "Juego",
+        });
+        await userEvent.type(code, "sietele");
+        await expect(join).toBeDisabled();
+        await userEvent.clear(code);
+        await userEvent.type(code, exampleCode.toLowerCase());
+        await expect(code).toHaveValue(exampleCode.toLowerCase());
         await userEvent.click(join);
         await expect(args.navigate).toHaveBeenCalledWith("join");
     },

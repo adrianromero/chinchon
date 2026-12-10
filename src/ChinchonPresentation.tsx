@@ -21,6 +21,7 @@ import Toolbar from "./components/Toolbar";
 import { mqttSettings, validBroker } from "./Config";
 import { useI18N } from "./Localization";
 import PlayingCard from "./components/cards/PlayingCard";
+import { normalizeRoomCode } from "./commons/roomCode";
 
 const chinchonTitle = `${import.meta.env.BASE_URL}images/logos/chinchon-title.webp`;
 // Paint the cards back to front so the ace sits on top of the fan.
@@ -36,7 +37,9 @@ type HomeScreenProps = {
 
 export function HomeScreen(props: HomeScreenProps) {
     const { t } = useI18N();
-    const canJoin = () => Boolean(props.room.trim()) && props.brokerAvailable;
+    const validCode = () => normalizeRoomCode(props.room) !== null;
+    const invalidCode = () => !!props.room.trim() && !validCode();
+    const canJoin = () => validCode() && props.brokerAvailable;
 
     return (
         <div class="chinchongame-home">
@@ -111,7 +114,16 @@ export function HomeScreen(props: HomeScreenProps) {
                         autocomplete="off"
                         autocapitalize="off"
                         spellcheck="false"
+                        aria-invalid={invalidCode()}
+                        aria-describedby={
+                            invalidCode() ? "room-code-error" : undefined
+                        }
                     />
+                    <Show when={invalidCode()}>
+                        <p id="room-code-error" class="chinchongame-code-error">
+                            {t("invalid_room_code")}
+                        </p>
+                    </Show>
                     <div class="chinchongame-gamebuttons">
                         <Show when={!props.brokerAvailable}>
                             <Button

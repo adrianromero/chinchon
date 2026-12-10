@@ -1,11 +1,10 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
-import { sha256 } from "@noble/hashes/sha2.js";
-import { bytesToHex } from "@noble/hashes/utils.js";
 import { connect } from "mqtt";
 import { mqttSettings } from "../Config";
 import { isRecord } from "../commons/validation";
+import { MAX_WIRE_LENGTH, roomCipher } from "./roomCipher";
 
 export const CONNECT_TIMEOUT = 20_000;
 export const RESUME_TIMEOUT = 60_000;
@@ -48,10 +47,8 @@ export function openLink(
     will: Packet,
     events: Events,
 ) {
-    const roomText = room.trim().normalize("NFC").toUpperCase();
-    const digest = sha256(new TextEncoder().encode(roomText));
-    const roomId = bytesToHex(digest.subarray(0, 20)).toUpperCase();
-    const prefix = "chinchon/v1/" + roomId + "/";
+    const { prefix, seal, open } = roomCipher(room);
+    const willTopic = prefix + willPath;
     const client = connect(mqttSettings.broker(), {
         clientId: "ch-" + id.replaceAll("-", "").slice(0, 20),
         username: mqttSettings.username() || undefined,
@@ -65,8 +62,8 @@ export function openLink(
         resubscribe: false,
         queueQoSZero: false,
         will: {
-            topic: prefix + willPath,
-            payload: JSON.stringify(will),
+            topic: willTopic,
+            payload: seal(willTopic, JSON.stringify(will)),
             qos: 1,
             retain: false,
         },
@@ -100,12 +97,14 @@ export function openLink(
             closed ||
             packet.retain ||
             !topic.startsWith(prefix) ||
-            bytes.length > 128_000
+            bytes.length > MAX_WIRE_LENGTH
         )
             return;
+        const plaintext = open(topic, bytes.toString());
+        if (plaintext === null) return;
         let msg: unknown;
         try {
-            msg = JSON.parse(bytes.toString());
+            msg = JSON.parse(plaintext);
         } catch {
             return;
         }
@@ -115,11 +114,12 @@ export function openLink(
 
     return {
         send(path: string, value: Packet) {
-            if (!closed && ready && client.connected)
-                client.publish(prefix + path, JSON.stringify(value), {
-                    qos: 1,
-                    retain: false,
-                });
+            if (closed || !ready || !client.connected) return;
+            const topic = prefix + path;
+            client.publish(topic, seal(topic, JSON.stringify(value)), {
+                qos: 1,
+                retain: false,
+            });
         },
         ready: () => ready && !closed && client.connected,
         close() {

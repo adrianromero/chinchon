@@ -22,6 +22,7 @@ El registro de la BNE indica que la obra histórica está en dominio público y 
 
 | Dependencia directa | Licencia declarada |
 | --- | --- |
+| `@noble/ciphers` | MIT |
 | `@noble/hashes` | MIT |
 | `@solid-primitives/i18n` | MIT |
 | `lucide-solid` | ISC, con avisos MIT para los iconos procedentes de Feather |

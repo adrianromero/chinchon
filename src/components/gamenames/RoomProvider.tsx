@@ -8,36 +8,28 @@ import { Component, createSignal } from "solid-js";
 import { JSX } from "solid-js/jsx-runtime";
 import { RoomContext } from "./Room";
 import { readPreference, savePreference } from "../../commons/preferences";
+import { generateRoomCode, normalizeRoomCode } from "../../commons/roomCode";
 
 export type RoomProviderProps = {
     children: JSX.Element;
 };
 
-const generateRandomRoom = (length: number = 6): string => {
-    const characters: string = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    let result: string = "";
-
-    for (let i = 0; i < length; i++) {
-        const randomIndex = Math.floor(Math.random() * characters.length);
-        result += characters.charAt(randomIndex);
-    }
-
-    return result;
-};
-
 const RoomProvider: Component<RoomProviderProps> = props => {
-    const key = "chinchon-room-" + location.search;
-    const savedRoom = readPreference(
-        key,
-        value => (value.trim() ? value : null),
-        generateRandomRoom,
+    const key = "chinchon-room-v2-" + location.search;
+    const savedRoom = readPreference(key, normalizeRoomCode, () =>
+        readPreference(
+            "chinchon-room-" + location.search,
+            normalizeRoomCode,
+            generateRoomCode,
+        ),
     );
     savePreference(key, savedRoom);
 
     const [room, setRoom] = createSignal(savedRoom);
     const updateRoom = (value: string) => {
         setRoom(value);
-        if (value.trim()) savePreference(key, value);
+        const code = normalizeRoomCode(value);
+        if (code) savePreference(key, code);
     };
 
     return (

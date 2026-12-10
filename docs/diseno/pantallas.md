@@ -7,20 +7,20 @@ Las medidas son **ancho × alto del área disponible para la página, en píxele
 | Entorno | Ventanas de prueba | Uso |
 | --- | --- | --- |
 | Móvil | 360 × 640, 375 × 667, 390 × 844 | Jugar en vertical, con siete u ocho cartas y acciones táctiles. |
-| Móvil apaisado | 844 × 390 | Aprovechar las columnas para compartir el espacio entre tapete y mano. |
+| Móvil apaisado | 844 × 390 | Desplazarse del tapete a la mano cuando falta altura. |
 | Tableta | 768 × 1024 y 1024 × 768 | Conservar legibilidad y uso táctil en ambas orientaciones. |
 | Escritorio | 1280 × 720, 1366 × 768, 1440 × 900 y 1920 × 1080 | Mantener la portada y los controles de turno en una sola vista, también en portátil. |
 
 ## Distribución y tamaños
 
 - La aplicación usa una fuente base del 100 % y espaciados fijos. Los campos de portada, perfil y conexión MQTT comparten altura y ancho máximo.
-- En la portada, la ilustración y el formulario se colocan lado a lado cuando caben. La mano admite hasta ocho cartas por fila y las reparte en varias filas cuando alcanzan su ancho mínimo.
-- La mesa compacta el espacio vertical a **700 px de alto o menos**. Si además hay **621 px de ancho o más**, el tapete y la mano se sitúan en columnas para dejar espacio a las acciones.
+- En la portada, la ilustración y el formulario se colocan lado a lado cuando caben.
+- La mesa siempre muestra el tapete arriba y la mano debajo. La mano admite hasta ocho cartas por fila y se reparte en varias filas cuando las cartas alcanzan su ancho mínimo. Si falta altura, la página se desplaza para acceder a las cartas y las acciones.
 - La guía y la galería ajustan los títulos y márgenes de forma gradual. La galería distribuye las cartas según el ancho disponible.
 
 ## Criterios de ajuste
 
-- La portada, el perfil, las salas y el turno de juego deben caber en las ventanas de referencia. El ancho y el alto determinan la composición.
+- Las pantallas se ajustan al ancho de las ventanas de referencia y permiten desplazarse si el contenido supera la altura disponible.
 - Todas las pantallas comparten el contenedor principal y la barra de herramientas. El contenedor respeta las zonas seguras del dispositivo y añade un margen superior común. La portada sitúa los créditos al pie del área útil. Si falta altura, la página puede desplazarse hasta los créditos.
 - La prueba de mesa incluye cinco jugadores, una mano de ocho cartas y las acciones para descartar o cerrar. Las cartas se pueden tocar sin solaparse y se conservan la selección y el foco de teclado.
 - El recuento debe permitir inspeccionar los cinco resultados conservando accesible el avance de ronda. La guía mantiene el desplazamiento vertical de lectura.

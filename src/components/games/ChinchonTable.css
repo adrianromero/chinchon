@@ -289,7 +289,6 @@
 }
 .table-hand-cards {
     --hand-gap: 6px;
-    --hand-card-min-width: 58px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -299,12 +298,7 @@
 .table-card {
     display: block;
     /* Ocho cartas si caben; las siguientes pasan de fila al llegar al mínimo. */
-    flex: 0 0
-        clamp(
-            var(--hand-card-min-width),
-            (100% - 7 * var(--hand-gap)) / 8,
-            114px
-        );
+    flex: 0 0 clamp(58px, (100% - 7 * var(--hand-gap)) / 8, 114px);
 }
 .table-card-shifting {
     animation: table-hand-shift var(--motion-standard) var(--motion-out)
@@ -508,65 +502,4 @@
 .table-result-hands:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: -2px;
-}
-@media (max-height: 700px) {
-    .table-result-hands {
-        min-height: 3.5rem;
-    }
-    .table-scores {
-        margin: 2px 0 4px;
-    }
-    .table-scores li {
-        padding: 3px;
-        row-gap: 2px;
-    }
-    .table-hand {
-        margin-top: 6px;
-    }
-    .table-felt {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-        padding-block: 7px;
-    }
-    .table-turn {
-        flex: 1 1 124px;
-        flex-wrap: wrap;
-    }
-    .table-turn-label {
-        flex-basis: 100%;
-    }
-    .table-piles {
-        flex: 1 0 134px;
-        gap: 12px;
-        margin-top: 0;
-    }
-    .table-pile {
-        width: 55px;
-    }
-    .table-hand-cards {
-        --hand-card-min-width: 54px;
-    }
-    .table-hand > header {
-        margin-bottom: 6px;
-    }
-    .table-actions {
-        margin-top: 4px;
-    }
-}
-
-@media (min-width: 621px) and (max-height: 700px) {
-    .chinchon-table:has(.table-felt) {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
-        column-gap: var(--screen-inset);
-        align-items: start;
-    }
-    .table-scores {
-        grid-column: 1 / -1;
-    }
-    .table-hand {
-        margin: 0;
-    }
 }

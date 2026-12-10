@@ -14,7 +14,7 @@ Las medidas son **ancho × alto del área disponible para la página, en píxele
 ## Distribución y tamaños
 
 - La aplicación usa una fuente base del 100 % y espaciados fijos. Los campos de portada, perfil y conexión MQTT comparten altura y ancho máximo.
-- En la portada, la ilustración y el formulario se colocan lado a lado cuando caben.
+- La portada siempre muestra la ilustración arriba y el formulario debajo.
 - La mesa siempre muestra el tapete arriba y la mano debajo. La mano admite hasta ocho cartas por fila y se reparte en varias filas cuando las cartas alcanzan su ancho mínimo. Si falta altura, la página se desplaza para acceder a las cartas y las acciones.
 - La guía y la galería ajustan los títulos y márgenes de forma gradual. La galería distribuye las cartas según el ancho disponible.
 

@@ -16,10 +16,8 @@
 }
 .chinchongame-content {
     box-sizing: border-box;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    justify-items: center;
     gap: var(--screen-gap);
     align-self: start;
     width: 100%;

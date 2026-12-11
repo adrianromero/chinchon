@@ -73,7 +73,7 @@ function applyAction(match: Match, action: Action, conn = HOST_PLAYER) {
     });
 }
 
-function exampleMatch(stage: Stage): Match {
+function exampleMatch(stage: Stage, playerCount = accounts.length): Match {
     const variant =
         stage === "quick" || stage === "quickEnd"
             ? "quick"
@@ -116,10 +116,11 @@ function exampleMatch(stage: Stage): Match {
         stage === "quickEnd" ||
         stage === "fullElimination" ||
         stage === "fullSpectator";
+    const dealtCount = playerCount * 7;
     const initial: Match = {
         variant,
         starter: 0,
-        seats: accounts.map((account, index) => ({
+        seats: accounts.slice(0, playerCount).map((account, index) => ({
             id: index === 0 ? HOST_PLAYER : "invited-" + index,
             account,
             hand: dealt.slice(index * 7, index * 7 + 7),
@@ -133,8 +134,8 @@ function exampleMatch(stage: Stage): Match {
                         : 0,
             eliminated: false,
         })),
-        stock: dealt.slice(36),
-        pile: [dealt[35]],
+        stock: dealt.slice(dealtCount + 1),
+        pile: [dealt[dealtCount]],
         current: stage === "other" ? 1 : 0,
         round: 1,
         turn: atLimit ? 80 : 1,
@@ -175,6 +176,7 @@ function exampleMatch(stage: Stage): Match {
 
 function TableExample(props: {
     stage: Stage;
+    playerCount?: 2 | 5;
     replay?: boolean;
     remote?: boolean;
     networkControl?: boolean;
@@ -182,7 +184,9 @@ function TableExample(props: {
     onBack: () => void;
     onAction: (action: Action) => void;
 }) {
-    const [match, setMatch] = createSignal(exampleMatch(props.stage));
+    const [match, setMatch] = createSignal(
+        exampleMatch(props.stage, props.playerCount),
+    );
     const [visible, setVisible] = createSignal(true);
     const [scene, setScene] = createSignal(1);
     const [reconnecting, setReconnecting] = createSignal(
@@ -190,7 +194,7 @@ function TableExample(props: {
     );
     const [connected, setConnected] = createSignal(props.stage !== "ended");
     const reset = () => {
-        setMatch(exampleMatch(props.stage));
+        setMatch(exampleMatch(props.stage, props.playerCount));
         setConnected(props.stage !== "ended");
         setVisible(true);
         setReconnecting(props.stage === "reconnect");
@@ -331,6 +335,10 @@ export const ReponerElMazo: Story = {
 export const Reparto: Story = { args: { replay: true } };
 export const CerrarYRecontar: Story = {
     args: { stage: "discard", replay: true },
+};
+export const CerrarYRecontarDosJugadores: Story = {
+    name: "Cerrar y recontar · 2 jugadores",
+    args: { ...CerrarYRecontar.args, playerCount: 2 },
 };
 export const Recuento: Story = {
     args: { stage: "results", replay: true },

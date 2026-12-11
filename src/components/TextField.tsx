@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
-import { createUniqueId, splitProps, type JSX } from "solid-js";
+import { createUniqueId, Show, splitProps, type JSX } from "solid-js";
 import "./TextField.css";
 
 type TextFieldProps = JSX.InputHTMLAttributes<HTMLInputElement> & {
@@ -9,6 +9,7 @@ type TextFieldProps = JSX.InputHTMLAttributes<HTMLInputElement> & {
     label: string;
     /** Los códigos de sala usan monoespaciada y los valores MQTT se alinean a la izquierda. */
     variant?: "room" | "connection";
+    error?: { message: string; visible: boolean };
 };
 
 export default function TextField(props: TextFieldProps) {
@@ -18,15 +19,23 @@ export default function TextField(props: TextFieldProps) {
         "variant",
         "class",
         "classList",
+        "error",
     ]);
     const fallbackId = createUniqueId();
     const id = () => field.id ?? fallbackId;
+    const errorId = () => `${id()}-error`;
+    const description = () =>
+        field.error?.visible
+            ? [input["aria-describedby"], errorId()].filter(Boolean).join(" ")
+            : input["aria-describedby"];
 
     return (
         <div class="chinchoncommons-inputcontainer">
             <input
                 {...input}
                 id={id()}
+                aria-invalid={field.error?.visible ?? input["aria-invalid"]}
+                aria-describedby={description()}
                 class={
                     field.class
                         ? `chinchoncommons-input ${field.class}`
@@ -41,6 +50,18 @@ export default function TextField(props: TextFieldProps) {
             <label for={id()} class="chinchoncommons-inputlabel">
                 {field.label}
             </label>
+            <Show when={field.error}>
+                {error => (
+                    <p
+                        id={errorId()}
+                        class="chinchoncommons-inputerror"
+                        role="alert"
+                        aria-hidden={!error().visible}
+                    >
+                        {error().message}
+                    </p>
+                )}
+            </Show>
         </div>
     );
 }

@@ -4,7 +4,7 @@
 import TextField from "./components/TextField";
 import Button from "./components/Button";
 import Toolbar from "./components/Toolbar";
-import { batch, createSignal, Show, type Component } from "solid-js";
+import { batch, createSignal, type Component } from "solid-js";
 import { mqttSettings, validBroker } from "./Config";
 
 import "./ChinchonMqttSettings.css";
@@ -61,18 +61,14 @@ export function MqttSettingsForm(props: {
                     spellcheck={false}
                     value={broker()}
                     onInput={e => setBroker(e.currentTarget.value)}
-                    aria-invalid={!canAccept()}
-                    aria-describedby={
-                        !canAccept() ? "mqtt-url-error" : undefined
-                    }
+                    error={{
+                        message:
+                            location.protocol === "https:"
+                                ? "Introduce una dirección segura wss://."
+                                : "Introduce una dirección ws:// o wss://.",
+                        visible: !canAccept(),
+                    }}
                 />
-                <Show when={!canAccept()}>
-                    <p id="mqtt-url-error" role="alert">
-                        {location.protocol === "https:"
-                            ? "Introduce una dirección segura wss://."
-                            : "Introduce una dirección ws:// o wss://."}
-                    </p>
-                </Show>
                 <TextField
                     label="Usuario (opcional)"
                     variant="connection"

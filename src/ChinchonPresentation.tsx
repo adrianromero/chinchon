@@ -114,16 +114,11 @@ export function HomeScreen(props: HomeScreenProps) {
                         autocomplete="off"
                         autocapitalize="off"
                         spellcheck="false"
-                        aria-invalid={invalidCode()}
-                        aria-describedby={
-                            invalidCode() ? "room-code-error" : undefined
-                        }
+                        error={{
+                            message: t("invalid_room_code"),
+                            visible: invalidCode(),
+                        }}
                     />
-                    <Show when={invalidCode()}>
-                        <p id="room-code-error" class="chinchongame-code-error">
-                            {t("invalid_room_code")}
-                        </p>
-                    </Show>
                     <div class="chinchongame-gamebuttons">
                         <Show when={!props.brokerAvailable}>
                             <Button

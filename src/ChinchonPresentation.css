@@ -89,9 +89,6 @@
     display: grid;
     gap: 8px;
 }
-.chinchongame-code-error {
-    margin: 0;
-}
 .chinchongame-home > .chinchon-credits {
     justify-self: stretch;
     margin-inline: var(--screen-inset);

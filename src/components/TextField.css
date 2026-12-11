@@ -34,6 +34,26 @@ SPDX-License-Identifier: MIT
     color: var(--text-muted);
 }
 
+.chinchoncommons-inputcontainer:has(> .chinchoncommons-inputerror) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+}
+
+.chinchoncommons-inputerror {
+    margin: 0;
+    min-block-size: 2lh;
+    color: var(--danger);
+    text-align: start;
+    font-size: 0.9rem;
+    line-height: 1.125rem;
+    overflow-wrap: anywhere;
+}
+
+.chinchoncommons-inputerror[aria-hidden="true"] {
+    visibility: hidden;
+}
+
 @media (hover: hover) {
     .chinchoncommons-input:hover {
         outline: none;

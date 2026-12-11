@@ -42,12 +42,14 @@ SPDX-License-Identifier: MIT
 
 .chinchoncommons-inputerror {
     margin: 0;
-    min-block-size: 2lh;
+    min-block-size: 1lh;
     color: var(--danger);
     text-align: start;
     font-size: 0.9rem;
     line-height: 1.125rem;
-    overflow-wrap: anywhere;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .chinchoncommons-inputerror[aria-hidden="true"] {

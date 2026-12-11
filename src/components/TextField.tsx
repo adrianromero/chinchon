@@ -57,6 +57,7 @@ export default function TextField(props: TextFieldProps) {
                         class="chinchoncommons-inputerror"
                         role="alert"
                         aria-hidden={!error().visible}
+                        title={error().visible ? error().message : undefined}
                     >
                         {error().message}
                     </p>

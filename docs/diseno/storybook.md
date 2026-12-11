@@ -4,7 +4,7 @@ Ejecuta `npm run storybook` y abre [el catálogo local](http://localhost:6006/).
 
 | Grupo | Qué revisar |
 | --- | --- |
-| Componentes | [Botones](http://localhost:6006/?path=/story/componentes-botones--primario) con variantes y estados, [campos](http://localhost:6006/?path=/story/componentes-campos--alias), [barra de herramientas](http://localhost:6006/?path=/story/componentes-barra-de-herramientas--con-perfil) y [diálogos](http://localhost:6006/?path=/story/componentes-dialogos--opciones). |
+| Componentes | [Botones](http://localhost:6006/?path=/story/componentes-botones--primario) con variantes y estados, [campos](http://localhost:6006/?path=/story/componentes-campos--alias), [barra de herramientas](http://localhost:6006/?path=/story/componentes-barra-de-herramientas--con-perfil) [selector de modalidad](http://localhost:6006/?path=/story/componentes-selector-de-modalidad--disponible) y [diálogos](http://localhost:6006/?path=/story/componentes-dialogos--opciones). |
 | Entrada al juego | [Portada](http://localhost:6006/?path=/story/pantallas-portada--normal), [perfil](http://localhost:6006/?path=/story/pantallas-perfil--editar-perfil), [conexión MQTT](http://localhost:6006/?path=/story/pantallas-conexion-mqtt--configuracion) y [sala](http://localhost:6006/?path=/story/pantallas-sala-de-juego--conectando), desde el intento de conexión hasta el inicio o el error. |
 | Partida | [Mesa de juego](http://localhost:6006/?path=/story/pantallas-mesa-de-juego--robar) con robo, descarte, pausa, recuento, fin y reconexión. Las jugadas de la historia se aplican al motor local con una baraja de ejemplo. |
 | Baraja | [Baraja completa](http://localhost:6006/?path=/story/baraja--completa), con las 48 cartas de los cuatro palos, tres comodines y el reverso. |

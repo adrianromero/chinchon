@@ -1,0 +1,19 @@
+/* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.chinchon-variant-select select {
+    appearance: none;
+    padding-inline: 2rem;
+    cursor: pointer;
+}
+.chinchon-variant-select select:disabled {
+    border-color: var(--border);
+    opacity: 0.65;
+    cursor: default;
+}
+.chinchon-variant-select > svg {
+    position: absolute;
+    inset-inline-end: 0.75rem;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+}

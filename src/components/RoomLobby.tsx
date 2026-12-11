@@ -1,17 +1,16 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
-import ChevronDown from "lucide-solid/icons/chevron-down";
-import { createUniqueId, For, Show } from "solid-js";
+import { Show } from "solid-js";
 import ChinchonRoomStatusConnecting from "../ChinchonRoomStatusConnecting";
 import { MAX_PLAYERS } from "../gamecomm/CommContextHooks";
 import Button from "./Button";
-import { isVariant, variants, type Variant } from "./games/chinchon/model";
+import type { Variant } from "./games/chinchon/model";
 import type { Account } from "./gamenames/Account";
 import Player from "./Player";
 import Players, { type ComponentPlayer } from "./Players";
 import Toolbar from "./Toolbar";
-import "./TextField.css";
+import VariantSelect from "./VariantSelect";
 import "./RoomLobby.css";
 
 type RoomLobbyProps = {
@@ -30,8 +29,6 @@ type RoomLobbyProps = {
 };
 
 export default function RoomLobby(props: RoomLobbyProps) {
-    const variantId = createUniqueId();
-
     return (
         <div class="chinchon-lobby">
             <Toolbar logo>
@@ -83,37 +80,13 @@ export default function RoomLobby(props: RoomLobbyProps) {
                         <Players players={host().players} />
                         <Show when={host().onVariant}>
                             {onVariant => (
-                                <div class="chinchoncommons-inputcontainer chinchon-lobby-variant">
-                                    <select
-                                        id={variantId}
-                                        class="chinchoncommons-input"
-                                        value={host().variant ?? "classic"}
-                                        disabled={
-                                            props.status === "CONNECTED-READY"
-                                        }
-                                        onChange={event => {
-                                            const value =
-                                                event.currentTarget.value;
-                                            if (isVariant(value))
-                                                onVariant()(value);
-                                        }}
-                                    >
-                                        <For each={Object.entries(variants)}>
-                                            {([id, rules]) => (
-                                                <option value={id}>
-                                                    {rules.label}
-                                                </option>
-                                            )}
-                                        </For>
-                                    </select>
-                                    <label
-                                        for={variantId}
-                                        class="chinchoncommons-inputlabel"
-                                    >
-                                        Modalidad
-                                    </label>
-                                    <ChevronDown aria-hidden="true" size={18} />
-                                </div>
+                                <VariantSelect
+                                    value={host().variant ?? "classic"}
+                                    disabled={
+                                        props.status === "CONNECTED-READY"
+                                    }
+                                    onChange={onVariant()}
+                                />
                             )}
                         </Show>
                     </section>

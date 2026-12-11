@@ -1,10 +1,11 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
-import { Show } from "solid-js";
+import { For, Show } from "solid-js";
 import ChinchonRoomStatusConnecting from "../ChinchonRoomStatusConnecting";
 import { MAX_PLAYERS } from "../gamecomm/CommContextHooks";
 import Button from "./Button";
+import { isVariant, variants, type Variant } from "./games/chinchon/model";
 import type { Account } from "./gamenames/Account";
 import Player from "./Player";
 import Players, { type ComponentPlayer } from "./Players";
@@ -21,6 +22,8 @@ type RoomLobbyProps = {
         players: ComponentPlayer[];
         networkNotice: string;
         onStart: () => void;
+        variant?: Variant;
+        onVariant?: (variant: Variant) => void;
     };
 };
 
@@ -74,6 +77,33 @@ export default function RoomLobby(props: RoomLobbyProps) {
                             mínimo 2
                         </p>
                         <Players players={host().players} />
+                        <Show when={host().onVariant}>
+                            {onVariant => (
+                                <label class="chinchon-lobby-variant">
+                                    Modalidad
+                                    <select
+                                        value={host().variant ?? "classic"}
+                                        disabled={
+                                            props.status === "CONNECTED-READY"
+                                        }
+                                        onChange={event => {
+                                            const value =
+                                                event.currentTarget.value;
+                                            if (isVariant(value))
+                                                onVariant()(value);
+                                        }}
+                                    >
+                                        <For each={Object.entries(variants)}>
+                                            {([id, rules]) => (
+                                                <option value={id}>
+                                                    {rules.label}
+                                                </option>
+                                            )}
+                                        </For>
+                                    </select>
+                                </label>
+                            )}
+                        </Show>
                     </section>
                 )}
             </Show>

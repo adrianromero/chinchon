@@ -36,7 +36,11 @@ type Stage =
     | "results"
     | "finished"
     | "reconnect"
-    | "ended";
+    | "ended"
+    | "quick"
+    | "quickEnd"
+    | "fullElimination"
+    | "fullSpectator";
 
 const accounts = [
     { name: "Lola", avatar: 2 },
@@ -70,10 +74,32 @@ function applyAction(match: Match, action: Action, conn = HOST_PLAYER) {
 }
 
 function exampleMatch(stage: Stage): Match {
-    const cards = deck();
+    const variant =
+        stage === "quick" || stage === "quickEnd"
+            ? "quick"
+            : stage === "fullElimination" || stage === "fullSpectator"
+              ? "full"
+              : "classic";
+    const cards = deck(variant);
     const mixed = cards.map(
         (_, index) => cards[(index * 13 + 19) % cards.length],
     );
+    const featureCards: Card[] =
+        variant === "full"
+            ? [
+                  { joker: 1 },
+                  { suit: "copas", rank: 8 },
+                  { suit: "copas", rank: 9 },
+              ]
+            : variant === "quick"
+              ? [{ joker: 1 }, { joker: 2 }]
+              : [];
+    const variantCards = [
+        ...featureCards,
+        ...mixed.filter(
+            card => !featureCards.some(feature => sameCard(feature, card)),
+        ),
+    ];
     const dealt =
         stage === "discard"
             ? [
@@ -83,19 +109,35 @@ function exampleMatch(stage: Stage): Match {
                   ),
                   closingHand[7],
               ]
-            : mixed;
+            : variantCards;
+    const atLimit =
+        stage === "results" ||
+        stage === "finished" ||
+        stage === "quickEnd" ||
+        stage === "fullElimination" ||
+        stage === "fullSpectator";
     const initial: Match = {
+        variant,
+        starter: 0,
         seats: accounts.map((account, index) => ({
             id: index === 0 ? HOST_PLAYER : "invited-" + index,
             account,
             hand: dealt.slice(index * 7, index * 7 + 7),
-            score: stage === "finished" && index === 1 ? 99 : 0,
+            score:
+                index === 0 && variant === "full"
+                    ? 99
+                    : index === 1 && stage === "finished"
+                      ? 99
+                      : index === 1 && stage === "quickEnd"
+                        ? 49
+                        : 0,
+            eliminated: false,
         })),
         stock: dealt.slice(36),
         pile: [dealt[35]],
         current: stage === "other" ? 1 : 0,
         round: 1,
-        turn: stage === "results" || stage === "finished" ? 80 : 1,
+        turn: atLimit ? 80 : 1,
         revision: 0,
         phase: "draw",
         forbidden: null,
@@ -109,7 +151,7 @@ function exampleMatch(stage: Stage): Match {
         );
     }
 
-    if (stage !== "discard" && stage !== "results" && stage !== "finished") {
+    if (stage !== "discard" && !atLimit) {
         return initial;
     }
 
@@ -120,12 +162,15 @@ function exampleMatch(stage: Stage): Match {
     });
     if (stage === "discard") return drawn;
 
-    return applyAction(drawn, {
+    const result = applyAction(drawn, {
         type: "discard",
         card: drawn.seats[0].hand.at(-1)!,
         close: false,
         revision: drawn.revision,
     });
+    return stage === "fullSpectator"
+        ? applyAction(result, { type: "nextRound", revision: result.revision })
+        : result;
 }
 
 function TableExample(props: {
@@ -297,6 +342,59 @@ export const Recuento: Story = {
         const table = canvas.getByRole("main").getBoundingClientRect();
         await expect(toolbar.left).toBeCloseTo(table.left, 1);
         await expect(toolbar.right).toBeCloseTo(table.right, 1);
+    },
+};
+export const RapidaConComodines: Story = {
+    name: "Rápida con comodines",
+    args: { stage: "quick" },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByRole("button", { name: "Comodín 1" }),
+        ).toBeVisible();
+        await expect(
+            canvas.getByRole("button", { name: "Comodín 2" }),
+        ).toBeVisible();
+    },
+};
+export const FinalDeRapida: Story = {
+    name: "Final de Rápida",
+    args: { stage: "quickEnd" },
+    play: async ({ canvas }) => {
+        await waitFor(() =>
+            expect(
+                canvas.getByRole("heading", { name: /Victoria/ }),
+            ).toBeVisible(),
+        );
+    },
+};
+export const Eliminacion48Cartas: Story = {
+    name: "48 cartas · Eliminación",
+    args: { stage: "fullElimination" },
+    play: async ({ canvas }) => {
+        await expect(canvas.getByText("Fuera de juego")).toBeVisible();
+        await waitFor(() =>
+            expect(
+                canvas.getByRole("img", { name: "8 de copas" }),
+            ).toBeVisible(),
+        );
+        await expect(
+            canvas.getByRole("img", { name: "9 de copas" }),
+        ).toBeVisible();
+        await expect(
+            canvas.getByRole("button", { name: "Siguiente ronda" }),
+        ).toBeEnabled();
+    },
+};
+export const Espectador48Cartas: Story = {
+    name: "48 cartas · Espectador",
+    args: { stage: "fullSpectator" },
+    play: async ({ canvas }) => {
+        await expect(
+            canvas.getByText(/Puedes seguir viendo la partida/),
+        ).toBeVisible();
+        await expect(
+            canvas.getByRole("button", { name: "Robar del mazo" }),
+        ).toBeDisabled();
     },
 };
 export const ResultadoFinal: Story = {

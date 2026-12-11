@@ -4,48 +4,61 @@
 
 ## Qué partida vamos a jugar
 
-De dos a cinco amigos juegan individualmente con una baraja española de 40 cartas. Cada jugador empieza con cero puntos e intenta formar grupos con sus siete cartas. Las cartas sueltas suman puntos en contra. Gana quien cierre con una escalera de siete o quien tenga menos puntos al terminar la partida.
+De dos a cinco jugadores juegan individualmente. Antes del primer reparto, el anfitrión elige la modalidad en la sala. Todos empiezan con cero puntos e intentan ligar sus siete cartas. Las cartas sueltas suman puntos en contra.
 
-Este reglamento fija una sola variante. El orden de las cartas y el valor de las figuras siguen la edición de 40 cartas del reglamento de Fournier. La distinción entre el premio de −10 por ligar siete cartas en dos grupos y la victoria inmediata por escalera de siete también aparece en Ludoteka. Las mesas tradicionales difieren en el corte, los comodines, la colocación de sobrantes y el final. Las siguientes secciones definen las decisiones de esta mesa. [Fournier, instrucciones del juego](https://www.nhfournier.es/como-jugar/chinchon/) · [Ludoteka, reglas y modalidades](https://www.ludoteka.com/juegos/chinchon/reglas)
+| Modalidad | Baraja                    | Final por puntos                                                          |
+| --------- | ------------------------- | ------------------------------------------------------------------------- |
+| Clásica   | 40 cartas                 | Cuando alguien llega a 100 o más, gana el total más bajo.                 |
+| Rápida    | 40 cartas y dos comodines | Cuando alguien llega a 50 o más, gana el total más bajo.                  |
+| 48 cartas | 48 cartas y dos comodines | Quien llega a 100 o más queda eliminado. Gana el último jugador en juego. |
+
+El reparto, los turnos, el cierre y el recuento individual funcionan igual en las tres modalidades. Quien cierra con un chinchón gana la partida en cualquiera de ellas.
 
 ## Cartas y combinaciones
 
-Cada palo —oros, copas, espadas y bastos— tiene la misma serie de diez cartas. Hay un único ejemplar de cada carta y se juega sin comodines.
+Cada palo —oros, copas, espadas y bastos— tiene la misma serie. En Clásica y Rápida, el orden y los puntos son los de esta tabla.
 
 | Carta | As | 2 | 3 | 4 | 5 | 6 | 7 | Sota | Caballo | Rey |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Índice impreso | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 10 | 11 | 12 |
 | Puntos si queda suelta | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 
+En **48 cartas**, el ocho y el nueve van entre el siete y la sota. Del as al nueve, cada carta vale su número. Sota, caballo y rey valen 10, 11 y 12 puntos. En Rápida y 48 cartas, cada comodín suelto vale 10 puntos.
+
 - **Trío o cuarteto.** Tres o cuatro cartas del mismo índice, cada una de un palo distinto.
-- **Escalera.** Tres o más cartas consecutivas del mismo palo en el orden de la tabla. El 6, el 7 y la sota de copas forman escalera. El caballo, el rey y el as de copas dejan de ser consecutivos al pasar del rey al as.
-- **Chinchón.** Una sola escalera de siete cartas. También puede empezar en el 2, el 3 o el 4.
+- **Escalera.** Tres o más cartas consecutivas del mismo palo en el orden de la tabla. El 6, el 7 y la sota de copas forman escalera en Clásica y Rápida. En 48 cartas, el 7, el 8 y el 9 del mismo palo son consecutivos. El caballo, el rey y el as de copas dejan de ser consecutivos al pasar del rey al as.
+- **Comodín.** Sustituye una carta del grupo. Cada grupo debe contener al menos dos cartas de palo. Por ejemplo, en 48 cartas, un 7 de oros, un comodín y un 9 de oros pueden formar escalera.
+- **Chinchón.** Una sola escalera de siete cartas sin comodines.
 - Cada carta cuenta en un solo grupo. Las combinaciones se calculan sobre la mano completa y son independientes del orden visual. Se mantienen privadas hasta el cierre.
 
 ## Reparto y turno
 
-1. El orden de asientos queda fijado al empezar la partida. En la primera ronda empieza el asiento inicial. En las siguientes empieza el siguiente asiento, volviendo al primero después del último.
-2. En cada ronda se reúnen y barajan las 40 cartas. Se reparten siete a cada jugador, de una en una por vueltas desde quien empieza. Se descubre una carta para iniciar la pila de descarte. Las demás forman el mazo oculto.
+1. El orden de asientos queda fijado al empezar la partida. En la primera ronda empieza el asiento inicial. En las siguientes empieza el siguiente asiento en juego, volviendo al primero después del último.
+2. En cada ronda se reúne y baraja la baraja de la modalidad. Se reparten siete cartas a cada jugador en juego, de una en una por vueltas desde quien empieza. Se descubre una carta para iniciar la pila de descarte. Las demás forman el mazo oculto.
 3. En su turno, el jugador roba la carta superior del mazo o la carta visible del descarte. Tiene temporalmente ocho cartas. Escoge una de ellas y la deja encima del descarte. Si tomó la carta visible debe descartar una diferente. Si robó del mazo puede descartar la recién robada.
 4. Al descartar puede **pasar el turno** al siguiente asiento o **cerrar la ronda** si cumple las condiciones. Puede cerrar desde su primer turno. Cumplir las condiciones permite seguir jugando si lo desea.
 
-Las rondas empiezan con 25, 18, 11 o 4 cartas ocultas para dos, tres, cuatro o cinco jugadores, respectivamente. Al comienzo de un turno con el mazo vacío se conserva el descarte superior, se mezclan las demás cartas del descarte y pasan a formar el mazo. La carta visible sigue disponible. El estado intermedio entre robo y descarte puede tener la pila de descarte vacía.
+En Clásica el mazo oculto empieza con 25, 18, 11 o 4 cartas para dos, tres, cuatro o cinco jugadores, respectivamente. Rápida añade dos cartas a esas cantidades y 48 cartas añade diez. Al comienzo de un turno con el mazo vacío se conserva el descarte superior, se mezclan las demás cartas del descarte y pasan a formar el mazo. La carta visible sigue disponible. El estado intermedio entre robo y descarte puede tener la pila de descarte vacía.
 
 ## Cierre y puntos
 
 El cierre se declara **junto con el descarte**, sobre las siete cartas que quedan. Es válido si existe una distribución en grupos que cubra las siete, o que cubra seis y deje una sola carta de valor entre 1 y 5. Dos cartas sueltas que sumen cinco o menos impiden cerrar, salvo que haya otra distribución válida. No se puede cerrar entre turnos.
 
-| Mano del jugador que cierra | Resultado |
-|---|---|
-| Escalera de siete del mismo palo | Gana toda la partida de inmediato, con independencia del marcador anterior. |
-| Siete cartas ligadas en dos grupos | Resta 10 puntos de su total. El marcador puede ser negativo. |
-| Seis cartas ligadas y una suelta de hasta 5 | Suma el valor de esa carta. Si hay varias formas legales de cerrar, cuenta la de menor valor sobrante. |
+| Mano del jugador que cierra                                       | Resultado                                                                                              |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Escalera de siete del mismo palo sin comodines                    | Gana toda la partida de inmediato, con independencia del marcador anterior.                            |
+| Siete cartas ligadas en dos grupos, o en una escalera con comodín | Resta 10 puntos de su total. El marcador puede ser negativo.                                           |
+| Seis cartas ligadas y una suelta de hasta 5                       | Suma el valor de esa carta. Si hay varias formas legales de cerrar, cuenta la de menor valor sobrante. |
 
 Al cerrar se muestran las manos. Cada rival distribuye sus propias cartas en combinaciones disjuntas de forma que la suma de las sueltas sea la menor posible. El juego hace esta cuenta automáticamente. Un rival que liga sus siete cartas suma cero. El premio y la victoria inmediata están reservados a quien declara el cierre. En esta variante los grupos permanecen separados por jugador, así que las cartas de un rival no se añaden a los grupos de otro.
 
 **Límite de una ronda.** Un robo seguido de su descarte cuenta como un turno completado. Si nadie ha cerrado al terminar el turno 80, se muestran las manos y cada jugador suma el mínimo valor de sus cartas sueltas. Nadie recibe bonificación. Un cierre voluntario válido en el turno 80 tiene prioridad. El límite se cuenta por ronda y cubre también la situación en que todos se pasan cartas del descarte sin consumir el mazo.
 
-**Final por puntos.** Después de anotar simultáneamente los puntos de la ronda, si alguien alcanza o supera 100, se ordenan los totales de menor a mayor. Gana quien tenga el mínimo. Si hay varios mínimos, comparten la victoria. Todos permanecen en la mesa hasta ese momento. Cada nueva partida pone los totales a cero.
+**Final por puntos en Clásica y Rápida.** Después de anotar simultáneamente los puntos de la ronda, se comprueba el límite de la modalidad. Si alguien lo alcanza o supera, gana el total más bajo. Si hay varios mínimos, comparten la victoria.
+
+**Eliminación en 48 cartas.** Después de anotar el recuento, quienes alcancen o superen 100 puntos quedan fuera definitivamente. Pueden seguir viendo la partida. Los repartos y turnos continúan entre quienes siguen en juego hasta que quede una sola persona. Si todos los jugadores activos alcanzan el límite en la misma ronda, gana quien tenga el total más bajo. Si empatan, gana quien ocupe el primer asiento entre ellos en el orden inicial. El anfitrión abre la siguiente ronda aunque esté eliminado.
+
+Cada nueva partida pone los totales a cero.
 
 ## Ejemplos para verificar una implementación
 

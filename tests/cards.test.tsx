@@ -13,9 +13,7 @@ import {
 
 it("mantiene las ilustraciones, el índice y la cantidad de motivos al cambiar el descarte", () => {
     const target = document.createElement("div");
-    const [card, setCard] = createSignal<
-        Card | { suit: Card["suit"]; rank: 8 | 9 }
-    >({ suit: "oros", rank: 1 });
+    const [card, setCard] = createSignal<Card>({ suit: "oros", rank: 1 });
     const dispose = render(() => <PlayingCard {...card()} />, target);
     try {
         for (const suit of suits) {

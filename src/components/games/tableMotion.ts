@@ -69,7 +69,8 @@ export function measureAnchor(element: HTMLElement | null | undefined) {
 
 export type Anchor = NonNullable<ReturnType<typeof measureAnchor>>;
 
-export const cardKey = (card: Card) => `${card.suit}-${card.rank}`;
+export const cardKey = (card: Card) =>
+    card.joker ? `joker-${card.joker}` : `${card.suit}-${card.rank}`;
 
 const handElements = (table: HTMLElement) =>
     Array.from(

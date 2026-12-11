@@ -2,10 +2,23 @@ import type { Account } from "../../gamenames/Account";
 
 export const suits = ["oros", "copas", "espadas", "bastos"] as const;
 export const ranks = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12] as const;
-export type Card = {
+export const fullRanks = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+export type SuitedCard = {
     suit: (typeof suits)[number];
-    rank: (typeof ranks)[number];
+    rank: (typeof fullRanks)[number];
+    joker?: never;
 };
+export type Card = SuitedCard | { joker: 1 | 2; suit?: never; rank?: never };
+
+export const variants = {
+    classic: { label: "Clásica", ranks, jokers: 0, limit: 100 },
+    quick: { label: "Rápida", ranks, jokers: 2, limit: 50 },
+    full: { label: "48 cartas", ranks: fullRanks, jokers: 2, limit: 100 },
+} as const;
+export type Variant = keyof typeof variants;
+export const isVariant = (value: unknown): value is Variant =>
+    typeof value === "string" && Object.hasOwn(variants, value);
+
 export type Phase = "draw" | "discard" | "roundEnd" | "finished";
 export type Action = { revision: number } & (
     | { type: "draw"; from: "stock" | "discard" }
@@ -23,9 +36,11 @@ export type PlayerView = {
     account: Account;
     score: number;
     count: number;
+    eliminated: boolean;
 };
 export type TableView = {
     kind: "chinchon";
+    variant: Variant;
     revision: number;
     phase: Phase;
     round: number;
@@ -47,4 +62,4 @@ export type TableView = {
     winners: string[];
 };
 export const sameCard = (a: Card, b: Card) =>
-    a.rank === b.rank && a.suit === b.suit;
+    a.joker === b.joker && a.rank === b.rank && a.suit === b.suit;

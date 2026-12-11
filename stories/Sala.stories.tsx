@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
+import { createSignal } from "solid-js";
+import type { Variant } from "../src/components/games/chinchon/model";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { expect, fn } from "storybook/test";
 import RoomLobby from "../src/components/RoomLobby";
@@ -45,9 +47,29 @@ export const ListaParaEmpezar: Story = {
         account: player.account,
         host: { players: [player, guest], networkNotice: "", onStart: fn() },
     },
+    render: args => {
+        const [variant, setVariant] = createSignal<Variant>("classic");
+        return (
+            <RoomLobby
+                {...args}
+                host={{
+                    ...args.host!,
+                    variant: variant(),
+                    onVariant: setVariant,
+                }}
+            />
+        );
+    },
     play: async ({ args, canvas, userEvent }) => {
         const start = canvas.getByRole("button", { name: "Comenzar" });
         await expect(start).toBeEnabled();
+        const variant = canvas.getByRole("combobox", { name: "Modalidad" });
+        await expect(variant).toHaveValue("classic");
+        await userEvent.selectOptions(variant, "quick");
+        await expect(variant).toHaveValue("quick");
+        await userEvent.selectOptions(variant, "full");
+        await expect(variant).toHaveValue("full");
+        await userEvent.selectOptions(variant, "classic");
         await userEvent.click(start);
         await expect(args.host?.onStart).toHaveBeenCalledOnce();
     },

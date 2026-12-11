@@ -2,7 +2,11 @@
 // SPDX-License-Identifier: MIT
 
 import { describe, expect, it } from "vitest";
-import { game, type Match } from "../src/components/games/chinchon/engine";
+import {
+    createGame,
+    game,
+    type Match,
+} from "../src/components/games/chinchon/engine";
 import {
     arrangement,
     canClose,
@@ -10,13 +14,14 @@ import {
     isRun,
 } from "../src/components/games/chinchon/hands";
 import {
-    ranks,
+    fullRanks,
     suits,
     sameCard,
     type Card,
+    type Variant,
 } from "../src/components/games/chinchon/model";
 import { parseTableView } from "../src/components/games/chinchon/protocol";
-import { tableMove } from "../src/components/games/tableMotion";
+import { cardKey, tableMove } from "../src/components/games/tableMotion";
 
 const players = ["Ana", "Luis", "Leo", "Mar", "Paz"].map((name, avatar) => ({
     conn: name,
@@ -26,7 +31,11 @@ const players = ["Ana", "Luis", "Leo", "Mar", "Paz"].map((name, avatar) => ({
 
 function cards(spec: string): Card[] {
     return spec.split(" ").map(token => {
-        const rank = ranks.find(rank => rank === Number(token.slice(0, -1)));
+        if (token === "J1" || token === "J2")
+            return { joker: token === "J1" ? 1 : 2 };
+        const rank = fullRanks.find(
+            rank => rank === Number(token.slice(0, -1)),
+        );
         const suit = suits["OCEB".indexOf(token.slice(-1))];
         if (!rank || !suit) throw Error(`Carta desconocida: ${token}`);
         return { rank, suit };
@@ -45,17 +54,22 @@ const viewFor = (state: Match, seat: number) =>
     parseTableView(game.message(state, players[seat]));
 
 // A known opening hand for each seat, with the next stock card fixed for Ana.
-function position(hands: string[], nextCard: string) {
-    const s = game.init(players.slice(0, hands.length));
+function position(
+    hands: string[],
+    nextCard: string,
+    variant: Variant = "classic",
+) {
+    const s = createGame(() => variant).init(players.slice(0, hands.length));
     const drawn = cards(nextCard)[0];
     s.seats.forEach((seat, i) => {
         seat.hand = cards(hands[i]);
     });
     const taken = [drawn, ...s.seats.flatMap(seat => seat.hand)];
-    const remaining = deck().filter(
+    const available = deck(variant);
+    const remaining = available.filter(
         card => !taken.some(other => sameCard(card, other)),
     );
-    expect(remaining.length + taken.length).toBe(40);
+    expect(remaining.length + taken.length).toBe(available.length);
     s.pile = [remaining.pop()!];
     s.stock = [...remaining, drawn];
     return s;
@@ -98,7 +112,7 @@ describe("mesa y turnos", () => {
                 ...s.pile,
                 ...s.seats.flatMap(p => p.hand),
             ];
-            expect(new Set(all.map(c => c.rank + c.suit)).size).toBe(40);
+            expect(new Set(all.map(cardKey)).size).toBe(40);
             expect(s.current).toBe(0);
         },
     );
@@ -269,5 +283,123 @@ describe("recuento y final", () => {
         const end = endTurn(s, true);
         expect(end.seats.map(p => p.score)).toEqual([41, 100, 41]);
         expect(end.winners).toEqual(["Ana", "Leo"]);
+    });
+});
+
+describe("Rápida y 48 cartas", () => {
+    it.each([
+        ["quick", 42],
+        ["full", 50],
+    ] as const)(
+        "reparte %s con cinco jugadores y dos comodines distintos",
+        (variant, size) => {
+            const s = createGame(() => variant).init(players);
+            const all = [
+                ...s.stock,
+                ...s.pile,
+                ...s.seats.flatMap(seat => seat.hand),
+            ];
+            expect(new Set(all.map(cardKey)).size).toBe(size);
+            expect(all.filter(card => card.joker)).toHaveLength(2);
+            expect(s.stock).toHaveLength(size - 36);
+            expect(viewFor(s, 1)?.variant).toBe(variant);
+        },
+    );
+
+    it("reconoce comodines en grupos y el distinto orden de las dos barajas", () => {
+        expect(isRun(cards("6O 7O 10O"), "quick")).toBe(true);
+        expect(isRun(cards("6O 7O 10O"), "full")).toBe(false);
+        expect(isRun(cards("7O J1 9O"), "full")).toBe(true);
+        expect(isRun(cards("12O J1 1O"), "full")).toBe(false);
+        expect(isRun(cards("7O J1 J2"), "full")).toBe(false);
+        expect(canClose(cards("4O 4C J1 8B 9B J2 5O"), "full")).toBe(true);
+        expect(arrangement(cards("J1 10O 11C 12E"), false, "full").points).toBe(
+            43,
+        );
+    });
+
+    it("distingue la escalera con comodín del chinchón natural", () => {
+        const s = position(
+            ["4O 5O 6O 7O 10O 11O J1", "3C 4C 5C 1B 2B 3B 1E"],
+            "6C",
+            "quick",
+        );
+        const end = endTurn(s, true);
+        expect(end.phase).toBe("roundEnd");
+        expect(end.result?.hands[0].points).toBe(-10);
+        expect(end.winners).toEqual([]);
+    });
+
+    it("termina Rápida a partir de 50 y gana el marcador menor", () => {
+        const s = position(
+            ["4O 5O 6O 7O 10O 11O J1", "3C 4C 5C 1B 2B 3B 1E"],
+            "6C",
+            "quick",
+        );
+        s.seats[1].score = 48;
+        expect(endTurn(s, true).phase).toBe("roundEnd");
+        s.seats[1].score = 49;
+        const end = endTurn(s, true);
+        expect(end.seats[1].score).toBe(50);
+        expect(end.winners).toEqual(["Ana"]);
+    });
+
+    it("elimina al llegar a 100 y salta al anfitrión eliminado en repartos y turnos", () => {
+        const s = position(
+            [
+                "3C 4C 5C 1B 2B 3B 1E",
+                "4O 5O 6O 7O 8O 9O 10O",
+                "2O 2C 2E 4B 5B 6B 5E",
+            ],
+            "6C",
+            "full",
+        );
+        s.current = 1;
+        s.turn = 80;
+        s.seats[0].score = 99;
+        const end = endTurn(s, false);
+        expect(end.seats[0].score).toBe(100);
+        expect(end.phase).toBe("roundEnd");
+        expect(viewFor(end, 0)?.players[0].eliminated).toBe(true);
+
+        const next = act(end, { type: "nextRound" }, "Ana");
+        expect(next.current).toBe(1);
+        expect(viewFor(next, 0)?.hand).toEqual([]);
+        expect(act(next, { type: "draw", from: "stock" }, "Ana")).toBe(next);
+        expect(endTurn(endTurn(next, false), false).current).toBe(1);
+
+        const final = {
+            ...next,
+            turn: 80,
+            seats: next.seats.map((seat, index) =>
+                index === 2
+                    ? {
+                          ...seat,
+                          score: 100,
+                      }
+                    : seat,
+            ),
+        };
+        const finished = endTurn(final, false);
+        expect(finished.winners).toEqual(["Luis"]);
+        expect(
+            viewFor(finished, 0)?.result?.hands.map(hand => hand.id),
+        ).toEqual(["Luis", "Leo"]);
+    });
+
+    it("elige un solo ganador si todos cruzan 100 a la vez", () => {
+        const s = position(
+            ["4O 5O 6O 7O 8O 9O 1O", "3C 4C 5C 1B 2B 3B 1E"],
+            "6C",
+            "full",
+        );
+        s.turn = 80;
+        s.seats.forEach(seat => {
+            seat.score = 99;
+        });
+        const end = endTurn(s, false);
+        expect(end.seats.map(seat => seat.score)).toEqual([100, 100]);
+        expect(end.winners).toEqual(["Ana"]);
+        expect(end.seats.map(seat => seat.eliminated)).toEqual([false, true]);
     });
 });

@@ -13,7 +13,9 @@ import ChinchonRoomCreateConnecting from "./ChinchonRoomCreateConnecting";
 import { changeScreen } from "./components/ScreenTransition";
 import ChinchonTable from "./components/games/ChinchonTable";
 import EngineGame from "./components/games/EngineGame";
-import { game } from "./components/games/chinchon/engine";
+import { createGame } from "./components/games/chinchon/engine";
+
+import type { Variant } from "./components/games/chinchon/model";
 
 type ChinchonRoomCreateProps = {
     navigateBack: () => void;
@@ -22,6 +24,8 @@ const ChinchonRoomCreate: Component<ChinchonRoomCreateProps> = ({
     navigateBack,
 }) => {
     const [page, setPage] = createSignal("connecting");
+    const [variant, setVariant] = createSignal<Variant>("classic");
+    const game = createGame(variant);
 
     return (
         <CommGameProvider validateAction={isAction}>
@@ -29,6 +33,8 @@ const ChinchonRoomCreate: Component<ChinchonRoomCreateProps> = ({
             <Show when={page() === "connecting"}>
                 <ChinchonRoomCreateConnecting
                     navigateBack={navigateBack}
+                    variant={variant()}
+                    onVariant={setVariant}
                     route={next => changeScreen(() => setPage(next))}
                 />
             </Show>

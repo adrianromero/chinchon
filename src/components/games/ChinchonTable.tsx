@@ -21,6 +21,7 @@ import { avatars } from "../gamenames/Account";
 import {
     sameCard,
     suits,
+    variants,
     type Card,
     type RoundHand,
     type TableView,
@@ -35,11 +36,13 @@ import {
     tableMove,
     wantsTableMotion,
 } from "./tableMotion";
-import { deck } from "./chinchon/hands";
+import { deck, isRun } from "./chinchon/hands";
 import { parseTableView } from "./chinchon/protocol";
 import "./ChinchonTable.css";
 
-const cardsByKey = new Map(deck().map(card => [cardKey(card), card]));
+const cardsByKey = new Map(deck("full").map(card => [cardKey(card), card]));
+const cardLabel = (card: Card) =>
+    card.joker ? `Comodín ${card.joker}` : cardName(card.suit, card.rank);
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 const playerName = (view: TableView, id: string | null) =>
     view.players.find(p => p.id === id)?.account.name ?? "Jugador";
@@ -76,6 +79,11 @@ function Scoreboard(props: { view: TableView }) {
                                     {player().score} pts
                                     {id === props.view.self ? " · Tú" : ""}
                                 </span>
+                                <Show when={player().eliminated}>
+                                    <span class="table-player-points">
+                                        Fuera de juego
+                                    </span>
+                                </Show>
                             </div>
                         </li>
                     );
@@ -141,13 +149,14 @@ function HandResult(props: { view: TableView; hand: RoundHand }) {
                         <ResultCards
                             cards={cards}
                             label={
-                                cards[0].rank === cards[1].rank
-                                    ? cards.length === 4
-                                        ? "Cuarteto"
-                                        : "Trío"
-                                    : cards.length === 7
-                                      ? "Chinchón"
-                                      : "Escalera"
+                                isRun(cards, props.view.variant)
+                                    ? cards.length === 7 &&
+                                      cards.every(card => !card.joker)
+                                        ? "Chinchón"
+                                        : "Escalera"
+                                    : cards.length === 4
+                                      ? "Cuarteto"
+                                      : "Trío"
                             }
                         />
                     )}
@@ -308,6 +317,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
         (view()?.hand ?? [])
             .map(card => cardsByKey.get(cardKey(card))!)
             .sort((a, b) => {
+                if (a.joker || b.joker) return (a.joker ?? 0) - (b.joker ?? 0);
                 const suitOrder = suits.indexOf(a.suit) - suits.indexOf(b.suit);
                 return sortByRank()
                     ? a.rank - b.rank || suitOrder
@@ -347,6 +357,10 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
         selection()?.revision === view()?.revision
             ? selection()?.card
             : undefined;
+    const spectating = () =>
+        view()?.players.some(
+            player => player.id === view()?.self && player.eliminated,
+        );
     const myTurn = () => view()?.current === view()?.self;
     const drawing = () => myTurn() && view()?.phase === "draw";
     const discarding = () => myTurn() && view()?.phase === "discard";
@@ -377,7 +391,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
         if (!myTurn()) return `Turno de ${playerName(game, game.current)}`;
         if (drawing()) return "Tu turno · Roba una carta";
         return selected()
-            ? `Has elegido ${cardName(selected()!.suit, selected()!.rank).toLowerCase()}`
+            ? `Has elegido ${cardLabel(selected()!).toLowerCase()}`
             : "Tu turno · Elige un descarte";
     };
     const table = (
@@ -396,6 +410,9 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
             >
                 {game => (
                     <>
+                        <p class="table-variant">
+                            {variants[game().variant].label}
+                        </p>
                         <Scoreboard view={game()} />
                         <Show
                             when={!game().result || closing()}
@@ -444,10 +461,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                         aria-label="Robar del descarte"
                                         aria-description={
                                             game().top
-                                                ? cardName(
-                                                      game().top!.suit,
-                                                      game().top!.rank,
-                                                  )
+                                                ? cardLabel(game().top!)
                                                 : "Vacío"
                                         }
                                         disabled={!drawing() || !game().top}
@@ -464,7 +478,13 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                     </button>
                                 </div>
                             </section>
-                            <section class="table-hand">
+                            <Show when={spectating()}>
+                                <p class="table-hint">
+                                    Has quedado fuera de juego. Puedes seguir
+                                    viendo la partida.
+                                </p>
+                            </Show>
+                            <section class="table-hand" hidden={spectating()}>
                                 <header>
                                     <h2>Tu mano</h2>
                                     <Button
@@ -512,10 +532,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                                         "--deal-position":
                                                             position(),
                                                     }}
-                                                    aria-label={cardName(
-                                                        card.suit,
-                                                        card.rank,
-                                                    )}
+                                                    aria-label={cardLabel(card)}
                                                     aria-description={
                                                         forbidden()
                                                             ? "Carta robada del descarte"
@@ -587,10 +604,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                             Puedes cerrar descartando{" "}
                                             {game()
                                                 .closableDiscards.map(c =>
-                                                    cardName(
-                                                        c.suit,
-                                                        c.rank,
-                                                    ).toLowerCase(),
+                                                    cardLabel(c).toLowerCase(),
                                                 )
                                                 .join(" o ")}
                                             .

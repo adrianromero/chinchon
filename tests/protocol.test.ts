@@ -29,13 +29,13 @@ describe("mensajes de chinchón", () => {
         { type: "nextRound", revision: 1, note: "dato local" },
         {
             type: "discard",
-            card: { suit: "bastos", rank: 8 },
+            card: { suit: "bastos", rank: 13 },
             close: true,
             revision: 0,
         },
         {
             type: "discard",
-            card: { suit: "oros", rank: 9 },
+            card: { joker: 3 },
             close: true,
             revision: 0,
         },
@@ -64,6 +64,9 @@ describe("mensajes de chinchón", () => {
 
     it.each([
         { top: { suit: "picas", rank: 1 } },
+        { top: { joker: 1 } },
+        { top: { suit: "oros", rank: 8 } },
+        { variant: "unknown" },
         { self: "extraño" },
         { players: [view.players[0], view.players[0]] },
         { phase: "roundEnd" },

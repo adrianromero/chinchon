@@ -1,7 +1,15 @@
 import { isRecord, parseAccount } from "../../../commons/validation";
-import { ranks, suits, type Card, type Action, type TableView } from "./model";
+import {
+    fullRanks,
+    isVariant,
+    suits,
+    variants,
+    type Card,
+    type Action,
+    type TableView,
+} from "./model";
 
-const uint = (v: unknown) =>
+const uint = (v: unknown): v is number =>
     typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
 const integer = (v: unknown) =>
     typeof v === "number" && Number.isSafeInteger(v);
@@ -10,15 +18,14 @@ const hasExactFields = (value: Record<string, unknown>, fields: string[]) =>
     fields.every(field => Object.hasOwn(value, field));
 
 function card(v: unknown): v is Card {
+    if (!isRecord(v)) return false;
+    if (hasExactFields(v, ["joker"])) return v.joker === 1 || v.joker === 2;
     return (
-        isRecord(v) &&
         hasExactFields(v, ["suit", "rank"]) &&
         suits.some(s => s === v.suit) &&
-        ranks.some(r => r === v.rank)
+        fullRanks.some(r => r === v.rank)
     );
 }
-const cards = (v: unknown, max = 8) =>
-    Array.isArray(v) && v.length <= max && v.every(card);
 
 export function isAction(v: unknown): v is Action {
     if (!isRecord(v) || !uint(v.revision)) return false;
@@ -42,18 +49,28 @@ export function isAction(v: unknown): v is Action {
 }
 
 export function parseTableView(v: unknown): TableView | null {
+    if (!isRecord(v)) return null;
+    const variant = v.variant === undefined ? "classic" : v.variant;
+    if (!isVariant(variant)) return null;
+    const rules = variants[variant];
+    const inDeck = (value: unknown) =>
+        card(value) &&
+        (value.joker
+            ? rules.jokers > 0
+            : rules.ranks.some(rank => rank === value.rank));
+    const viewCards = (value: unknown, max = 8): value is Card[] =>
+        Array.isArray(value) && value.length <= max && value.every(inDeck);
     if (
-        !isRecord(v) ||
         v.kind !== "chinchon" ||
         !uint(v.revision) ||
         !["draw", "discard", "roundEnd", "finished"].some(p => p === v.phase) ||
         !uint(v.round) ||
         !uint(v.turn) ||
         !uint(v.stockCount) ||
-        !cards(v.hand) ||
-        !cards(v.closableDiscards) ||
-        !(v.top === null || card(v.top)) ||
-        !(v.forbidden === null || card(v.forbidden)) ||
+        !viewCards(v.hand) ||
+        !viewCards(v.closableDiscards) ||
+        !(v.top === null || inDeck(v.top)) ||
+        !(v.forbidden === null || inDeck(v.forbidden)) ||
         !Array.isArray(v.players) ||
         v.players.length < 2 ||
         v.players.length > 5 ||
@@ -63,11 +80,16 @@ export function parseTableView(v: unknown): TableView | null {
                 typeof p.id === "string" &&
                 parseAccount(p.account) &&
                 integer(p.score) &&
-                uint(p.count),
+                uint(p.count) &&
+                p.count <= 8 &&
+                (typeof p.eliminated === "boolean"
+                    ? variant === "full" || !p.eliminated
+                    : v.variant === undefined && p.eliminated === undefined),
         )
     )
         return null;
     const ids = new Set(v.players.map(p => p.id));
+    const dealt = new Set(v.players.filter(p => p.count > 0).map(p => p.id));
     if (
         ids.size !== v.players.length ||
         ![v.self, v.host, v.current].every(id => ids.has(id)) ||
@@ -82,21 +104,32 @@ export function parseTableView(v: unknown): TableView | null {
             !["close", "limit", "chinchon"].some(s => s === r.reason) ||
             !(r.closer === null || ids.has(r.closer)) ||
             !Array.isArray(r.hands) ||
-            r.hands.length !== ids.size ||
+            r.hands.length !== dealt.size ||
+            new Set(r.hands.map(h => isRecord(h) && h.id)).size !==
+                dealt.size ||
             !r.hands.every(
                 h =>
                     isRecord(h) &&
-                    ids.has(h.id) &&
+                    dealt.has(h.id) &&
                     integer(h.points) &&
-                    cards(h.loose, 7) &&
+                    viewCards(h.loose, 7) &&
                     Array.isArray(h.groups) &&
                     h.groups.length <= 2 &&
                     h.groups.every(
-                        g => Array.isArray(g) && g.length >= 3 && cards(g, 7),
+                        g =>
+                            Array.isArray(g) &&
+                            g.length >= 3 &&
+                            viewCards(g, 7),
                     ),
             )
         )
             return null;
     } else if (v.result !== null) return null;
+    if (v.variant === undefined)
+        return {
+            ...v,
+            variant,
+            players: v.players.map(p => ({ ...p, eliminated: false })),
+        } as TableView;
     return v as TableView;
 }

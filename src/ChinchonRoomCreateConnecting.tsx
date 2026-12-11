@@ -18,13 +18,17 @@ import {
 } from "./components/gamenames/Account";
 import { useRoomContext } from "./components/gamenames/Room";
 
+import type { Variant } from "./components/games/chinchon/model";
+
 type ChinchonRoomCreateConnectingProps = {
     navigateBack: () => void;
     route: (page: string) => void;
+    variant: Variant;
+    onVariant: (variant: Variant) => void;
 };
 const ChinchonRoomCreateConnecting: Component<
     ChinchonRoomCreateConnectingProps
-> = ({ navigateBack, route }) => {
+> = props => {
     const { status, lastError, startGameRoom, stopRoom, stopGame } =
         useCommConnectGame();
 
@@ -42,7 +46,7 @@ const ChinchonRoomCreateConnecting: Component<
 
     createEffect(() => {
         if (status() === "CONNECTED-READY") {
-            route("game");
+            props.route("game");
         }
     });
 
@@ -54,7 +58,7 @@ const ChinchonRoomCreateConnecting: Component<
             error={lastError()}
             onBack={() => {
                 stopGame();
-                navigateBack();
+                props.navigateBack();
             }}
             host={{
                 players: gamePlayers().map(player => ({
@@ -64,6 +68,8 @@ const ChinchonRoomCreateConnecting: Component<
                 })),
                 networkNotice: networkNotice(),
                 onStart: stopRoom,
+                variant: props.variant,
+                onVariant: props.onVariant,
             }}
         />
     );

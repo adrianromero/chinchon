@@ -6,9 +6,9 @@ Ejecuta `npm run storybook` y abre la historia [Baraja → Completa](http://loca
 
 ## Composición
 
-Chinchón reparte del as al siete, sota, caballo y rey de cada palo. La galería incluye también el ocho y el nueve de los cuatro palos y los tres comodines.
+Clásica y Rápida reparten del as al siete, sota, caballo y rey de cada palo. 48 cartas añade los ochos y los nueves. Rápida y 48 cartas usan dos comodines. La galería muestra los tres diseños de comodín.
 
-**Imágenes procedentes de los fondos de la Biblioteca Nacional de España.** *Simeón Durá*, signatura EPH/1268/1–EPH/1268/48. La baraja del juego adapta sus motivos, composiciones y reverso a la identidad de Chinchón. [Ficha y condiciones de reutilización](../biblioteca-nacional/README.md).
+**Imágenes procedentes de los fondos de la Biblioteca Nacional de España.** _Simeón Durá_, signatura EPH/1268/1–EPH/1268/48. La baraja del juego adapta sus motivos, composiciones y reverso a la identidad de Chinchón. [Ficha y condiciones de reutilización](../biblioteca-nacional/README.md).
 
 El número y la silueta SVG del palo comparten tinta y ocupan una franja superior ampliada para que se lean a tamaño de mano. La altura adicional de la carta deja espacio para ambos y mantiene las dimensiones de la ilustración.
 

@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
-import type { Card } from "../games/chinchon/model";
+import type { SuitedCard } from "../games/chinchon/model";
 
 type PipAsset =
     | "moneda"
@@ -289,8 +289,8 @@ const clubPips: Record<number, Layout> = {
 };
 
 export function pipLayout(
-    suit: Card["suit"],
-    rank: Card["rank"] | 8 | 9,
+    suit: SuitedCard["suit"],
+    rank: SuitedCard["rank"],
 ): (Layout & { asset: PipAsset }) | undefined {
     if (rank === 1 || rank >= 10) return;
 

@@ -2,16 +2,16 @@
 // SPDX-License-Identifier: MIT
 
 import { For, Show } from "solid-js";
-import type { Card } from "../games/chinchon/model";
+import type { SuitedCard } from "../games/chinchon/model";
 import CardBack from "./CardBack";
 import { pipLayout } from "./pipLayout";
 import SuitIndex from "./SuitIndex";
 import "./PlayingCard.css";
 
-export type CardSuit = Card["suit"];
+export type CardSuit = SuitedCard["suit"];
 type Face = {
     suit: CardSuit;
-    rank: Card["rank"] | 8 | 9;
+    rank: SuitedCard["rank"];
     faceDown?: false;
     joker?: never;
 };

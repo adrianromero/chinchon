@@ -28,6 +28,7 @@ import {
 } from "./chinchon/model";
 import GameContainer from "./GameContainer";
 import TableCardFlight, { type CardFlight } from "./TableCardFlight";
+import VictoryFireworks from "./VictoryFireworks";
 import {
     cardKey,
     measureAnchor,
@@ -200,6 +201,14 @@ function Results(props: { view: TableView; onAdvance: () => void }) {
                               : `${playerName(props.view, result().closer)} ha cerrado la ronda.`}
                     </p>
                 </div>
+                <Show
+                    when={
+                        finished() &&
+                        props.view.winners.includes(props.view.self)
+                    }
+                >
+                    <VictoryFireworks />
+                </Show>
                 <Show
                     when={props.view.host === props.view.self}
                     fallback={

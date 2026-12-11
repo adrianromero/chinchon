@@ -38,7 +38,6 @@ type HomeScreenProps = {
 export function HomeScreen(props: HomeScreenProps) {
     const { t } = useI18N();
     const validCode = () => normalizeRoomCode(props.room) !== null;
-    const invalidCode = () => !!props.room.trim() && !validCode();
     const canJoin = () => validCode() && props.brokerAvailable;
 
     return (
@@ -116,7 +115,7 @@ export function HomeScreen(props: HomeScreenProps) {
                         spellcheck="false"
                         error={{
                             message: t("invalid_room_code"),
-                            visible: invalidCode(),
+                            visible: !validCode(),
                         }}
                     />
                     <div class="chinchongame-gamebuttons">

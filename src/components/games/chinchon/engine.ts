@@ -163,6 +163,21 @@ export const game: GameDefinition<Match> = {
                       state.revision + 1,
                   )
                 : state;
+        if (payload.type === "newGame") {
+            if (state.phase !== "finished" || conn !== state.seats[0].id)
+                return state;
+            return deal(
+                state.seats.map(seat => ({
+                    ...seat,
+                    score: 0,
+                    eliminated: false,
+                })),
+                state.variant,
+                0,
+                1,
+                state.revision + 1,
+            );
+        }
         if (state.seats[state.current].id !== conn) return state;
         const s = structuredClone(state);
         const seat = s.seats[s.current];

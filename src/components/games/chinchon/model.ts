@@ -24,6 +24,7 @@ export type Action = { revision: number } & (
     | { type: "draw"; from: "stock" | "discard" }
     | { type: "discard"; card: Card; close: boolean }
     | { type: "nextRound" }
+    | { type: "newGame" }
 );
 export type RoundHand = {
     id: string;

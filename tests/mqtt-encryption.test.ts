@@ -10,18 +10,29 @@ import { roomCipher } from "../src/gamecomm/roomCipher";
 
 vi.mock("mqtt", () => ({ connect: vi.fn() }));
 
-it("acepta ocho letras o más, sin distinguir mayúsculas ni representaciones Unicode equivalentes", () => {
+it("acepta ocho caracteres Unicode o más y conserva las mayúsculas y los espacios", () => {
     expect(generateRoomCode()).toMatch(/^[A-Z]{8}$/);
+    expect(normalizeRoomCode("")).toBeNull();
     expect(normalizeRoomCode("sietele")).toBeNull();
-    expect(normalizeRoomCode("LUNA2026")).toBeNull();
-    expect(normalizeRoomCode(" lunaroja ")).toBe("LUNAROJA");
+    expect(normalizeRoomCode("LUNA2026")).toBe("LUNA2026");
+    expect(normalizeRoomCode(" a2+#/🙂 ")).toBe(" a2+#/🙂 ");
+    expect(normalizeRoomCode("👩‍💻".repeat(7))).toBeNull();
+    expect(normalizeRoomCode("👩‍💻".repeat(8))).toBe("👩‍💻".repeat(8));
     const composed = "RincónDeMontaña";
-    expect(normalizeRoomCode(composed.normalize("NFD"))).toBe(
-        "RINCÓNDEMONTAÑA",
-    );
-    expect(roomCipher(composed).prefix).toBe(
-        roomCipher(composed.toLowerCase().normalize("NFD")).prefix,
-    );
+    expect(normalizeRoomCode(composed.normalize("NFD"))).toBe(composed);
+});
+
+it("deriva salas distintas si cambia una mayúscula y une representaciones Unicode equivalentes", () => {
+    const code = "Rincón#+2026";
+    const host = roomCipher(code);
+    const equivalent = roomCipher(code.normalize("NFD"));
+    const differentCase = roomCipher("rincón#+2026");
+    expect(equivalent.prefix).toBe(host.prefix);
+    expect(differentCase.prefix).not.toBe(host.prefix);
+    const topic = host.prefix + "host";
+    const wire = host.seal(topic, "vista");
+    expect(equivalent.open(topic, wire)).toBe("vista");
+    expect(differentCase.open(topic, wire)).toBeNull();
 });
 
 it("cifra publicaciones y testamentos, y entrega solo mensajes auténticos del topic correcto", () => {
@@ -32,7 +43,7 @@ it("cifra publicaciones y testamentos, y entrega solo mensajes auténticos del t
         end: vi.fn(),
     });
     options.mockReturnValue(socket as unknown as ReturnType<typeof connect>);
-    const code = generateRoomCode();
+    const code = "aB2026#/+🙂";
     const message = vi.fn();
     const link = openLink(
         code,
@@ -45,7 +56,7 @@ it("cifra publicaciones y testamentos, y entrega solo mensajes auténticos del t
         { online: vi.fn(), offline: vi.fn(), failed: vi.fn(), message },
     );
 
-    const peer = roomCipher(" " + code.toLowerCase() + "\n");
+    const peer = roomCipher(code);
     try {
         const will = options.mock.lastCall?.[1]?.will;
         const host = peer.prefix + "host";

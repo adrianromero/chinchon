@@ -50,11 +50,17 @@ export const UnirseConCodigo: Story = {
         const code = canvas.getByRole("textbox", {
             name: "Juego",
         });
-        await userEvent.type(code, "sietele");
+        const error = canvas.getByRole("alert");
+        await expect(error).toHaveTextContent(
+            "Escribe un código de al menos 8 caracteres.",
+        );
+        await userEvent.type(code, "Lu12#+?");
         await expect(join).toBeDisabled();
-        await userEvent.clear(code);
-        await userEvent.type(code, exampleCode.toLowerCase());
-        await expect(code).toHaveValue(exampleCode.toLowerCase());
+        await expect(error).toBeVisible();
+        const validCode = "Lu12#+?8";
+        await userEvent.type(code, "8");
+        await expect(code).toHaveValue(validCode);
+        await expect(error).not.toBeVisible();
         await userEvent.click(join);
         await expect(args.navigate).toHaveBeenCalledWith("join");
     },

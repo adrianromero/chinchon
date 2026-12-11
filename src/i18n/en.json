@@ -2,5 +2,5 @@
     "create_game": "Create a new game",
     "join_game": "Join a game",
     "game": "Game",
-    "invalid_room_code": "Enter a code of at least eight letters."
+    "invalid_room_code": "Enter a code of at least 8 characters."
 }

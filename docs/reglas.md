@@ -58,7 +58,7 @@ Al cerrar se muestran las manos. Cada rival distribuye sus propias cartas en com
 
 **Eliminación en 48 cartas.** Después de anotar el recuento, quienes alcancen o superen 100 puntos quedan fuera definitivamente. Pueden seguir viendo la partida. Los repartos y turnos continúan entre quienes siguen en juego hasta que quede una sola persona. Si todos los jugadores activos alcanzan el límite en la misma ronda, gana quien tenga el total más bajo. Si empatan, gana quien ocupe el primer asiento entre ellos en el orden inicial. El anfitrión abre la siguiente ronda aunque esté eliminado.
 
-Cada nueva partida pone los totales a cero.
+Al terminar, el anfitrión puede pulsar **Iniciar nuevo juego**. La nueva partida conserva la sala, los asientos y la modalidad, pone los totales a cero y vuelve a repartir a todos, incluidos quienes habían quedado eliminados.
 
 ## Ejemplos para verificar una implementación
 

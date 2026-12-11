@@ -31,6 +31,7 @@ export function isAction(v: unknown): v is Action {
     if (!isRecord(v) || !uint(v.revision)) return false;
     switch (v.type) {
         case "nextRound":
+        case "newGame":
             return hasExactFields(v, ["type", "revision"]);
         case "draw":
             return (

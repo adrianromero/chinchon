@@ -365,6 +365,7 @@ describe("Rápida y 48 cartas", () => {
         const next = act(end, { type: "nextRound" }, "Ana");
         expect(next.current).toBe(1);
         expect(viewFor(next, 0)?.hand).toEqual([]);
+        expect(act(next, { type: "newGame" }, "Ana")).toBe(next);
         expect(act(next, { type: "draw", from: "stock" }, "Ana")).toBe(next);
         expect(endTurn(endTurn(next, false), false).current).toBe(1);
 
@@ -385,6 +386,34 @@ describe("Rápida y 48 cartas", () => {
         expect(
             viewFor(finished, 0)?.result?.hands.map(hand => hand.id),
         ).toEqual(["Luis", "Leo"]);
+
+        const action = { type: "newGame", revision: finished.revision };
+        expect(act(finished, action, "Luis")).toBe(finished);
+        expect(
+            act(finished, { ...action, revision: next.revision }, "Ana"),
+        ).toBe(finished);
+        const restarted = act(finished, action, "Ana");
+        expect(restarted).toMatchObject({
+            variant: "full",
+            revision: finished.revision + 1,
+            phase: "draw",
+            round: 1,
+            turn: 1,
+            starter: 0,
+            current: 0,
+            result: null,
+            winners: [],
+        });
+        expect(restarted.seats.map(seat => seat.id)).toEqual(
+            finished.seats.map(seat => seat.id),
+        );
+        expect(restarted.stock).toHaveLength(28);
+        for (const [index, seat] of restarted.seats.entries()) {
+            expect(seat).toMatchObject({ score: 0, eliminated: false });
+            expect(viewFor(restarted, index)?.hand).toEqual(seat.hand);
+            expect(seat.hand).toHaveLength(7);
+        }
+        expect(act(restarted, action, "Ana")).toBe(restarted);
     });
 
     it("elige un solo ganador si todos cruzan 100 a la vez", () => {

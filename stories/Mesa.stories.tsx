@@ -409,6 +409,26 @@ export const ResultadoFinal: Story = {
     args: { stage: "finished", replay: true },
     play: Recuento.play,
 };
+export const NuevaPartida: Story = {
+    args: { stage: "finished", onAction: fn() },
+    play: async ({ args, canvas, userEvent }) => {
+        await waitFor(() =>
+            expect(
+                canvas.getByRole("heading", { name: /Victoria/ }),
+            ).toBeVisible(),
+        );
+        await userEvent.click(
+            canvas.getByRole("button", { name: "Iniciar nuevo juego" }),
+        );
+        await expect(args.onAction).toHaveBeenLastCalledWith(
+            expect.objectContaining({ type: "newGame" }),
+        );
+        await expect(canvas.getByText("Ronda 1")).toBeVisible();
+        await expect(
+            canvas.getByRole("button", { name: "Robar del mazo" }),
+        ).toBeEnabled();
+    },
+};
 export const Reconectando: Story = {
     args: { stage: "reconnect", replay: true, networkControl: true },
 };

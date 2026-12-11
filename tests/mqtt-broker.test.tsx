@@ -63,14 +63,15 @@ it.runIf(process.env.CHINCHON_TEST_BROKER)(
             );
             const account = { name: "Prueba", avatar: 0 };
             host.startGameRoom(room, account.name, account);
-            client.connectRoom(room.toLowerCase(), account.name, account);
+            client.connectRoom(room, account.name, account);
             return { host, game, player };
         }
         const wait = (f: () => void) =>
             vi.waitFor(f, { timeout: 10_000, interval: 25 });
         try {
-            const a = mount(generateRoomCode()),
-                b = mount("RincónDeMontaña" + generateRoomCode());
+            const suffix = "Rincón#+/2026" + generateRoomCode();
+            const a = mount("A" + suffix),
+                b = mount("a" + suffix);
             await wait(() => {
                 expect(a.game.gamePlayers()).toHaveLength(2);
                 expect(b.game.gamePlayers()).toHaveLength(2);

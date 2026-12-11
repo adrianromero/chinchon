@@ -169,8 +169,9 @@ function HandResult(props: { view: TableView; hand: RoundHand }) {
     );
 }
 
-function Results(props: { view: TableView; onNext: () => void }) {
+function Results(props: { view: TableView; onAdvance: () => void }) {
     const result = () => props.view.result!;
+    const finished = () => props.view.phase === "finished";
     const winnerNames = () =>
         props.view.winners.map(id => playerName(props.view, id)).join(" y ");
     return (
@@ -179,15 +180,11 @@ function Results(props: { view: TableView; onNext: () => void }) {
                 class="table-result-heading"
                 classList={{
                     "table-result-highlight":
-                        result().reason === "chinchon" ||
-                        props.view.phase === "finished",
+                        result().reason === "chinchon" || finished(),
                 }}
             >
                 <div role="status">
-                    <Show
-                        when={props.view.phase === "finished"}
-                        fallback={<h2>Ronda cerrada</h2>}
-                    >
+                    <Show when={finished()} fallback={<h2>Ronda cerrada</h2>}>
                         <h2>
                             {props.view.winners.length > 1
                                 ? "Victoria compartida de"
@@ -203,15 +200,17 @@ function Results(props: { view: TableView; onNext: () => void }) {
                               : `${playerName(props.view, result().closer)} ha cerrado la ronda.`}
                     </p>
                 </div>
-                <Show when={props.view.phase === "roundEnd"}>
-                    <Show
-                        when={props.view.host === props.view.self}
-                        fallback={
+                <Show
+                    when={props.view.host === props.view.self}
+                    fallback={
+                        <Show when={!finished()}>
                             <p>El anfitrión dará paso a la siguiente ronda.</p>
-                        }
-                    >
-                        <Button onClick={props.onNext}>Siguiente ronda</Button>
-                    </Show>
+                        </Show>
+                    }
+                >
+                    <Button onClick={props.onAdvance}>
+                        {finished() ? "Iniciar nuevo juego" : "Siguiente ronda"}
+                    </Button>
                 </Show>
             </div>
             <h3 id="round-breakdown">Recuento de la ronda</h3>
@@ -286,7 +285,8 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                     next.turn === 1 &&
                     (before
                         ? next.revision === before.revision + 1 &&
-                          next.round === before.round + 1
+                          (next.round === before.round + 1 ||
+                              (before.phase === "finished" && next.round === 1))
                         : next.revision === 0),
             );
             setView(next);
@@ -419,9 +419,12 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                             fallback={
                                 <Results
                                     view={game()}
-                                    onNext={() =>
+                                    onAdvance={() =>
                                         playerDispatch({
-                                            type: "nextRound",
+                                            type:
+                                                game().phase === "finished"
+                                                    ? "newGame"
+                                                    : "nextRound",
                                             revision: game().revision,
                                         })
                                     }

@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 import { CommPlayer } from "../src/gamecomm/CommContextHooks";
 import SeriesTable from "../src/components/games/SeriesTable";
 import { cinquillo, seises } from "../src/components/games/cinquillo/engine";
@@ -8,6 +8,7 @@ import { cinquillo, seises } from "../src/components/games/cinquillo/engine";
 const meta = {
     title: "Juego/Cinquillo",
     component: SeriesTable,
+    parameters: { layout: "fullscreen" },
 } satisfies Meta<typeof SeriesTable>;
 export default meta;
 
@@ -69,7 +70,9 @@ function openingStory(
             await expect(
                 canvas.getByRole("img", { name: `${opening} de oros` }),
             ).toBeVisible();
-            await expect(canvas.getByText(/^Turno de /)).toBeVisible();
+            await waitFor(() =>
+                expect(canvas.getByText(/^Turno de /)).toBeVisible(),
+            );
         },
     };
 }

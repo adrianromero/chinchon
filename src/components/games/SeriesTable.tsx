@@ -5,6 +5,7 @@ import PlayingCard, { cardName } from "../cards/PlayingCard";
 import { sameCard, suits } from "../cards/spanishDeck";
 import GameContainer from "./GameContainer";
 import TableRoster from "./TableRoster";
+import TableFelt from "./TableFelt";
 import { seriesGames } from "./cinquillo/model";
 import { parseSeriesView } from "./cinquillo/protocol";
 import "./ChinchonTable.css";
@@ -39,6 +40,15 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                         const name = (id: string) =>
                             game().players.find(p => p.id === id)?.account.name;
                         const myTurn = () => game().self === game().current;
+                        const turnText = () => {
+                            if (!myTurn())
+                                return `Turno de ${name(game().current)}`;
+                            if (!game().series.oros.length)
+                                return `Tu turno · Abre con el ${rules()?.openingName} de oros`;
+                            if (!game().playable.length)
+                                return "Tu turno · No tienes jugada";
+                            return "Tu turno · Coloca una carta";
+                        };
                         return (
                             <>
                                 <TableRoster
@@ -97,25 +107,18 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                         </section>
                                     )}
                                 </Show>
-                                <section
-                                    class="cinquillo-tapete"
-                                    aria-label="Series del tapete"
+                                <TableFelt
+                                    player={
+                                        game().winner
+                                            ? undefined
+                                            : game().current
+                                    }
+                                    turnText={turnText()}
                                 >
-                                    <Show when={!game().winner}>
-                                        <p role="status">
-                                            {myTurn()
-                                                ? "Tu turno"
-                                                : `Turno de ${name(game().current)}`}
-                                            {myTurn() &&
-                                            !game().series.oros.length
-                                                ? ` · Abre con el ${rules()?.openingName} de oros`
-                                                : ""}
-                                            {myTurn() && !game().playable.length
-                                                ? " · No tienes jugada"
-                                                : ""}
-                                        </p>
-                                    </Show>
-                                    <ul class="cinquillo-series">
+                                    <ul
+                                        class="cinquillo-series"
+                                        aria-label="Series por palo"
+                                    >
                                         <For each={suits}>
                                             {suit => {
                                                 const run = () =>
@@ -131,7 +134,7 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                                         <Show
                                                             when={run().length}
                                                             fallback={
-                                                                <span>
+                                                                <span class="cinquillo-unopened">
                                                                     Sin abrir
                                                                 </span>
                                                             }
@@ -164,7 +167,7 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                             }}
                                         </For>
                                     </ul>
-                                </section>
+                                </TableFelt>
                                 <Show when={!game().winner}>
                                     <section class="table-hand">
                                         <header>

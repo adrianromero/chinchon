@@ -12,9 +12,7 @@ import {
     createMemo,
     createSignal,
     on,
-    untrack,
 } from "solid-js";
-import { Transition } from "solid-transition-group";
 import { useCommPlayer } from "../../gamecomm/CommContextHooks";
 import PlayingCard, { cardName } from "../cards/PlayingCard";
 import {
@@ -27,6 +25,7 @@ import {
 } from "./chinchon/model";
 import GameContainer from "./GameContainer";
 import TableRoster from "./TableRoster";
+import TableFelt from "./TableFelt";
 import TableCardFlight, { type CardFlight } from "./TableCardFlight";
 import VictoryFireworks from "./VictoryFireworks";
 import {
@@ -47,32 +46,6 @@ const cardLabel = (card: Card) =>
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 const playerName = (view: TableView, id: string | null) =>
     view.players.find(p => p.id === id)?.account.name ?? "Jugador";
-
-function TurnLabel(props: { player: string; text: () => string }) {
-    return (
-        <div class="table-turn-label" role="status">
-            <Transition
-                name="table-turn-label"
-                onBeforeExit={element =>
-                    element.setAttribute("aria-hidden", "true")
-                }
-            >
-                <Show when={props.player} keyed>
-                    {player => {
-                        const text = createMemo<string>(
-                            previous =>
-                                props.player === player
-                                    ? props.text()
-                                    : previous,
-                            untrack(props.text),
-                        );
-                        return <strong>{text()}</strong>;
-                    }}
-                </Show>
-            </Transition>
-        </div>
-    );
-}
 
 function ResultCards(props: { cards: Card[]; label: string }) {
     return (
@@ -416,17 +389,16 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                 />
                             }
                         >
-                            <section class="table-felt" aria-label="Tapete">
-                                <div class="table-turn">
-                                    <TurnLabel
-                                        player={game().current}
-                                        text={turnText}
-                                    />
-                                    <div class="table-progress">
+                            <TableFelt
+                                player={game().current}
+                                turnText={turnText()}
+                                progress={
+                                    <>
                                         <span>Ronda {game().round}</span>
                                         <span>Turno {game().turn}/80</span>
-                                    </div>
-                                </div>
+                                    </>
+                                }
+                            >
                                 <div class="table-piles">
                                     <button
                                         class="table-pile"
@@ -465,7 +437,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                         <span>Descarte</span>
                                     </button>
                                 </div>
-                            </section>
+                            </TableFelt>
                             <Show when={spectating()}>
                                 <p class="table-hint">
                                     Has quedado fuera de juego. Puedes seguir

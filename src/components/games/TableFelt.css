@@ -1,0 +1,131 @@
+/* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.table-felt {
+    position: relative;
+    border-radius: 19px;
+    border: 2px solid #253e35;
+    padding: 15px 14px 18px;
+    color: #fff7dd;
+    background:
+        radial-gradient(ellipse at 42% 0, #437461 0%, transparent 76%), #264e41;
+    box-shadow:
+        inset 0 0 0 4px #ffffff0f,
+        0 3px 0 #1b312a;
+}
+.table-felt::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed #e8dfb845;
+    border-radius: 12px;
+    pointer-events: none;
+}
+.table-turn {
+    z-index: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.table-turn-label {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: 2lh;
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+}
+
+.table-turn-label > strong {
+    grid-area: 1 / 1;
+    justify-self: start;
+    max-inline-size: 84%;
+}
+
+.table-turn-label-enter,
+.table-turn-label-enter-to {
+    opacity: 0;
+}
+
+.table-turn-label-enter-to {
+    transform-origin: center;
+    animation: table-turn-heartbeat 2s ease-in-out var(--motion-quick) both;
+}
+
+.table-turn-label-exit-to {
+    transform-origin: left center;
+    animation: table-turn-out var(--motion-quick) ease-in both;
+}
+
+@keyframes table-turn-out {
+    to {
+        opacity: 0;
+        scale: 0.74;
+    }
+}
+
+@keyframes table-turn-heartbeat {
+    from {
+        opacity: 0;
+        scale: 1;
+    }
+    6% {
+        opacity: 1;
+    }
+    12.5%,
+    37.5%,
+    62.5%,
+    87.5% {
+        scale: 1.18;
+    }
+    25%,
+    50%,
+    75%,
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .table-turn-label-enter-to,
+    .table-turn-label-exit-to {
+        animation-duration: 1ms;
+        animation-delay: 0ms;
+    }
+
+    .table-turn-label-enter-to {
+        animation-name: table-turn-show;
+    }
+
+    .table-turn-label-exit-to {
+        animation-name: table-turn-hide;
+    }
+
+    @keyframes table-turn-show {
+        from,
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes table-turn-hide {
+        from,
+        to {
+            opacity: 0;
+        }
+    }
+}
+
+.table-progress {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    white-space: nowrap;
+    color: #edead3;
+    font-family: Sono, system-ui, sans-serif;
+    font-size: 0.64rem;
+}

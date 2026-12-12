@@ -1,13 +1,5 @@
-.cinquillo-table {
-    max-inline-size: 58rem;
-}
-
-.cinquillo-tapete {
-    background: var(--bg-light);
-    border: 1px solid var(--border-muted);
-    border-radius: 12px;
-    margin-block: 12px;
-    padding: 10px;
+.cinquillo-table .table-result-heading + .table-felt {
+    margin-block-start: 12px;
 }
 
 .cinquillo-series {
@@ -15,7 +7,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
     padding: 0;
-    margin: 8px 0 0;
+    margin: 12px 0 0;
     list-style: none;
 }
 
@@ -24,17 +16,22 @@
     grid-template-rows: auto 1fr;
     align-items: center;
     justify-items: center;
-    gap: 5px;
+    gap: 6px;
+    min-block-size: clamp(88px, 17dvh, 132px);
+    padding: 7px 3px;
     border-radius: 8px;
-    padding: 6px 3px;
-    min-block-size: 80px;
-    border: 1px solid var(--border-muted);
+    border: 1px solid #fff8cc6b;
+    background: #152f273b;
     text-align: center;
-    font-size: 0.75rem;
+    font-size: 0.73rem;
 }
 
 .cinquillo-series h2 {
-    font-size: 0.78rem;
+    font-size: inherit;
+}
+
+.cinquillo-unopened {
+    color: #edead3;
 }
 
 .cinquillo-extremes {
@@ -46,6 +43,6 @@
 }
 
 .cinquillo-extremes .playing-card {
-    width: min(41%, 48px);
+    width: min(41%, 55px);
     min-width: 0;
 }

@@ -2,16 +2,17 @@
 // SPDX-License-Identifier: MIT
 
 import ChevronDown from "lucide-solid/icons/chevron-down";
-import { createUniqueId, For, Show } from "solid-js";
+import { batch, createUniqueId, For, Show } from "solid-js";
 import ChinchonRoomStatusConnecting from "../ChinchonRoomStatusConnecting";
 import Button from "./Button";
 import { games, isGameId, type GameId } from "./games/gameCatalog";
-import type { Variant } from "./games/chinchon/model";
+import { isVariant, variants, type Variant } from "./games/chinchon/model";
 import type { Account } from "./gamenames/Account";
 import Player from "./Player";
 import Players, { type ComponentPlayer } from "./Players";
 import Toolbar from "./Toolbar";
-import VariantSelect from "./VariantSelect";
+import "./TextField.css";
+import "./VariantSelect.css";
 import "./RoomLobby.css";
 
 type RoomLobbyProps = {
@@ -31,7 +32,24 @@ type RoomLobbyProps = {
     };
 };
 
-const gameIds = Object.keys(games).filter(isGameId);
+const gameOptions = [
+    ...Object.keys(variants)
+        .filter(isVariant)
+        .map(variant => ({
+            value: variant,
+            label: `${games.chinchon.label} · ${variants[variant].label}`,
+            gameId: "chinchon" as const,
+            variant,
+        })),
+    ...Object.keys(games)
+        .filter(isGameId)
+        .filter(id => id !== "chinchon")
+        .map(gameId => ({
+            value: gameId,
+            label: games[gameId].label,
+            gameId,
+        })),
+];
 
 export default function RoomLobby(props: RoomLobbyProps) {
     const gameSelectId = createUniqueId();
@@ -100,23 +118,44 @@ export default function RoomLobby(props: RoomLobbyProps) {
                                 <select
                                     class="chinchoncommons-input"
                                     id={gameSelectId}
-                                    value={host().gameId}
+                                    value={
+                                        host().gameId === "chinchon"
+                                            ? host().variant
+                                            : host().gameId
+                                    }
                                     disabled={
                                         props.status === "CONNECTED-READY"
                                     }
                                     onChange={event => {
-                                        const id = event.currentTarget.value;
-                                        if (isGameId(id) && canSelectGame(id))
-                                            host().onGame(id);
+                                        const value = event.currentTarget.value;
+                                        const option = gameOptions.find(
+                                            option => option.value === value,
+                                        );
+                                        if (
+                                            !option ||
+                                            !canSelectGame(option.gameId)
+                                        )
+                                            return;
+                                        batch(() => {
+                                            if (option.gameId === "chinchon")
+                                                host().onVariant(
+                                                    option.variant,
+                                                );
+                                            host().onGame(option.gameId);
+                                        });
                                     }}
                                 >
-                                    <For each={gameIds}>
-                                        {id => (
+                                    <For each={gameOptions}>
+                                        {option => (
                                             <option
-                                                value={id}
-                                                disabled={!canSelectGame(id)}
+                                                value={option.value}
+                                                disabled={
+                                                    !canSelectGame(
+                                                        option.gameId,
+                                                    )
+                                                }
                                             >
-                                                {games[id].label}
+                                                {option.label}
                                             </option>
                                         )}
                                     </For>
@@ -129,15 +168,6 @@ export default function RoomLobby(props: RoomLobbyProps) {
                                 </label>
                                 <ChevronDown aria-hidden="true" size={18} />
                             </div>
-                            <Show when={host().gameId === "chinchon"}>
-                                <VariantSelect
-                                    value={host().variant}
-                                    disabled={
-                                        props.status === "CONNECTED-READY"
-                                    }
-                                    onChange={host().onVariant}
-                                />
-                            </Show>
                         </section>
                     );
                 }}

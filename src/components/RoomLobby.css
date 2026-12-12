@@ -33,3 +33,7 @@
     width: min(calc(100% - 2 * var(--screen-inset)), var(--form-width));
     margin: var(--screen-gap) auto;
 }
+
+.chinchon-lobby-roster .chinchon-variant-select select {
+    font-size: 1.25rem;
+}

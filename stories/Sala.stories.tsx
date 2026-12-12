@@ -99,27 +99,27 @@ export const ListaParaEmpezar: Story = {
         const start = canvas.getByRole("button", { name: "Comenzar" });
         const game = canvas.getByRole("combobox", { name: "Juego" });
         await expect(start).toBeEnabled();
-        await expect(game).toHaveValue("chinchon");
-        const variant = canvas.getByRole("combobox", { name: "Modalidad" });
-        await expect(variant).toHaveValue("classic");
-        await userEvent.selectOptions(variant, "quick");
-        await expect(variant).toHaveValue("quick");
-        await userEvent.selectOptions(variant, "full");
-        await expect(variant).toHaveValue("full");
+        await expect(canvas.getAllByRole("combobox")).toHaveLength(1);
+        await expect(
+            canvas.getAllByRole("option").map(option => option.textContent),
+        ).toEqual([
+            "Chinchón · Clásica",
+            "Chinchón · Rápida",
+            "Chinchón · 48 cartas",
+            "Cinquillo",
+            "Los Seises",
+        ]);
+        await expect(game).toHaveValue("classic");
+        await userEvent.selectOptions(game, "quick");
+        await expect(game).toHaveValue("quick");
+        await userEvent.selectOptions(game, "full");
+        await expect(game).toHaveValue("full");
         for (const id of ["cinquillo", "seises"]) {
             await userEvent.selectOptions(game, id);
             await expect(game).toHaveValue(id);
-            await expect(
-                canvas.queryByRole("combobox", { name: "Modalidad" }),
-            ).toBeNull();
             await expect(start).toBeDisabled();
         }
-        await userEvent.selectOptions(game, "chinchon");
-        const restoredVariant = canvas.getByRole("combobox", {
-            name: "Modalidad",
-        });
-        await expect(restoredVariant).toHaveValue("full");
-        await userEvent.selectOptions(restoredVariant, "classic");
+        await userEvent.selectOptions(game, "classic");
         await expect(start).toBeEnabled();
         await userEvent.click(start);
         await expect(args.host?.onStart).toHaveBeenCalledOnce();
@@ -143,11 +143,8 @@ async function checkHostWaiting({
     canvas,
 }: Parameters<NonNullable<Story["play"]>>[0]) {
     await expect(canvas.getByRole("combobox", { name: "Juego" })).toHaveValue(
-        "chinchon",
+        "classic",
     );
-    await expect(
-        canvas.getByRole("combobox", { name: "Modalidad" }),
-    ).toHaveValue("classic");
     await expect(
         canvas.getByRole("button", { name: "Comenzar" }),
     ).toBeDisabled();

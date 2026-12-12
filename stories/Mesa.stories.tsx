@@ -644,23 +644,25 @@ export const DeLaSalaALaMesa: Story = {
             await waitForTransition();
         }
 
-        const variant = canvas.getByRole("combobox", { name: "Modalidad" });
-        await userEvent.selectOptions(variant, "quick");
+        await userEvent.selectOptions(
+            canvas.getByRole("combobox", { name: "Juego" }),
+            "quick",
+        );
         await userEvent.click(canvas.getByRole("button", { name: "Comenzar" }));
         await expect(
             await canvas.findByText("Rápida", { selector: "span" }),
         ).toBeVisible();
         await expect(await canvas.findByText("Ronda 1")).toBeVisible();
         await leaveTable();
+        await expect(
+            canvas.getByRole("combobox", { name: "Juego" }),
+        ).toHaveValue("quick");
 
         for (const id of ["cinquillo", "seises"] as const) {
             const gameSelect = await canvas.findByRole("combobox", {
                 name: "Juego",
             });
             await userEvent.selectOptions(gameSelect, id);
-            await expect(
-                canvas.queryByRole("combobox", { name: "Modalidad" }),
-            ).toBeNull();
             await userEvent.click(
                 canvas.getByRole("button", { name: "Comenzar" }),
             );
@@ -675,15 +677,8 @@ export const DeLaSalaALaMesa: Story = {
                 await canvas.findByRole("combobox", { name: "Juego" }),
             ).toHaveValue(id);
         }
-        const restoredGame = await canvas.findByRole("combobox", {
-            name: "Juego",
-        });
-        await userEvent.selectOptions(restoredGame, "chinchon");
-        await expect(
-            canvas.getByRole("combobox", { name: "Modalidad" }),
-        ).toHaveValue("quick");
         await userEvent.selectOptions(
-            canvas.getByRole("combobox", { name: "Modalidad" }),
+            canvas.getByRole("combobox", { name: "Juego" }),
             "classic",
         );
     },

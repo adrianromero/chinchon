@@ -27,7 +27,7 @@ import {
 export type CommClientProviderProps = {
     children: JSX.Element;
     parseMessage: (payload: unknown) => Payload | null;
-    validateAction: (payload: unknown) => boolean;
+    validateAction: (payload: unknown, view: Payload) => boolean;
 };
 
 const CommClientProvider: Component<CommClientProviderProps> = props => {
@@ -68,7 +68,7 @@ const CommClientProvider: Component<CommClientProviderProps> = props => {
         if (
             status() === "CONNECTED-READY" &&
             !networkNotice() &&
-            props.validateAction(action)
+            props.validateAction(action, playerMessage().payload)
         )
             link?.send("from/" + id, {
                 type: "action",

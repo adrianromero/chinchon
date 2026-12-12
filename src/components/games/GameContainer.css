@@ -50,3 +50,8 @@ SPDX-License-Identifier: MIT
         opacity: 0;
     }
 }
+
+.gamecont-title {
+    margin: 0;
+    font-size: 1.35rem;
+}

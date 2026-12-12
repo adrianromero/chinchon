@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
-import { Show } from "solid-js";
+import { Show, type JSX } from "solid-js";
 import ChinchonRoomStatusConnecting from "../ChinchonRoomStatusConnecting";
 import { MAX_PLAYERS } from "../gamecomm/CommContextHooks";
 import Button from "./Button";
@@ -21,6 +21,8 @@ type RoomLobbyProps = {
     onBack: () => void;
     host?: {
         players: ComponentPlayer[];
+        playerCounts?: readonly number[];
+        gameSelect?: JSX.Element;
         networkNotice: string;
         onStart: () => void;
         variant?: Variant;
@@ -40,7 +42,11 @@ export default function RoomLobby(props: RoomLobbyProps) {
                         <Button
                             disabled={
                                 props.status !== "CONNECTED" ||
-                                host().players.length < 2 ||
+                                !(
+                                    host().playerCounts?.includes(
+                                        host().players.length,
+                                    ) ?? host().players.length >= 2
+                                ) ||
                                 !!host().networkNotice
                             }
                             onClick={host().onStart}
@@ -74,10 +80,15 @@ export default function RoomLobby(props: RoomLobbyProps) {
                         aria-label="Jugadores conectados"
                     >
                         <p class="chinchoncommons-status-text">
-                            {host().players.length}/{MAX_PLAYERS} jugadores ·
-                            mínimo 2
+                            {host().players.length}/
+                            {Math.max(...(host().playerCounts ?? [MAX_PLAYERS]))}{" "}
+                            jugadores ·{" "}
+                            {host().playerCounts?.length === 1
+                                ? `se necesitan ${host().playerCounts?.[0]}`
+                                : `mínimo ${host().playerCounts?.[0] ?? 2}`}
                         </p>
                         <Players players={host().players} />
+                        {host().gameSelect}
                         <Show when={host().onVariant}>
                             {onVariant => (
                                 <VariantSelect

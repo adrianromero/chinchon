@@ -6,14 +6,12 @@ SPDX-License-Identifier: MIT
 
 import { createSignal, Show, type Component } from "solid-js";
 
-import { isAction } from "./components/games/chinchon/protocol";
+import { Dynamic } from "solid-js/web";
+import { games, type GameId } from "./components/games/gameCatalog";
 import CommGameProvider from "./gamecomm/CommGameProvider";
 import ChinchonRoomCreateConnecting from "./ChinchonRoomCreateConnecting";
 
 import { changeScreen } from "./components/ScreenTransition";
-import ChinchonTable from "./components/games/ChinchonTable";
-import EngineGame from "./components/games/EngineGame";
-import { createGame } from "./components/games/chinchon/engine";
 
 import type { Variant } from "./components/games/chinchon/model";
 
@@ -25,21 +23,27 @@ const ChinchonRoomCreate: Component<ChinchonRoomCreateProps> = ({
 }) => {
     const [page, setPage] = createSignal("connecting");
     const [variant, setVariant] = createSignal<Variant>("classic");
-    const game = createGame(variant);
+    const [gameId, setGameId] = createSignal<GameId>("chinchon");
+    const game = () => games[gameId()];
 
     return (
-        <CommGameProvider validateAction={isAction}>
-            <EngineGame game_definition={game} />
+        <CommGameProvider
+            validateAction={value => game().validateAction(value)}
+            playerCounts={game().playerCounts}
+        >
+            <Dynamic component={game().Engine} variant={variant} />
             <Show when={page() === "connecting"}>
                 <ChinchonRoomCreateConnecting
                     navigateBack={navigateBack}
+                    gameId={gameId()}
+                    onGame={setGameId}
                     variant={variant()}
                     onVariant={setVariant}
                     route={next => changeScreen(() => setPage(next))}
                 />
             </Show>
             <Show when={page() === "game"}>
-                <ChinchonTable navigateBack={navigateBack} />
+                <Dynamic component={game().Table} navigateBack={navigateBack} />
             </Show>
         </CommGameProvider>
     );

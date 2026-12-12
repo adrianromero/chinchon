@@ -24,6 +24,7 @@ import Toolbar from "../Toolbar";
 type GameContainerProps = {
     navigateBack: () => void;
     title: string;
+    titleAsText?: boolean;
     children: JSX.Element;
 };
 const GameContainer: Component<GameContainerProps> = props => {
@@ -59,7 +60,14 @@ const GameContainer: Component<GameContainerProps> = props => {
 
     return (
         <div class="gamecont-screen">
-            <Toolbar logo={props.title}>
+            <Toolbar
+                logo={props.titleAsText ? undefined : props.title}
+                start={
+                    props.titleAsText ? (
+                        <h1 class="gamecont-title">{props.title}</h1>
+                    ) : undefined
+                }
+            >
                 <Button
                     variant="icon"
                     aria-label="Opciones de partida"

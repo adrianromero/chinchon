@@ -1,6 +1,6 @@
 # Chinchón
 
-Juego de cartas para dos a cinco amigos, pensado para el móvil y adaptable a tableta y escritorio. El anfitrión reparte y arbitra la partida en su navegador. GitHub Pages sirve la aplicación y un broker MQTT sobre WebSocket comunica los dispositivos.
+Chinchón para dos a cinco amigos y Cinquillo para cuatro, pensado para el móvil y adaptable a tableta y escritorio. El anfitrión reparte y arbitra la partida en su navegador. GitHub Pages sirve la aplicación y un broker MQTT sobre WebSocket comunica los dispositivos.
 
 [Volver al repositorio](../README.md)
 

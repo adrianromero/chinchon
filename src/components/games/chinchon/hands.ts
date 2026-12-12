@@ -1,10 +1,5 @@
-import {
-    suits,
-    variants,
-    type Card,
-    type SuitedCard,
-    type Variant,
-} from "./model";
+import { suitedDeck, suits } from "../../cards/spanishDeck";
+import { variants, type Card, type SuitedCard, type Variant } from "./model";
 
 function position(card: SuitedCard, variant: Variant) {
     const ranks: readonly number[] = variants[variant].ranks;
@@ -16,9 +11,7 @@ const value = (card: Card, variant: Variant) =>
 
 export function deck(variant: Variant = "classic"): Card[] {
     const { ranks, jokers } = variants[variant];
-    const cards: Card[] = suits.flatMap(suit =>
-        ranks.map(rank => ({ suit, rank })),
-    );
+    const cards: Card[] = suitedDeck(ranks);
     if (jokers) cards.push({ joker: 1 }, { joker: 2 });
     return cards;
 }

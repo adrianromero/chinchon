@@ -26,3 +26,5 @@ Las medidas son **ancho × alto del área disponible para la página, en píxele
 - El recuento debe permitir inspeccionar los cinco resultados conservando accesible el avance de ronda. La guía mantiene el desplazamiento vertical de lectura.
 - El resultado final muestra fuegos artificiales sobre la pantalla de cada ganador. El botón permite pausarlos o activarlos. Con la preferencia de movimiento reducido, empiezan desactivados.
 - Se comprueba también un ancho de 320 píxeles CSS. El zoom, el teclado virtual y los nombres largos pueden necesitar desplazamiento vertical. En estas condiciones se conserva el acceso a todo el contenido y se evita el desplazamiento horizontal de la página. [Reflujo del contenido, W3C](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
+
+- La historia **Juego / Cinquillo / Abrir** permite comprobar la mano de diez cartas y los extremos de los cuatro palos. La carta habilitada abre oros y la mesa muestra el siguiente turno.

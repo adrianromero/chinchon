@@ -1,0 +1,51 @@
+.cinquillo-table {
+    max-inline-size: 58rem;
+}
+
+.cinquillo-tapete {
+    background: var(--bg-light);
+    border: 1px solid var(--border-muted);
+    border-radius: 12px;
+    margin-block: 12px;
+    padding: 10px;
+}
+
+.cinquillo-series {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0;
+    margin: 8px 0 0;
+    list-style: none;
+}
+
+.cinquillo-series li {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 5px;
+    border-radius: 8px;
+    padding: 6px 3px;
+    min-block-size: 80px;
+    border: 1px solid var(--border-muted);
+    text-align: center;
+    font-size: 0.75rem;
+}
+
+.cinquillo-series h2 {
+    font-size: 0.78rem;
+}
+
+.cinquillo-extremes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+}
+
+.cinquillo-extremes .playing-card {
+    width: min(41%, 48px);
+    min-width: 0;
+}

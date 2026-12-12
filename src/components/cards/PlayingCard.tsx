@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { For, Show } from "solid-js";
-import type { SuitedCard } from "../games/chinchon/model";
+import type { SuitedCard } from "./spanishDeck";
 import CardBack from "./CardBack";
 import { pipLayout } from "./pipLayout";
 import SuitIndex from "./SuitIndex";

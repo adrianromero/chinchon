@@ -32,6 +32,7 @@ import {
 
 export type CommGameProviderProps = {
     children: JSX.Element;
+    playerCounts?: readonly number[];
     validateAction: (payload: unknown) => boolean;
 };
 
@@ -182,7 +183,11 @@ const CommGameProvider: Component<CommGameProviderProps> = props => {
             const account = parseAccount(packet.account);
             if (!account || (packet.epoch && packet.epoch !== epoch)) return;
             if (!known) {
-                if (playing || gamePlayers().length >= MAX_PLAYERS) {
+                if (
+                    playing ||
+                    gamePlayers().length >=
+                        Math.max(...(props.playerCounts ?? [MAX_PLAYERS]))
+                ) {
                     reply(id, { type: "full" });
                     return;
                 }
@@ -315,7 +320,10 @@ const CommGameProvider: Component<CommGameProviderProps> = props => {
             !claimed ||
             probing ||
             !link?.ready() ||
-            gamePlayers().length < 2
+            !(
+                props.playerCounts?.includes(gamePlayers().length) ??
+                gamePlayers().length >= 2
+            )
         )
             return;
         playing = true;

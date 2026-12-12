@@ -3,6 +3,17 @@
 
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { render } from "solid-js/web";
+import { type JSX } from "solid-js";
+import EngineGame from "../src/components/games/EngineGame";
+import { cinquillo } from "../src/components/games/cinquillo/engine";
+import {
+    parseGameView,
+    validateGameAction,
+} from "../src/components/games/gameCatalog";
+import {
+    isCinquilloAction,
+    parseCinquilloView,
+} from "../src/components/games/cinquillo/protocol";
 import Client from "../src/gamecomm/ComClientProvider";
 import Host from "../src/gamecomm/CommGameProvider";
 import {
@@ -69,7 +80,14 @@ vi.mock("../src/gamecomm/mqttRoom", async importOriginal => {
 });
 const account = { name: "Lola", avatar: 1 };
 const cleanups: (() => void)[] = [];
-function host(room = "MESA") {
+function host(
+    room = "MESA",
+    options?: {
+        playerCounts: number[];
+        validateAction: (p: unknown) => boolean;
+        engine: () => JSX.Element;
+    },
+) {
     let host!: ReturnType<typeof useCommConnectGame>,
         game!: ReturnType<typeof useCommGame>,
         player!: ReturnType<typeof useCommPlayer>;
@@ -82,7 +100,13 @@ function host(room = "MESA") {
     cleanups.push(
         render(
             () => (
-                <Host validateAction={p => p === "robar"}>
+                <Host
+                    playerCounts={options?.playerCounts}
+                    validateAction={
+                        options?.validateAction ?? (p => p === "robar")
+                    }
+                >
+                    {options?.engine()}
                     <Probe />
                 </Host>
             ),
@@ -95,7 +119,7 @@ function host(room = "MESA") {
     vi.advanceTimersByTime(1200);
     return { host, game, player, socket };
 }
-function guest(room = "MESA") {
+function guest(room = "MESA", game = false) {
     let client!: ReturnType<typeof useCommConnectClient>,
         player!: ReturnType<typeof useCommPlayer>;
     const Probe = () => {
@@ -107,8 +131,14 @@ function guest(room = "MESA") {
         render(
             () => (
                 <Client
-                    validateAction={p => p === "robar"}
-                    parseMessage={p => (typeof p === "string" ? p : null)}
+                    validateAction={
+                        game ? validateGameAction : p => p === "robar"
+                    }
+                    parseMessage={
+                        game
+                            ? parseGameView
+                            : p => (typeof p === "string" ? p : null)
+                    }
                 >
                     <Probe />
                 </Client>
@@ -286,4 +316,48 @@ it("el anfitrión reanuda conservando reparto y jugadores si el código sigue li
     expect(h.game.gamePlayers()).toHaveLength(2);
     expect(h.player.networkNotice()).toBe("");
     expect(g.player.playerMessage().payload).toBe("mano");
+});
+
+it("sirve Cinquillo a cuatro asientos con una vista privada por conexión", () => {
+    const h = host("CINQUILLO", {
+        playerCounts: [4],
+        validateAction: isCinquilloAction,
+        engine: () => <EngineGame game_definition={cinquillo} />,
+    });
+    const first = guest("CINQUILLO", true);
+    const second = guest("CINQUILLO", true);
+    h.host.stopRoom();
+    expect(h.host.status()).toBe("CONNECTED");
+    const third = guest("CINQUILLO", true);
+    expect(guest("CINQUILLO", true).client.lastError()).toBe("room-full");
+    h.host.stopRoom();
+    const players = [h.player, first.player, second.player, third.player];
+    const views = () =>
+        players.map(p => parseCinquilloView(p.playerMessage().payload)!);
+    const initial = views();
+    expect(initial.flatMap(v => v.hand)).toHaveLength(40);
+    expect(
+        new Set(initial.flatMap(v => v.hand.map(c => `${c.suit}:${c.rank}`)))
+            .size,
+    ).toBe(40);
+    const opener = initial.findIndex(v => v.self === v.current);
+    const card = initial[opener].playable[0];
+    const offline = [first, second, third].find(
+        g => g.player !== players[opener],
+    )!;
+    const seat = offline.player.conn();
+    offline.socket.active = false;
+    offline.socket.events.offline();
+    players[opener].playerDispatch({ type: "play", card, revision: 0 });
+    expect(
+        parseCinquilloView(offline.player.playerMessage().payload)?.revision,
+    ).toBe(0);
+    offline.socket.active = true;
+    offline.socket.events.online();
+    expect(offline.player.conn()).toBe(seat);
+    for (const [index, view] of views().entries()) {
+        expect(view.revision).toBe(1);
+        expect(view.series.oros).toEqual([5]);
+        expect(view.hand).toHaveLength(index === opener ? 9 : 10);
+    }
 });

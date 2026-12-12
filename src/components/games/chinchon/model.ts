@@ -1,14 +1,14 @@
 import type { Account } from "../../gamenames/Account";
 
-export const suits = ["oros", "copas", "espadas", "bastos"] as const;
-export const ranks = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12] as const;
-export const fullRanks = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
-export type SuitedCard = {
-    suit: (typeof suits)[number];
-    rank: (typeof fullRanks)[number];
-    joker?: never;
-};
-export type Card = SuitedCard | { joker: 1 | 2; suit?: never; rank?: never };
+import { fullRanks, ranks, type Card } from "../../cards/spanishDeck";
+export {
+    fullRanks,
+    ranks,
+    sameCard,
+    suits,
+    type Card,
+    type SuitedCard,
+} from "../../cards/spanishDeck";
 
 export const variants = {
     classic: { label: "Clásica", ranks, jokers: 0, limit: 100 },
@@ -62,5 +62,3 @@ export type TableView = {
     } | null;
     winners: string[];
 };
-export const sameCard = (a: Card, b: Card) =>
-    a.joker === b.joker && a.rank === b.rank && a.suit === b.suit;

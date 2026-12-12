@@ -17,7 +17,6 @@ import {
 import { Transition } from "solid-transition-group";
 import { useCommPlayer } from "../../gamecomm/CommContextHooks";
 import PlayingCard, { cardName } from "../cards/PlayingCard";
-import { avatars } from "../gamenames/Account";
 import {
     sameCard,
     suits,
@@ -27,6 +26,7 @@ import {
     type TableView,
 } from "./chinchon/model";
 import GameContainer from "./GameContainer";
+import TableRoster from "./TableRoster";
 import TableCardFlight, { type CardFlight } from "./TableCardFlight";
 import VictoryFireworks from "./VictoryFireworks";
 import {
@@ -47,52 +47,6 @@ const cardLabel = (card: Card) =>
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 const playerName = (view: TableView, id: string | null) =>
     view.players.find(p => p.id === id)?.account.name ?? "Jugador";
-
-function Scoreboard(props: { view: TableView }) {
-    return (
-        <ul class="table-scores" aria-label="Jugadores y puntuaciones">
-            <For each={props.view.players.map(p => p.id)}>
-                {id => {
-                    const player = () =>
-                        props.view.players.find(p => p.id === id)!;
-                    const active = () =>
-                        !props.view.result && props.view.current === id;
-                    return (
-                        <li
-                            classList={{ "table-score-active": active() }}
-                            aria-current={active() ? "step" : undefined}
-                        >
-                            <img
-                                alt=""
-                                data-player-avatar={id}
-                                src={avatars[player().account.avatar]}
-                                width="38"
-                                height="38"
-                            />
-                            <div>
-                                <span
-                                    class="table-player-name"
-                                    title={player().account.name}
-                                >
-                                    {player().account.name}
-                                </span>
-                                <span class="table-player-points">
-                                    {player().score} pts
-                                    {id === props.view.self ? " · Tú" : ""}
-                                </span>
-                                <Show when={player().eliminated}>
-                                    <span class="table-player-points">
-                                        Fuera de juego
-                                    </span>
-                                </Show>
-                            </div>
-                        </li>
-                    );
-                }}
-            </For>
-        </ul>
-    );
-}
 
 function TurnLabel(props: { player: string; text: () => string }) {
     return (
@@ -422,7 +376,28 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                         <p class="table-variant">
                             {variants[game().variant].label}
                         </p>
-                        <Scoreboard view={game()} />
+                        <TableRoster
+                            players={game().players}
+                            current={game().result ? null : game().current}
+                            label="Jugadores y puntuaciones"
+                            details={id => {
+                                const player = () =>
+                                    game().players.find(p => p.id === id)!;
+                                return (
+                                    <>
+                                        <span class="table-player-points">
+                                            {player().score} pts
+                                            {id === game().self ? " · Tú" : ""}
+                                        </span>
+                                        <Show when={player().eliminated}>
+                                            <span class="table-player-points">
+                                                Fuera de juego
+                                            </span>
+                                        </Show>
+                                    </>
+                                );
+                            }}
+                        />
                         <Show
                             when={!game().result || closing()}
                             fallback={

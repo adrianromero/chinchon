@@ -1,3 +1,4 @@
+import { shuffled } from "../../cards/spanishDeck";
 import type { GameDefinition } from "../GameDefinition";
 import type { GamePlayer } from "../../../gamecomm/CommContextHooks";
 import { parseAccount } from "../../../commons/validation";
@@ -28,15 +29,6 @@ export type Match = {
     result: TableView["result"];
     winners: string[];
 };
-
-function shuffled(cards: Card[]) {
-    const mixed = [...cards];
-    for (let i = mixed.length - 1; i > 0; --i) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
-    }
-    return mixed;
-}
 
 function nextActive(seats: Seat[], from: number) {
     for (let offset = 1; offset <= seats.length; offset++) {

@@ -6,11 +6,14 @@ SPDX-License-Identifier: MIT
 
 import { createSignal, Show, type Component } from "solid-js";
 
-import { parseTableView, isAction } from "./components/games/chinchon/protocol";
+import {
+    JoinedGameTable,
+    parseGameView,
+    validateGameAction,
+} from "./components/games/gameCatalog";
 import CommClientProvider from "./gamecomm/ComClientProvider";
 import ChinchonRoomJoinConnecting from "./ChinchonRoomJoinConnecting";
 import { changeScreen } from "./components/ScreenTransition";
-import ChinchonTable from "./components/games/ChinchonTable";
 
 type ChinchonRoomJoinProps = {
     navigateBack: () => void;
@@ -21,8 +24,8 @@ const ChinchonRoomJoin: Component<ChinchonRoomJoinProps> = ({
     const [page, setPage] = createSignal("connecting");
     return (
         <CommClientProvider
-            parseMessage={parseTableView}
-            validateAction={isAction}
+            parseMessage={parseGameView}
+            validateAction={validateGameAction}
         >
             <Show when={page() === "connecting"}>
                 <ChinchonRoomJoinConnecting
@@ -31,7 +34,7 @@ const ChinchonRoomJoin: Component<ChinchonRoomJoinProps> = ({
                 />
             </Show>
             <Show when={page() === "game"}>
-                <ChinchonTable navigateBack={navigateBack} />
+                <JoinedGameTable navigateBack={navigateBack} />
             </Show>
         </CommClientProvider>
     );

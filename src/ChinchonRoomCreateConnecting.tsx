@@ -4,15 +4,8 @@ Copyright (C) 2025-2026 Adrián Romero
 SPDX-License-Identifier: MIT
 */
 
-import ChevronDown from "lucide-solid/icons/chevron-down";
 import RoomLobby from "./components/RoomLobby";
-import {
-    createEffect,
-    createUniqueId,
-    For,
-    onMount,
-    type Component,
-} from "solid-js";
+import { createEffect, onMount, type Component } from "solid-js";
 
 import {
     useCommConnectGame,
@@ -25,7 +18,7 @@ import {
 } from "./components/gamenames/Account";
 import { useRoomContext } from "./components/gamenames/Room";
 
-import { games, isGameId, type GameId } from "./components/games/gameCatalog";
+import type { GameId } from "./components/games/gameCatalog";
 import type { Variant } from "./components/games/chinchon/model";
 
 type ChinchonRoomCreateConnectingProps = {
@@ -46,7 +39,6 @@ const ChinchonRoomCreateConnecting: Component<
     const { networkNotice } = useCommPlayer();
     const [account] = useAccountContext();
     const [room] = useRoomContext();
-    const gameSelectId = createUniqueId();
 
     onMount(() => {
         startGameRoom(room(), account().name, {
@@ -79,50 +71,10 @@ const ChinchonRoomCreateConnecting: Component<
                 })),
                 networkNotice: networkNotice(),
                 onStart: stopRoom,
-                playerCounts: games[props.gameId].playerCounts,
+                gameId: props.gameId,
+                onGame: props.onGame,
                 variant: props.variant,
-                onVariant:
-                    props.gameId === "chinchon" ? props.onVariant : undefined,
-                gameSelect: (
-                    <div class="chinchoncommons-inputcontainer chinchon-variant-select">
-                        <select
-                            class="chinchoncommons-input"
-                            id={gameSelectId}
-                            value={props.gameId}
-                            disabled={status() === "CONNECTED-READY"}
-                            onChange={event => {
-                                const id = event.currentTarget.value;
-                                if (
-                                    isGameId(id) &&
-                                    gamePlayers().length <=
-                                        Math.max(...games[id].playerCounts)
-                                )
-                                    props.onGame(id);
-                            }}
-                        >
-                            <For each={Object.keys(games).filter(isGameId)}>
-                                {id => (
-                                    <option
-                                        value={id}
-                                        disabled={
-                                            gamePlayers().length >
-                                            Math.max(...games[id].playerCounts)
-                                        }
-                                    >
-                                        {games[id].label}
-                                    </option>
-                                )}
-                            </For>
-                        </select>
-                        <label
-                            class="chinchoncommons-inputlabel"
-                            for={gameSelectId}
-                        >
-                            Juego
-                        </label>
-                        <ChevronDown aria-hidden="true" size={18} />
-                    </div>
-                ),
+                onVariant: props.onVariant,
             }}
         />
     );

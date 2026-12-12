@@ -9,8 +9,9 @@ import {
     Show,
     Switch,
 } from "solid-js";
+import { Dynamic } from "solid-js/web";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { expect, fn, waitFor } from "storybook/test";
+import { expect, fn, waitFor, within } from "storybook/test";
 import RoomLobby from "../src/components/RoomLobby";
 import ScreenTransition, {
     changeScreen,
@@ -23,9 +24,17 @@ import {
     sameCard,
     type Action,
     type Card,
+    type Variant,
 } from "../src/components/games/chinchon/model";
 import { isAction } from "../src/components/games/chinchon/protocol";
-import { CommPlayer, HOST_PLAYER } from "../src/gamecomm/CommContextHooks";
+import { games, type GameId } from "../src/components/games/gameCatalog";
+import {
+    CommGame,
+    CommPlayer,
+    HOST_PLAYER,
+    type GameMessageType,
+    type PlayerMessageType,
+} from "../src/gamecomm/CommContextHooks";
 import "./mesa.css";
 
 type Stage =
@@ -180,7 +189,6 @@ function TableExample(props: {
     replay?: boolean;
     remote?: boolean;
     networkControl?: boolean;
-    navigateAway?: () => void;
     onBack: () => void;
     onAction: (action: Action) => void;
 }) {
@@ -291,13 +299,10 @@ function TableExample(props: {
                 <Show when={scene()} keyed>
                     {_scene => (
                         <ChinchonTable
-                            navigateBack={
-                                props.navigateAway ??
-                                (() => {
-                                    props.onBack();
-                                    setVisible(false);
-                                })
-                            }
+                            navigateBack={() => {
+                                props.onBack();
+                                setVisible(false);
+                            }}
                         />
                     )}
                 </Show>
@@ -500,9 +505,70 @@ export const PausarYContinuar: Story = {
     },
 };
 
+const lobbyPlayers = accounts.slice(0, 4).map((account, index) => ({
+    conn: index === 0 ? HOST_PLAYER : String(index),
+    label: account.name,
+    metadata: account,
+}));
+
+function LobbyTable(props: {
+    gameId: GameId;
+    variant: () => Variant;
+    navigateBack: () => void;
+}) {
+    const [conn, setConn] = createSignal(HOST_PLAYER);
+    const [gameMessage, setGameMessage] = createSignal<GameMessageType>({
+        id: "0",
+        conn: "META",
+        payload: "CONNECTED-READY",
+    });
+    const [playerMessage, setPlayerMessage] = createSignal<PlayerMessageType>({
+        id: "",
+        payload: null,
+    });
+    let messageId = 0;
+    const game = () => games[props.gameId];
+
+    return (
+        <CommGame.Provider
+            value={{
+                gamePlayers: () => lobbyPlayers,
+                gameMessage,
+                gameDispatch: (id, payload) => {
+                    if (id === HOST_PLAYER)
+                        setPlayerMessage({ id: gameMessage().id, payload });
+                },
+            }}
+        >
+            <CommPlayer.Provider
+                value={{
+                    conn,
+                    networkNotice: () => "",
+                    playerMessage,
+                    playerDispatch: payload =>
+                        setGameMessage({
+                            id: String(++messageId),
+                            conn: HOST_PLAYER,
+                            payload,
+                        }),
+                    stopConn: () => setConn(""),
+                }}
+            >
+                <Dynamic component={game().Engine} variant={props.variant} />
+                <Dynamic
+                    component={game().Table}
+                    navigateBack={props.navigateBack}
+                />
+            </CommPlayer.Provider>
+        </CommGame.Provider>
+    );
+}
+
 function LobbyToTable() {
     type Page = "lobby" | "table" | "outside";
     const [page, setPage] = createSignal<Page>("lobby");
+    const [gameId, setGameId] = createSignal<GameId>("chinchon");
+    const [variant, setVariant] = createSignal<Variant>("classic");
     const navigate = (next: Page) => changeScreen(() => setPage(next));
 
     return (
@@ -515,22 +581,25 @@ function LobbyToTable() {
                         status="CONNECTED"
                         error=""
                         host={{
-                            players: accounts.map((account, index) => ({
-                                id: String(index),
-                                account,
+                            players: lobbyPlayers.map(player => ({
+                                id: player.conn,
+                                account: player.metadata,
                             })),
                             networkNotice: "",
                             onStart: () => navigate("table"),
+                            gameId: gameId(),
+                            onGame: setGameId,
+                            variant: variant(),
+                            onVariant: setVariant,
                         }}
                         onBack={() => navigate("outside")}
                     />
                 </Screen>
                 <Screen when={page() === "table"}>
-                    <TableExample
-                        stage="draw"
-                        navigateAway={() => navigate("lobby")}
-                        onBack={() => {}}
-                        onAction={() => {}}
+                    <LobbyTable
+                        gameId={gameId()}
+                        variant={variant}
+                        navigateBack={() => navigate("lobby")}
                     />
                 </Screen>
                 <Screen when={page() === "outside"}>
@@ -545,4 +614,77 @@ function LobbyToTable() {
 
 export const DeLaSalaALaMesa: Story = {
     render: () => <LobbyToTable />,
+    play: async ({ canvas, userEvent }) => {
+        async function waitForTransition() {
+            if (CSS.supports("selector(:active-view-transition)")) {
+                await waitFor(() =>
+                    expect(
+                        document.documentElement.matches(
+                            ":active-view-transition",
+                        ),
+                    ).toBe(false),
+                );
+            }
+        }
+
+        async function leaveTable() {
+            await waitForTransition();
+            await userEvent.click(
+                await canvas.findByRole("button", {
+                    name: "Opciones de partida",
+                }),
+            );
+            const dialog = await canvas.findByRole("dialog", {
+                name: "Opciones",
+            });
+            await userEvent.click(
+                within(dialog).getByRole("button", { name: "Salir" }),
+            );
+            await canvas.findByRole("combobox", { name: "Juego" });
+            await waitForTransition();
+        }
+
+        const variant = canvas.getByRole("combobox", { name: "Modalidad" });
+        await userEvent.selectOptions(variant, "quick");
+        await userEvent.click(canvas.getByRole("button", { name: "Comenzar" }));
+        await expect(
+            await canvas.findByText("Rápida", { selector: "span" }),
+        ).toBeVisible();
+        await expect(await canvas.findByText("Ronda 1")).toBeVisible();
+        await leaveTable();
+
+        for (const id of ["cinquillo", "seises"] as const) {
+            const gameSelect = await canvas.findByRole("combobox", {
+                name: "Juego",
+            });
+            await userEvent.selectOptions(gameSelect, id);
+            await expect(
+                canvas.queryByRole("combobox", { name: "Modalidad" }),
+            ).toBeNull();
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Comenzar" }),
+            );
+            await expect(
+                await canvas.findByRole("img", { name: games[id].label }),
+            ).toBeVisible();
+            await expect(
+                await canvas.findByRole("list", { name: "Series por palo" }),
+            ).toBeVisible();
+            await leaveTable();
+            await expect(
+                await canvas.findByRole("combobox", { name: "Juego" }),
+            ).toHaveValue(id);
+        }
+        const restoredGame = await canvas.findByRole("combobox", {
+            name: "Juego",
+        });
+        await userEvent.selectOptions(restoredGame, "chinchon");
+        await expect(
+            canvas.getByRole("combobox", { name: "Modalidad" }),
+        ).toHaveValue("quick");
+        await userEvent.selectOptions(
+            canvas.getByRole("combobox", { name: "Modalidad" }),
+            "classic",
+        );
+    },
 };

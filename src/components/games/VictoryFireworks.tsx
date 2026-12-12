@@ -1,9 +1,8 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
-import { createEffect, createSignal, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createSignal, onCleanup, onMount } from "solid-js";
 import { Portal } from "solid-js/web";
-import Button from "../Button";
 
 const colors = [
     "#d52672",
@@ -56,7 +55,6 @@ type Particle = {
 };
 
 export default function VictoryFireworks() {
-    const [available, setAvailable] = createSignal(false);
     const [enabled, setEnabled] = createSignal(false);
 
     function setup(canvas: HTMLCanvasElement) {
@@ -237,7 +235,6 @@ export default function VictoryFireworks() {
         }
 
         resize();
-        setAvailable(true);
         updateMotionPreference();
         createEffect(updatePlayback);
         motionPreference.addEventListener("change", updateMotionPreference);
@@ -263,15 +260,6 @@ export default function VictoryFireworks() {
                     ref={canvas => onMount(() => setup(canvas))}
                 />
             </Portal>
-            <Show when={available()}>
-                <Button
-                    variant="secondary"
-                    compact
-                    onClick={() => setEnabled(value => !value)}
-                >
-                    {enabled() ? "Pausar fuegos" : "Activar fuegos"}
-                </Button>
-            </Show>
         </>
     );
 }

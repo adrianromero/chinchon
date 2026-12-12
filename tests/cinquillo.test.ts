@@ -1,12 +1,13 @@
 import { expect, it } from "vitest";
-import { cinquillo } from "../src/components/games/cinquillo/engine";
+import { cinquillo, seises } from "../src/components/games/cinquillo/engine";
 import {
     canPlay,
+    playableCards,
     type Action,
     type Series,
     type View,
 } from "../src/components/games/cinquillo/model";
-import { parseCinquilloView } from "../src/components/games/cinquillo/protocol";
+import { parseSeriesView } from "../src/components/games/cinquillo/protocol";
 
 const players = Array.from({ length: 4 }, (_, n) => ({
     conn: String(n),
@@ -55,13 +56,16 @@ it("rechaza acciones fuera de turno, pases indebidos y revisiones antiguas", () 
     ).toBe(state);
 });
 
-it("completa una partida con los pases legales y permite al anfitrión repartir de nuevo", () => {
-    let state = cinquillo.init(players);
+it.each([
+    { label: "Cinquillo", game: cinquillo },
+    { label: "Los Seises", game: seises },
+])("$label termina y permite al anfitrión repartir de nuevo", ({ game }) => {
+    let state = game.init(players);
     for (let turn = 0; turn < 160 && !state.winner; turn++) {
-        const view = cinquillo.message(state, players[state.current]) as View;
-        expect(parseCinquilloView(view)).toBe(view);
+        const view = game.message(state, players[state.current]) as View;
+        expect(parseSeriesView(view)).toBe(view);
         const card = view.playable[0];
-        const next = cinquillo.next(
+        const next = game.next(
             state,
             message(
                 view.self,
@@ -76,9 +80,25 @@ it("completa una partida con los pases legales y permite al anfitrión repartir 
     expect(state.winner).toBeTruthy();
     expect(state.seats[state.current].hand).toEqual([]);
     const reset: Action = { type: "newGame", revision: state.revision };
-    expect(cinquillo.next(state, message("1", reset))).toBe(state);
-    const next = cinquillo.next(state, message("0", reset));
+    expect(game.next(state, message("1", reset))).toBe(state);
+    const next = game.next(state, message("0", reset));
     expect(next.revision).toBe(state.revision + 1);
     expect(next.winner).toBeNull();
     expect(next.seats.every(seat => seat.hand.length === 10)).toBe(true);
+});
+
+it("en Los Seises da prioridad a oros solo en la respuesta a la apertura", () => {
+    const series: Series = { oros: [6], copas: [], espadas: [], bastos: [] };
+    const nextInOros = { suit: "oros", rank: 7 } as const;
+    const anotherSix = { suit: "copas", rank: 6 } as const;
+    expect(
+        playableCards([nextInOros, anotherSix], series, "seises", true),
+    ).toEqual([nextInOros]);
+    expect(playableCards([anotherSix], series, "seises", true)).toEqual([
+        anotherSix,
+    ]);
+    expect(playableCards([nextInOros, anotherSix], series, "seises")).toEqual([
+        nextInOros,
+        anotherSix,
+    ]);
 });

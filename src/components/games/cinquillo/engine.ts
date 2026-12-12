@@ -2,26 +2,38 @@ import { sameCard, shuffled, suitedDeck, suits } from "../../cards/spanishDeck";
 import { parseAccount } from "../../../commons/validation";
 import type { GamePlayer } from "../../../gamecomm/CommContextHooks";
 import type { GameDefinition } from "../GameDefinition";
-import { canPlay, deckRanks, playerCount, type Card, type View } from "./model";
-import { isCinquilloAction } from "./protocol";
+import {
+    deckRanks,
+    playableCards,
+    seriesGames,
+    type Card,
+    type SeriesGame,
+    type View,
+} from "./model";
+import { isSeriesAction } from "./protocol";
 
 type Seat = {
     id: string;
     account: View["players"][number]["account"];
     hand: Card[];
 };
-type Match = Pick<View, "revision" | "series" | "winner"> & {
+type Match = Pick<View, "revision" | "series" | "winner" | "firstReply"> & {
     seats: Seat[];
     current: number;
 };
 
-function deal(players: Omit<Seat, "hand">[], revision: number): Match {
+function deal(
+    players: Omit<Seat, "hand">[],
+    revision: number,
+    kind: SeriesGame,
+): Match {
+    const { openingRank } = seriesGames[kind];
     const deck = shuffled(suitedDeck(deckRanks));
     const seats = players.map(({ id, account }, index) => ({
         id,
         account,
         hand: deck
-            .filter((_, position) => position % playerCount === index)
+            .filter((_, position) => position % players.length === index)
             .sort(
                 (a, b) =>
                     suits.indexOf(a.suit) - suits.indexOf(b.suit) ||
@@ -32,90 +44,112 @@ function deal(players: Omit<Seat, "hand">[], revision: number): Match {
         revision,
         seats,
         current: seats.findIndex(seat =>
-            seat.hand.some(card => card.suit === "oros" && card.rank === 5),
+            seat.hand.some(
+                card => card.suit === "oros" && card.rank === openingRank,
+            ),
         ),
         series: { oros: [], copas: [], espadas: [], bastos: [] },
         winner: null,
     };
 }
 
-function init(players: GamePlayer[]) {
-    if (players.length !== playerCount)
-        throw Error("Cinquillo requiere cuatro jugadores");
-    return deal(
-        players.map(player => ({
-            id: player.conn,
-            account: parseAccount(player.metadata)!,
-        })),
-        0,
-    );
-}
+function seriesEngine(kind: SeriesGame): GameDefinition<Match> {
+    const { label, playerCounts } = seriesGames[kind];
+    const supportedCounts: readonly number[] = playerCounts;
+    return {
+        init(players: GamePlayer[]) {
+            if (!supportedCounts.includes(players.length))
+                throw Error(`Aforo incompatible con ${label}`);
+            return deal(
+                players.map(player => ({
+                    id: player.conn,
+                    account: parseAccount(player.metadata)!,
+                })),
+                0,
+                kind,
+            );
+        },
+        next(state, { conn, payload }) {
+            if (!isSeriesAction(payload) || payload.revision !== state.revision)
+                return state;
+            const revision = state.revision + 1;
+            if (payload.type === "newGame")
+                return state.winner && conn === state.seats[0].id
+                    ? deal(state.seats, revision, kind)
+                    : state;
+            const seat = state.seats[state.current];
+            if (state.winner || conn !== seat.id) return state;
+            const current = (state.current + 1) % state.seats.length;
+            const legal = playableCards(
+                seat.hand,
+                state.series,
+                kind,
+                state.firstReply,
+            );
+            if (payload.type === "pass")
+                return legal.length
+                    ? state
+                    : { ...state, revision, current, firstReply: undefined };
 
-export const cinquillo: GameDefinition<Match> = {
-    init,
-    next(state, { conn, payload }) {
-        if (!isCinquilloAction(payload) || payload.revision !== state.revision)
-            return state;
-        const revision = state.revision + 1;
-        if (payload.type === "newGame")
-            return state.winner && conn === state.seats[0].id
-                ? deal(state.seats, revision)
-                : state;
-        const seat = state.seats[state.current];
-        if (state.winner || conn !== seat.id) return state;
-        const current = (state.current + 1) % state.seats.length;
-        if (payload.type === "pass")
-            return seat.hand.some(card => canPlay(card, state.series))
-                ? state
-                : { ...state, revision, current };
-
-        const { card } = payload;
-        if (
-            !seat.hand.some(candidate => sameCard(candidate, card)) ||
-            !canPlay(card, state.series)
-        )
-            return state;
-        const hand = seat.hand.filter(candidate => !sameCard(candidate, card));
-        const winner = hand.length ? null : seat.id;
-        return {
-            revision,
-            current: winner ? state.current : current,
-            winner,
-            seats: state.seats.map(candidate =>
-                candidate === seat ? { ...seat, hand } : candidate,
-            ),
-            series: {
-                ...state.series,
-                [card.suit]: [...state.series[card.suit], card.rank].sort(
-                    (a, b) => a - b,
+            const { card } = payload;
+            if (!legal.some(candidate => sameCard(candidate, card)))
+                return state;
+            const hand = seat.hand.filter(
+                candidate => !sameCard(candidate, card),
+            );
+            const winner = hand.length ? null : seat.id;
+            return {
+                revision,
+                firstReply:
+                    kind === "seises" && !state.series.oros.length
+                        ? true
+                        : undefined,
+                current: winner ? state.current : current,
+                winner,
+                seats: state.seats.map(candidate =>
+                    candidate === seat ? { ...seat, hand } : candidate,
                 ),
-            },
-        };
-    },
-    message(state, player): View | null {
-        const seat = state.seats.find(
-            candidate => candidate.id === player.conn,
-        );
-        if (!seat) return null;
-        const current = state.seats[state.current].id;
-        return {
-            kind: "cinquillo",
-            revision: state.revision,
-            self: seat.id,
-            host: state.seats[0].id,
-            current,
-            players: state.seats.map(({ id, account, hand }) => ({
-                id,
-                account,
-                count: hand.length,
-            })),
-            hand: seat.hand,
-            series: state.series,
-            playable:
-                !state.winner && current === seat.id
-                    ? seat.hand.filter(card => canPlay(card, state.series))
-                    : [],
-            winner: state.winner,
-        };
-    },
-};
+                series: {
+                    ...state.series,
+                    [card.suit]: [...state.series[card.suit], card.rank].sort(
+                        (a, b) => a - b,
+                    ),
+                },
+            };
+        },
+        message(state, player): View | null {
+            const seat = state.seats.find(
+                candidate => candidate.id === player.conn,
+            );
+            if (!seat) return null;
+            const current = state.seats[state.current].id;
+            return {
+                kind,
+                ...(state.firstReply ? { firstReply: true } : {}),
+                revision: state.revision,
+                self: seat.id,
+                host: state.seats[0].id,
+                current,
+                players: state.seats.map(({ id, account, hand }) => ({
+                    id,
+                    account,
+                    count: hand.length,
+                })),
+                hand: seat.hand,
+                series: state.series,
+                playable:
+                    !state.winner && current === seat.id
+                        ? playableCards(
+                              seat.hand,
+                              state.series,
+                              kind,
+                              state.firstReply,
+                          )
+                        : [],
+                winner: state.winner,
+            };
+        },
+    };
+}
+export const cinquillo = seriesEngine("cinquillo");
+export const seises = seriesEngine("seises");

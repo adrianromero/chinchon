@@ -5,7 +5,8 @@ import PlayingCard, { cardName } from "../cards/PlayingCard";
 import { sameCard, suits } from "../cards/spanishDeck";
 import GameContainer from "./GameContainer";
 import TableRoster from "./TableRoster";
-import { parseCinquilloView } from "./cinquillo/protocol";
+import { seriesGames } from "./cinquillo/model";
+import { parseSeriesView } from "./cinquillo/protocol";
 import "./ChinchonTable.css";
 import "./CinquilloTable.css";
 
@@ -16,12 +17,16 @@ const suitLabels = {
     bastos: "Bastos",
 };
 
-export default function CinquilloTable(props: { navigateBack: () => void }) {
+export default function SeriesTable(props: { navigateBack: () => void }) {
     const { playerMessage, playerDispatch } = useCommPlayer();
-    const view = createMemo(() => parseCinquilloView(playerMessage().payload));
+    const view = createMemo(() => parseSeriesView(playerMessage().payload));
+    const rules = () => {
+        const kind = view()?.kind;
+        return kind ? seriesGames[kind] : undefined;
+    };
     return (
         <GameContainer
-            title="Cinquillo"
+            title={rules()?.label ?? "Mesa"}
             titleAsText
             navigateBack={props.navigateBack}
         >
@@ -103,7 +108,7 @@ export default function CinquilloTable(props: { navigateBack: () => void }) {
                                                 : `Turno de ${name(game().current)}`}
                                             {myTurn() &&
                                             !game().series.oros.length
-                                                ? " · Abre con el cinco de oros"
+                                                ? ` · Abre con el ${rules()?.openingName} de oros`
                                                 : ""}
                                             {myTurn() && !game().playable.length
                                                 ? " · No tienes jugada"

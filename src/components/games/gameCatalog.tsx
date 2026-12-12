@@ -3,14 +3,14 @@ import { Dynamic } from "solid-js/web";
 import { isRecord } from "../../commons/validation";
 import { MAX_PLAYERS, useCommPlayer } from "../../gamecomm/CommContextHooks";
 import ChinchonTable from "./ChinchonTable";
-import CinquilloTable from "./CinquilloTable";
+import SeriesTable from "./SeriesTable";
 import EngineGame from "./EngineGame";
 import { createGame } from "./chinchon/engine";
 import { type Variant } from "./chinchon/model";
 import { isAction, parseTableView } from "./chinchon/protocol";
-import { cinquillo } from "./cinquillo/engine";
-import { playerCount } from "./cinquillo/model";
-import { isCinquilloAction, parseCinquilloView } from "./cinquillo/protocol";
+import { cinquillo, seises } from "./cinquillo/engine";
+import { seriesGames } from "./cinquillo/model";
+import { isSeriesAction, parseSeriesView } from "./cinquillo/protocol";
 
 type Game = {
     label: string;
@@ -36,12 +36,18 @@ export const games = {
         parseView: parseTableView,
     },
     cinquillo: {
-        label: "Cinquillo",
-        playerCounts: [playerCount],
+        ...seriesGames.cinquillo,
         Engine: () => <EngineGame game_definition={cinquillo} />,
-        Table: CinquilloTable,
-        validateAction: isCinquilloAction,
-        parseView: parseCinquilloView,
+        Table: SeriesTable,
+        validateAction: isSeriesAction,
+        parseView: parseSeriesView,
+    },
+    seises: {
+        ...seriesGames.seises,
+        Engine: () => <EngineGame game_definition={seises} />,
+        Table: SeriesTable,
+        validateAction: isSeriesAction,
+        parseView: parseSeriesView,
     },
 } satisfies Record<string, Game>;
 

@@ -1,9 +1,9 @@
 import { isRecord, parseAccount } from "../../../commons/validation";
 import { sameCard, suits } from "../../cards/spanishDeck";
 import {
-    canPlay,
+    playableCards,
     deckRanks,
-    playerCount,
+    seriesGames,
     type Action,
     type Card,
     type Series,
@@ -19,21 +19,21 @@ const isCard = (value: unknown): value is Card =>
     Object.keys(value).length === 2 &&
     suits.some(suit => suit === value.suit) &&
     isRank(value.rank);
-const isHand = (value: unknown): value is Card[] =>
+const isHand = (value: unknown, limit: number): value is Card[] =>
     Array.isArray(value) &&
-    value.length <= 10 &&
+    value.length <= limit &&
     value.every(isCard) &&
     new Set(value.map(card => `${card.suit}:${card.rank}`)).size ===
         value.length;
 
-export function isCinquilloAction(value: unknown): value is Action {
+export function isSeriesAction(value: unknown): value is Action {
     if (!isRecord(value) || !uint(value.revision)) return false;
     const size = Object.keys(value).length;
     if (value.type === "play") return size === 3 && isCard(value.card);
     return size === 2 && (value.type === "pass" || value.type === "newGame");
 }
 
-function isSeries(value: unknown): value is Series {
+function isSeries(value: unknown, openingRank: Card["rank"]): value is Series {
     return (
         isRecord(value) &&
         Object.keys(value).length === suits.length &&
@@ -43,7 +43,7 @@ function isSeries(value: unknown): value is Series {
                 Array.isArray(run) &&
                 run.length <= deckRanks.length &&
                 run.every(isRank) &&
-                (!run.length || run.includes(5)) &&
+                (!run.length || run.includes(openingRank)) &&
                 run.every(
                     (rank, index) =>
                         !index ||
@@ -55,20 +55,41 @@ function isSeries(value: unknown): value is Series {
     );
 }
 
-export function parseCinquilloView(value: unknown): View | null {
+export function parseSeriesView(value: unknown): View | null {
     if (
         !isRecord(value) ||
-        value.kind !== "cinquillo" ||
-        !uint(value.revision) ||
-        !Array.isArray(value.players) ||
-        value.players.length !== playerCount ||
-        !isHand(value.hand) ||
-        !isHand(value.playable) ||
-        !isSeries(value.series)
+        (value.kind !== "cinquillo" && value.kind !== "seises")
     )
         return null;
-    const { players, hand, playable, series, self, host, current, winner } =
-        value;
+    const { kind } = value;
+    const { openingRank } = seriesGames[kind];
+    const playerCounts: readonly number[] = seriesGames[kind].playerCounts;
+    if (
+        !Array.isArray(value.players) ||
+        !playerCounts.includes(value.players.length)
+    )
+        return null;
+    const playerCount = value.players.length;
+    const deckSize = deckRanks.length * suits.length;
+    const handSize = deckSize / playerCount;
+    if (
+        !uint(value.revision) ||
+        !isHand(value.hand, handSize) ||
+        !isHand(value.playable, handSize) ||
+        !isSeries(value.series, openingRank)
+    )
+        return null;
+    const {
+        players,
+        hand,
+        playable,
+        series,
+        self,
+        host,
+        current,
+        winner,
+        firstReply,
+    } = value;
     if (
         !players.every(
             p =>
@@ -78,8 +99,17 @@ export function parseCinquilloView(value: unknown): View | null {
                 Object.keys(p).length === 3 &&
                 parseAccount(p.account) &&
                 uint(p.count) &&
-                p.count <= 10,
+                p.count <= handSize,
         )
+    )
+        return null;
+    const played = suits.reduce(
+        (total, suit) => total + series[suit].length,
+        0,
+    );
+    if (
+        firstReply !== undefined &&
+        (firstReply !== true || kind !== "seises" || played !== 1)
     )
         return null;
     const ids = new Set(players.map(p => p.id));
@@ -92,15 +122,14 @@ export function parseCinquilloView(value: unknown): View | null {
         players.some(p => (p.count === 0) !== (p.id === winner)) ||
         players.find(p => p.id === self).count !== hand.length ||
         hand.some(card => series[card.suit].includes(card.rank)) ||
-        players.reduce((total, p) => total + p.count, 0) +
-            suits.reduce((total, suit) => total + series[suit].length, 0) !==
-            40 ||
-        (suits.some(suit => series[suit].length) && !series.oros.length)
+        players.reduce((total, p) => total + p.count, 0) + played !==
+            deckSize ||
+        (played > 0 && !series.oros.length)
     )
         return null;
     const legal =
         self === current && winner === null
-            ? hand.filter(card => canPlay(card, series))
+            ? playableCards(hand, series, kind, firstReply)
             : [];
     if (
         legal.length !== playable.length ||

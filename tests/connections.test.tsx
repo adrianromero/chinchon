@@ -5,14 +5,14 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { render } from "solid-js/web";
 import { type JSX } from "solid-js";
 import EngineGame from "../src/components/games/EngineGame";
-import { cinquillo } from "../src/components/games/cinquillo/engine";
+import { cinquillo, seises } from "../src/components/games/cinquillo/engine";
 import {
     parseGameView,
     validateGameAction,
 } from "../src/components/games/gameCatalog";
 import {
-    isCinquilloAction,
-    parseCinquilloView,
+    isSeriesAction,
+    parseSeriesView,
 } from "../src/components/games/cinquillo/protocol";
 import Client from "../src/gamecomm/ComClientProvider";
 import Host from "../src/gamecomm/CommGameProvider";
@@ -318,46 +318,53 @@ it("el anfitrión reanuda conservando reparto y jugadores si el código sigue li
     expect(g.player.playerMessage().payload).toBe("mano");
 });
 
-it("sirve Cinquillo a cuatro asientos con una vista privada por conexión", () => {
-    const h = host("CINQUILLO", {
-        playerCounts: [4],
-        validateAction: isCinquilloAction,
-        engine: () => <EngineGame game_definition={cinquillo} />,
-    });
-    const first = guest("CINQUILLO", true);
-    const second = guest("CINQUILLO", true);
-    h.host.stopRoom();
-    expect(h.host.status()).toBe("CONNECTED");
-    const third = guest("CINQUILLO", true);
-    expect(guest("CINQUILLO", true).client.lastError()).toBe("room-full");
-    h.host.stopRoom();
-    const players = [h.player, first.player, second.player, third.player];
-    const views = () =>
-        players.map(p => parseCinquilloView(p.playerMessage().payload)!);
-    const initial = views();
-    expect(initial.flatMap(v => v.hand)).toHaveLength(40);
-    expect(
-        new Set(initial.flatMap(v => v.hand.map(c => `${c.suit}:${c.rank}`)))
-            .size,
-    ).toBe(40);
-    const opener = initial.findIndex(v => v.self === v.current);
-    const card = initial[opener].playable[0];
-    const offline = [first, second, third].find(
-        g => g.player !== players[opener],
-    )!;
-    const seat = offline.player.conn();
-    offline.socket.active = false;
-    offline.socket.events.offline();
-    players[opener].playerDispatch({ type: "play", card, revision: 0 });
-    expect(
-        parseCinquilloView(offline.player.playerMessage().payload)?.revision,
-    ).toBe(0);
-    offline.socket.active = true;
-    offline.socket.events.online();
-    expect(offline.player.conn()).toBe(seat);
-    for (const [index, view] of views().entries()) {
-        expect(view.revision).toBe(1);
-        expect(view.series.oros).toEqual([5]);
-        expect(view.hand).toHaveLength(index === opener ? 9 : 10);
-    }
-});
+it.each([
+    { kind: "cinquillo", count: 4, opening: 5, engine: cinquillo },
+    { kind: "seises", count: 5, opening: 6, engine: seises },
+])(
+    "sirve $kind a $count asientos con una vista privada por conexión",
+    ({ kind, count, opening, engine }) => {
+        const h = host(kind, {
+            playerCounts: kind === "seises" ? [4, 5] : [4],
+            validateAction: isSeriesAction,
+            engine: () => <EngineGame game_definition={engine} />,
+        });
+        const guests = Array.from({ length: 2 }, () => guest(kind, true));
+        h.host.stopRoom();
+        expect(h.host.status()).toBe("CONNECTED");
+        while (guests.length < count - 1) guests.push(guest(kind, true));
+        expect(guest(kind, true).client.lastError()).toBe("room-full");
+        h.host.stopRoom();
+        const players = [h.player, ...guests.map(g => g.player)];
+        const views = () =>
+            players.map(p => parseSeriesView(p.playerMessage().payload)!);
+        const initial = views();
+        expect(initial.flatMap(v => v.hand)).toHaveLength(40);
+        expect(
+            new Set(
+                initial.flatMap(v => v.hand.map(c => `${c.suit}:${c.rank}`)),
+            ).size,
+        ).toBe(40);
+        const opener = initial.findIndex(v => v.self === v.current);
+        const card = initial[opener].playable[0];
+        const offline = guests.find(g => g.player !== players[opener])!;
+        const seat = offline.player.conn();
+        offline.socket.active = false;
+        offline.socket.events.offline();
+        players[opener].playerDispatch({ type: "play", card, revision: 0 });
+        expect(
+            parseSeriesView(offline.player.playerMessage().payload)?.revision,
+        ).toBe(0);
+        offline.socket.active = true;
+        offline.socket.events.online();
+        expect(offline.player.conn()).toBe(seat);
+        for (const [index, view] of views().entries()) {
+            expect(view.revision).toBe(1);
+            expect(view.kind).toBe(kind);
+            expect(view.series.oros).toEqual([opening]);
+            expect(view.hand).toHaveLength(
+                40 / count - Number(index === opener),
+            );
+        }
+    },
+);

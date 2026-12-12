@@ -28,3 +28,4 @@ Las medidas son **ancho × alto del área disponible para la página, en píxele
 - Se comprueba también un ancho de 320 píxeles CSS. El zoom, el teclado virtual y los nombres largos pueden necesitar desplazamiento vertical. En estas condiciones se conserva el acceso a todo el contenido y se evita el desplazamiento horizontal de la página. [Reflujo del contenido, W3C](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
 
 - La historia **Juego / Cinquillo / Abrir** permite comprobar la mano de diez cartas y los extremos de los cuatro palos. La carta habilitada abre oros y la mesa muestra el siguiente turno.
+- La historia **Juego / Cinquillo / Abrir Los Seises** usa cinco jugadores y ocho cartas en la mano. Verifica la apertura con el seis de oros.

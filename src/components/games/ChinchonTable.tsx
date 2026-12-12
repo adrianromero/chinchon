@@ -195,6 +195,10 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
     const { playerMessage, playerDispatch } = useCommPlayer();
     const received = createMemo(() => parseTableView(playerMessage().payload));
     const [view, setView] = createSignal(received());
+    const variantLabel = () => {
+        const variant = view()?.variant;
+        return variant ? variants[variant].label : undefined;
+    };
     const [flight, setFlight] = createSignal<CardFlight>();
     const [closing, setClosing] = createSignal(false);
     const [dealing, setDealing] = createSignal(view()?.revision === 0);
@@ -373,9 +377,6 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
             >
                 {game => (
                     <>
-                        <p class="table-variant">
-                            {variants[game().variant].label}
-                        </p>
                         <TableRoster
                             players={game().players}
                             current={game().result ? null : game().current}
@@ -607,6 +608,8 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
     );
     return (
         <GameContainer
+            game="chinchon"
+            logoLabel={variantLabel()}
             navigateBack={props.navigateBack}
             title="Mesa de Chinchón"
         >

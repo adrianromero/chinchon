@@ -26,8 +26,8 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
     };
     return (
         <GameContainer
+            game={view()?.kind}
             title={rules()?.label ?? "Mesa"}
-            titleAsText
             navigateBack={props.navigateBack}
         >
             <div class="chinchon-table cinquillo-table">

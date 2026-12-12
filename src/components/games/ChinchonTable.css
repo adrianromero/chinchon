@@ -511,8 +511,3 @@
     outline: 2px solid var(--primary);
     outline-offset: -2px;
 }
-
-.table-variant {
-    margin: 0;
-    font-weight: 700;
-}

@@ -20,11 +20,13 @@ import "./GameContainer.css";
 import { useCommPlayer } from "../../gamecomm/CommContextHooks";
 import CommonDialog from "../CommonDialog";
 import Toolbar from "../Toolbar";
+import type { GameId } from "./gameCatalog";
 
 type GameContainerProps = {
     navigateBack: () => void;
     title: string;
-    titleAsText?: boolean;
+    game?: GameId;
+    logoLabel?: string;
     children: JSX.Element;
 };
 const GameContainer: Component<GameContainerProps> = props => {
@@ -61,11 +63,13 @@ const GameContainer: Component<GameContainerProps> = props => {
     return (
         <div class="gamecont-screen">
             <Toolbar
-                logo={props.titleAsText ? undefined : props.title}
+                logo={props.game ? props.title : undefined}
+                game={props.game}
+                logoLabel={props.logoLabel}
                 start={
-                    props.titleAsText ? (
+                    props.game ? undefined : (
                         <h1 class="gamecont-title">{props.title}</h1>
-                    ) : undefined
+                    )
                 }
             >
                 <Button

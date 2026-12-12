@@ -3,16 +3,25 @@
 
 import { Show, type JSX } from "solid-js";
 import { Dynamic } from "solid-js/web";
+import type { GameId } from "./games/gameCatalog";
 import "./Toolbar.css";
 
-const chinchonTitle = `${import.meta.env.BASE_URL}images/logos/chinchon-title.webp`;
+const gameLogos = {
+    chinchon: { file: "chinchon-title.webp", width: 1172 },
+    cinquillo: { file: "cinquillo-clasico.webp", width: 1097 },
+    seises: { file: "los-seises-clasico.webp", width: 1151 },
+} satisfies Record<GameId, { file: string; width: number }>;
 
 export default function Toolbar(props: {
     start?: JSX.Element;
     /** Un título convierte el logotipo en el encabezado de la pantalla. */
     logo?: true | string;
+    game?: GameId;
+    logoLabel?: string;
     children: JSX.Element;
 }) {
+    const brand = () => gameLogos[props.game ?? "chinchon"];
+
     return (
         <header class="chinchon-toolbar">
             <div class="chinchon-toolbar-start">
@@ -23,14 +32,17 @@ export default function Toolbar(props: {
                             class="chinchon-toolbar-brand"
                         >
                             <img
-                                src={chinchonTitle}
+                                src={`${import.meta.env.BASE_URL}images/logos/${brand().file}`}
                                 alt={logo === true ? "Chinchón" : logo}
-                                width="1172"
+                                width={brand().width}
                                 height="342"
                                 draggable={false}
                             />
                         </Dynamic>
                     )}
+                </Show>
+                <Show when={props.logo && props.logoLabel}>
+                    <span class="chinchon-toolbar-label">{props.logoLabel}</span>
                 </Show>
             </div>
             <div class="chinchon-toolbar-actions">{props.children}</div>

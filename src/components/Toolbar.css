@@ -21,19 +21,30 @@
 
 .chinchon-toolbar-brand {
     margin: 0;
-    width: 128px;
-    max-width: 100%;
+    min-width: 0;
 }
 
 .chinchon-toolbar-brand img {
     display: block;
-    width: 100%;
+    width: auto;
     height: auto;
+    max-width: 100%;
+    max-height: 37.35px;
 }
 
 .chinchon-toolbar-start {
     flex: 1;
     min-width: 0;
+}
+
+.chinchon-toolbar-start:has(> .chinchon-toolbar-label) {
+    display: flex;
+    align-items: center;
+    gap: var(--screen-gap);
+}
+
+.chinchon-toolbar-label {
+    font-weight: 700;
 }
 
 .chinchon-toolbar-actions {

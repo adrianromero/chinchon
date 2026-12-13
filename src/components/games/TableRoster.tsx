@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Adrián Romero
+// SPDX-License-Identifier: MIT
+
 import { For, type JSX } from "solid-js";
 import { avatars, type Account } from "../gamenames/Account";
 

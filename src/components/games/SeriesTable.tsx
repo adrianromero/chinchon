@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Adrián Romero
+// SPDX-License-Identifier: MIT
+
 import { For, Show, createMemo } from "solid-js";
 import { useCommPlayer } from "../../gamecomm/CommContextHooks";
 import Button from "../Button";

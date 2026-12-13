@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Adrián Romero
+// SPDX-License-Identifier: MIT
+
 import { createMemo, Show, untrack, type JSX } from "solid-js";
 import { Transition } from "solid-transition-group";
 import "./TableFelt.css";

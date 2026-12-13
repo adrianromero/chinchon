@@ -1,8 +1,5 @@
-/*
-Chinchón
-Copyright (C) 2026 Adrián Romero
-SPDX-License-Identifier: MIT
-*/
+// Copyright (c) 2026 Adrián Romero
+// SPDX-License-Identifier: MIT
 
 import Button from "../Button";
 import Pause from "lucide-solid/icons/pause";

@@ -1,14 +1,14 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
-import type { OverlayAnimation } from "../src/components/overlays/AnimatedOverlay";
+import type { OverlayAnimation } from "./AnimatedOverlay";
 
 type Draw = ReturnType<OverlayAnimation["create"]>["draw"];
 const tau = 2 * Math.PI;
 const unit = (value: number) => Math.max(0, Math.min(1, value));
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 
-function preview(
+function timedAnimation(
     id: string,
     createDraw: (context: CanvasRenderingContext2D) => Draw,
 ): OverlayAnimation {
@@ -24,7 +24,7 @@ function cardArt(context: CanvasRenderingContext2D, name: string) {
     return image;
 }
 
-export const goldRain = preview("gold-rain", context => {
+export const goldRain = timedAnimation("gold-rain", context => {
     const art = cardArt(context, "motivos/moneda");
     const coins = Array.from({ length: 44 }, () => ({
         x: between(0.06, 0.94),
@@ -127,7 +127,7 @@ const fanPositions = [
     { x: 0.7, y: 0.7, tilt: 0.2 },
 ];
 
-export const acesFan = preview("aces-fan", context => {
+export const acesFan = timedAnimation("aces-fan", context => {
     const cards = ["bastos", "copas", "espadas", "oros"].map(suit =>
         cardArt(context, `${suit}-1`),
     );
@@ -162,7 +162,7 @@ const towerCards = [
     { x: 0.32, y: -1.05, tilt: -0.26 },
 ];
 
-export const fallingCards = preview("falling-cards", context => {
+export const fallingCards = timedAnimation("falling-cards", context => {
     const towers = [
         { x: 0.29, y: 0.48 },
         { x: 0.69, y: 0.75 },
@@ -190,7 +190,7 @@ export const fallingCards = preview("falling-cards", context => {
     };
 });
 
-export const rainstorm = preview("rainstorm", context => {
+export const rainstorm = timedAnimation("rainstorm", context => {
     const drops = Array.from({ length: 59 }, () => ({
         x: between(-0.12, 1.12),
         y: Math.random(),

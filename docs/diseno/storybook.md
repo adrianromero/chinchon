@@ -17,6 +17,8 @@ En **Componentes → Overlays** puedes comparar los efectos de victoria y derrot
 - [Victoria · Fuegos artificiales](http://localhost:6006/?path=/story/componentes-overlays--fuegos-de-victoria), [Victoria · Lluvia de oros](http://localhost:6006/?path=/story/componentes-overlays--lluvia-de-oros) y [Victoria · Abanico de ases](http://localhost:6006/?path=/story/componentes-overlays--abanico-de-ases).
 - [Derrota · Sellos](http://localhost:6006/?path=/story/componentes-overlays--sellos-de-derrota), [Derrota · Castillo de naipes](http://localhost:6006/?path=/story/componentes-overlays--castillo-de-naipes) y [Derrota · Chaparrón](http://localhost:6006/?path=/story/componentes-overlays--chaparron).
 
+Las animaciones alternativas están en el módulo de efectos compartidos y se pueden pasar directamente a la propiedad `animation` de `AnimatedOverlay`. [Animaciones alternativas](../../src/components/overlays/alternateAnimations.ts)
+
 En [Lista para empezar](http://localhost:6006/?path=/story/pantallas-sala-de-juego--lista-para-empezar), el anfitrión usa el selector **Juego**, que también incluye una opción por cada modalidad de Chinchón. Las historias [Rápida con comodines](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--rapida-con-comodines) y [Final de Rápida](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--final-de-rapida) muestran los comodines en mano y el cierre por puntos. [48 cartas · Eliminación](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--eliminacion-48-cartas) muestra el recuento con ochos, nueves y jugadores eliminados. [48 cartas · Espectador](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--espectador-48-cartas) muestra la ronda siguiente desde un asiento eliminado.
 
 ## Revisar las animaciones

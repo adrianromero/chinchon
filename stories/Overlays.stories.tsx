@@ -7,7 +7,12 @@ import AnimatedOverlay, {
 } from "../src/components/overlays/AnimatedOverlay";
 import { defeatStamps } from "../src/components/overlays/defeatStamps";
 import { victoryFireworks } from "../src/components/overlays/victoryFireworks";
-import { acesFan, fallingCards, goldRain, rainstorm } from "./overlayExamples";
+import {
+    acesFan,
+    fallingCards,
+    goldRain,
+    rainstorm,
+} from "../src/components/overlays/alternateAnimations";
 
 function OverlayExample(props: { animation: OverlayAnimation }) {
     return (

@@ -99,6 +99,7 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                     current={
                                         game().winner ? null : game().current
                                     }
+                                    self={game().self}
                                     label="Jugadores y cartas restantes"
                                     details={id => (
                                         <span class="table-player-points">
@@ -108,7 +109,6 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                                 )?.count
                                             }{" "}
                                             cartas
-                                            {id === game().self ? " · Tú" : ""}
                                         </span>
                                     )}
                                 />

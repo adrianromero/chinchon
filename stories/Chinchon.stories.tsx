@@ -380,7 +380,9 @@ export const Eliminacion48Cartas: Story = {
     name: "48 cartas · Eliminación",
     args: { stage: "fullElimination" },
     play: async ({ canvas }) => {
-        await expect(canvas.getByText("Fuera de juego")).toBeVisible();
+        await expect(
+            canvas.getByRole("img", { name: "Fuera de juego" }),
+        ).toBeVisible();
         await waitFor(() =>
             expect(
                 canvas.getByRole("img", { name: "8 de copas" }),

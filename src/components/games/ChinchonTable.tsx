@@ -239,24 +239,17 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                         <TableRoster
                             players={game().players}
                             current={game().result ? null : game().current}
+                            self={game().self}
                             label="Jugadores y puntuaciones"
-                            details={id => {
-                                const player = () =>
-                                    game().players.find(p => p.id === id)!;
-                                return (
-                                    <>
-                                        <span class="table-player-points">
-                                            {player().score} pts
-                                            {id === game().self ? " · Tú" : ""}
-                                        </span>
-                                        <Show when={player().eliminated}>
-                                            <span class="table-player-points">
-                                                Fuera de juego
-                                            </span>
-                                        </Show>
-                                    </>
-                                );
-                            }}
+                            details={id => (
+                                <span class="table-player-points">
+                                    {
+                                        game().players.find(p => p.id === id)!
+                                            .score
+                                    }{" "}
+                                    pts
+                                </span>
+                            )}
                         />
                         <Show
                             when={!game().result || motion.settling()}

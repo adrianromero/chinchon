@@ -12,6 +12,8 @@ Ejecuta `npm run storybook` y abre [el catálogo local](http://localhost:6006/).
 | Los Seises | [Abrir](http://localhost:6006/?path=/story/pantallas-los-seises--abrir) con cinco jugadores o [con cuatro](http://localhost:6006/?path=/story/pantallas-los-seises--abrir-con-cuatro), [primera respuesta](http://localhost:6006/?path=/story/pantallas-los-seises--primera-respuesta) y los estados de turno y final de partida. |
 | Baraja | [Baraja completa](http://localhost:6006/?path=/story/baraja--completa), con las 48 cartas de los cuatro palos, tres comodines y el reverso. |
 
+En **Componentes → Barra de jugadores** puedes comparar [Mi turno](http://localhost:6006/?path=/story/componentes-barra-de-jugadores--mi-turno), [Turno de otro jugador](http://localhost:6006/?path=/story/componentes-barra-de-jugadores--turno-de-otro-jugador) y [Mi asiento eliminado](http://localhost:6006/?path=/story/componentes-barra-de-jugadores--mi-asiento-eliminado). La silueta dorada identifica tu asiento, la cruz y el avatar gris indican eliminación, y el borde verde indica el turno. Las insignias pueden coincidir en un mismo avatar.
+
 En **Componentes → Overlays** puedes comparar los efectos de victoria y derrota a pantalla completa.
 
 - [Victoria · Fuegos artificiales](http://localhost:6006/?path=/story/componentes-overlays--fuegos-de-victoria), [Victoria · Lluvia de oros](http://localhost:6006/?path=/story/componentes-overlays--lluvia-de-oros) y [Victoria · Abanico de ases](http://localhost:6006/?path=/story/componentes-overlays--abanico-de-ases).

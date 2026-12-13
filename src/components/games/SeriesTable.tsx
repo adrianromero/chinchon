@@ -17,7 +17,9 @@ import GameContainer from "./GameContainer";
 import TableRoster from "./TableRoster";
 import TableFelt from "./TableFelt";
 import TableCardFlight from "./TableCardFlight";
-import VictoryFireworks from "./VictoryFireworks";
+import AnimatedOverlay from "../overlays/AnimatedOverlay";
+import { victoryFireworks } from "../overlays/victoryFireworks";
+import { defeatStamps } from "../overlays/defeatStamps";
 import { cardKey, createTableMotion, handAnchor } from "./tableMotion";
 import { seriesGames } from "./cinquillo/model";
 import { seriesAnchor, seriesTransition } from "./cinquillo/tableMotion";
@@ -124,11 +126,13 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                                     cartas.
                                                 </p>
                                             </div>
-                                            <Show
-                                                when={game().self === winner()}
-                                            >
-                                                <VictoryFireworks />
-                                            </Show>
+                                            <AnimatedOverlay
+                                                animation={
+                                                    game().self === winner()
+                                                        ? victoryFireworks
+                                                        : defeatStamps
+                                                }
+                                            />
                                             <Show
                                                 when={
                                                     game().self === game().host

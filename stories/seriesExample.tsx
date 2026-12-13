@@ -422,7 +422,7 @@ export const scenes = {
             );
             await expect(
                 canvasElement.ownerDocument.querySelector(
-                    ".table-victory-fireworks",
+                    '[data-overlay="victory-fireworks"]',
                 ),
             ).toBeInTheDocument();
             await userEvent.click(
@@ -451,9 +451,9 @@ export const scenes = {
             );
             await expect(
                 canvasElement.ownerDocument.querySelector(
-                    ".table-victory-fireworks",
+                    '[data-overlay="defeat-stamps"]',
                 ),
-            ).toBeNull();
+            ).toBeInTheDocument();
             await userEvent.click(
                 canvas.getByRole("button", { name: "Reiniciar escena" }),
             );

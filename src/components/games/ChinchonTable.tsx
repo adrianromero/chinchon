@@ -17,7 +17,9 @@ import GameContainer from "./GameContainer";
 import TableRoster from "./TableRoster";
 import TableFelt from "./TableFelt";
 import TableCardFlight from "./TableCardFlight";
-import VictoryFireworks from "./VictoryFireworks";
+import AnimatedOverlay from "../overlays/AnimatedOverlay";
+import { victoryFireworks } from "../overlays/victoryFireworks";
+import { defeatStamps } from "../overlays/defeatStamps";
 import { cardKey, createTableMotion, handAnchor } from "./tableMotion";
 import { chinchonTransition } from "./chinchon/tableMotion";
 import { deck, isRun } from "./chinchon/hands";
@@ -113,13 +115,14 @@ function Results(props: { view: TableView; onAdvance: () => void }) {
                               : `${playerName(props.view, result().closer)} ha cerrado la ronda.`}
                     </p>
                 </div>
-                <Show
-                    when={
-                        finished() &&
-                        props.view.winners.includes(props.view.self)
-                    }
-                >
-                    <VictoryFireworks />
+                <Show when={finished()}>
+                    <AnimatedOverlay
+                        animation={
+                            props.view.winners.includes(props.view.self)
+                                ? victoryFireworks
+                                : defeatStamps
+                        }
+                    />
                 </Show>
                 <Show
                     when={props.view.host === props.view.self}

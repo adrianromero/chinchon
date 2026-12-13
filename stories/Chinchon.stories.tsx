@@ -169,6 +169,7 @@ function TableExample(props: {
     replay?: boolean;
     remote?: boolean;
     networkControl?: boolean;
+    losingView?: boolean;
     onBack: () => void;
     onAction: (action: Action) => void;
 }) {
@@ -189,9 +190,22 @@ function TableExample(props: {
         setScene(scene => scene + 1);
     };
     createEffect(reset);
+    const player = createMemo(() => {
+        const state = match();
+        const loser = props.losingView
+            ? state.seats.find(seat => !state.winners.includes(seat.id))
+            : undefined;
+        return loser
+            ? {
+                  conn: loser.id,
+                  label: loser.account.name,
+                  metadata: loser.account,
+              }
+            : host;
+    });
     const message = createMemo(() => ({
         id: "storybook",
-        payload: connected() ? game.message(match(), host) : null,
+        payload: connected() ? game.message(match(), player()) : null,
     }));
     const networkNotice = () =>
         reconnecting() ? "Reconectando con el broker…" : "";
@@ -223,13 +237,15 @@ function TableExample(props: {
         >
             <CommPlayer.Provider
                 value={{
-                    conn: () => (connected() ? HOST_PLAYER : ""),
+                    conn: () => (connected() ? player().conn : ""),
                     networkNotice,
                     playerMessage: message,
                     playerDispatch: value => {
                         if (!isAction(value) || networkNotice()) return;
                         props.onAction(value);
-                        setMatch(state => applyAction(state, value));
+                        setMatch(state =>
+                            applyAction(state, value, player().conn),
+                        );
                     },
                     stopConn: () => setConnected(false),
                 }}
@@ -392,7 +408,30 @@ export const Espectador48Cartas: Story = {
 };
 export const ResultadoFinal: Story = {
     args: { stage: "finished", replay: true },
-    play: Recuento.play,
+    play: async context => {
+        await Recuento.play?.(context);
+        await expect(
+            context.canvasElement.ownerDocument.querySelector(
+                '[data-overlay="victory-fireworks"]',
+            ),
+        ).toBeInTheDocument();
+    },
+};
+export const ResultadoFinalDerrota: Story = {
+    name: "Resultado final · Derrota",
+    args: { ...ResultadoFinal.args, losingView: true },
+    play: async ({ canvas, canvasElement }) => {
+        await waitFor(() =>
+            expect(
+                canvas.getByRole("heading", { name: /Victoria/ }),
+            ).toBeVisible(),
+        );
+        await expect(
+            canvasElement.ownerDocument.querySelector(
+                '[data-overlay="defeat-stamps"]',
+            ),
+        ).toBeInTheDocument();
+    },
 };
 export const NuevaPartida: Story = {
     args: { stage: "finished", onAction: fn() },

@@ -31,12 +31,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const FuegosDeVictoria: Story = {
-    name: "Fuegos de victoria",
+    name: "Victoria · Fuegos artificiales",
     args: { animation: victoryFireworks },
-};
-export const SellosDeDerrota: Story = {
-    name: "Sellos de derrota",
-    args: { animation: defeatStamps },
 };
 export const LluviaDeOros: Story = {
     name: "Victoria · Lluvia de oros",
@@ -45,6 +41,10 @@ export const LluviaDeOros: Story = {
 export const AbanicoDeAses: Story = {
     name: "Victoria · Abanico de ases",
     args: { animation: acesFan },
+};
+export const SellosDeDerrota: Story = {
+    name: "Derrota · Sellos",
+    args: { animation: defeatStamps },
 };
 export const CastilloDeNaipes: Story = {
     name: "Derrota · Castillo de naipes",

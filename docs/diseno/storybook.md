@@ -14,6 +14,8 @@ Ejecuta `npm run storybook` y abre [el catálogo local](http://localhost:6006/).
 
 En **Componentes → Overlays** se pueden ver por separado los [fuegos de victoria](http://localhost:6006/?path=/story/componentes-overlays--fuegos-de-victoria) y los [sellos de derrota](http://localhost:6006/?path=/story/componentes-overlays--sellos-de-derrota).
 
+El catálogo también incluye cuatro propuestas para comparar. Para victoria, [Lluvia de oros](http://localhost:6006/?path=/story/componentes-overlays--lluvia-de-oros) y [Abanico de ases](http://localhost:6006/?path=/story/componentes-overlays--abanico-de-ases). Para derrota, [Castillo de naipes](http://localhost:6006/?path=/story/componentes-overlays--castillo-de-naipes) y [Chaparrón](http://localhost:6006/?path=/story/componentes-overlays--chaparron).
+
 En [Lista para empezar](http://localhost:6006/?path=/story/pantallas-sala-de-juego--lista-para-empezar), el anfitrión usa el selector **Juego**, que también incluye una opción por cada modalidad de Chinchón. Las historias [Rápida con comodines](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--rapida-con-comodines) y [Final de Rápida](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--final-de-rapida) muestran los comodines en mano y el cierre por puntos. [48 cartas · Eliminación](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--eliminacion-48-cartas) muestra el recuento con ochos, nueves y jugadores eliminados. [48 cartas · Espectador](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--espectador-48-cartas) muestra la ronda siguiente desde un asiento eliminado.
 
 ## Revisar las animaciones

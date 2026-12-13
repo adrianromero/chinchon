@@ -7,17 +7,11 @@ import AnimatedOverlay, {
 } from "../src/components/overlays/AnimatedOverlay";
 import { defeatStamps } from "../src/components/overlays/defeatStamps";
 import { victoryFireworks } from "../src/components/overlays/victoryFireworks";
+import { acesFan, fallingCards, goldRain, rainstorm } from "./overlayExamples";
 
 function OverlayExample(props: { animation: OverlayAnimation }) {
     return (
-        <div
-            style={{
-                "min-height": "100dvh",
-                padding: "1rem",
-                "box-sizing": "border-box",
-                background: "var(--bg-light)",
-            }}
-        >
+        <div style={{ "min-height": "100dvh", background: "var(--bg-light)" }}>
             <AnimatedOverlay animation={props.animation} />
         </div>
     );
@@ -43,4 +37,20 @@ export const FuegosDeVictoria: Story = {
 export const SellosDeDerrota: Story = {
     name: "Sellos de derrota",
     args: { animation: defeatStamps },
+};
+export const LluviaDeOros: Story = {
+    name: "Victoria · Lluvia de oros",
+    args: { animation: goldRain },
+};
+export const AbanicoDeAses: Story = {
+    name: "Victoria · Abanico de ases",
+    args: { animation: acesFan },
+};
+export const CastilloDeNaipes: Story = {
+    name: "Derrota · Castillo de naipes",
+    args: { animation: fallingCards },
+};
+export const Chaparron: Story = {
+    name: "Derrota · Chaparrón",
+    args: { animation: rainstorm },
 };

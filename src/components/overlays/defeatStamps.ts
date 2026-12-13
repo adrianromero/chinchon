@@ -208,10 +208,6 @@ function makeTexture(
 
 export const defeatStamps: OverlayAnimation = {
     id: "defeat-stamps",
-    controls: {
-        animated: { enable: "Activar sellos", disable: "Pausar sellos" },
-        still: { enable: "Mostrar sellos", disable: "Limpiar sellos" },
-    },
     create(context) {
         let textures: HTMLCanvasElement[] | undefined;
         let stamps: Stamp[] = [];
@@ -303,11 +299,6 @@ export const defeatStamps: OverlayAnimation = {
                 );
                 for (const stamp of stamps)
                     drawStamp(stamp, elapsed - stamp.createdAt, size);
-            },
-            drawStill(size) {
-                if (stamps.length === 0)
-                    stamps = Array.from({ length: 3 }, () => createStamp(0));
-                for (const stamp of stamps) drawStamp(stamp, impactTime, size);
             },
             reset() {
                 stamps = [];

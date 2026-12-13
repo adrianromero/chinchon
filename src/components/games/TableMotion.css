@@ -1,0 +1,73 @@
+/* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.table-card-shifting {
+    animation: table-card-shift var(--motion-standard) var(--motion-out)
+        backwards;
+}
+
+@keyframes table-card-shift {
+    from {
+        translate: var(--card-shift-x) var(--card-shift-y);
+    }
+    to {
+        translate: 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .table-card-shifting {
+        animation: none;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .table-card-in-flight > .playing-card {
+        opacity: 0;
+    }
+    .table-card.table-card-in-flight {
+        outline-color: transparent;
+    }
+
+    .table-hand-dealing .table-card > .playing-card {
+        animation: table-deal var(--motion-standard) var(--motion-out) both;
+        animation-delay: calc(var(--deal-position) * 28ms);
+    }
+
+    .table-result-enter {
+        animation: table-results-in var(--motion-standard) var(--motion-out)
+            both;
+    }
+
+    .table-result-highlight {
+        animation: table-result-accent var(--motion-travel)
+            var(--motion-standard) var(--motion-out) both;
+    }
+
+    .table-result-enter.table-result-highlight {
+        animation:
+            table-results-in var(--motion-standard) var(--motion-out) both,
+            table-result-accent var(--motion-travel) var(--motion-standard)
+                var(--motion-out) both;
+    }
+}
+
+@keyframes table-deal {
+    from {
+        opacity: 0;
+        translate: 0 -12px;
+        scale: 0.94;
+    }
+}
+
+@keyframes table-results-in {
+    from {
+        opacity: 0;
+        translate: 0 8px;
+    }
+}
+
+@keyframes table-result-accent {
+    45% {
+        box-shadow: 0 0 0 3px
+            color-mix(in srgb, var(--primary) 36%, transparent);
+    }
+}

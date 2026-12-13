@@ -21,7 +21,8 @@ import {
     type Variant,
 } from "../src/components/games/chinchon/model";
 import { parseTableView } from "../src/components/games/chinchon/protocol";
-import { cardKey, tableMove } from "../src/components/games/tableMotion";
+import { cardKey } from "../src/components/games/tableMotion";
+import { tableMove } from "../src/components/games/chinchon/tableMotion";
 
 const players = ["Ana", "Luis", "Leo", "Mar", "Paz"].map((name, avatar) => ({
     conn: name,

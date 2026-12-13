@@ -42,7 +42,7 @@
     width: 100%;
 }
 
-.cinquillo-extremes .playing-card {
+.cinquillo-extreme {
     width: min(41%, 55px);
     min-width: 0;
 }

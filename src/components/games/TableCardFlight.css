@@ -8,30 +8,26 @@
     pointer-events: none;
     animation: table-card-flight var(--motion-travel) var(--motion-out) both;
 
-    &[data-flight="local-draw"] {
+    &[data-flight="to-hand"] {
         --flight-to-scale: var(--flight-destination-scale);
     }
 
-    &[data-flight="local-discard"] {
+    &[data-flight="between-cards"] {
         --flight-from-scale: var(--flight-origin-scale);
     }
 
-    &[data-flight="remote-draw"] {
+    &[data-flight="to-avatar"] {
         --flight-to-scale: 0.35;
         --flight-to-opacity: 0;
     }
 
-    &[data-flight="remote-discard"] {
+    &[data-flight="from-avatar"] {
         --flight-from-scale: 0.4;
         --flight-from-opacity: 0;
     }
 }
 
-.chinchon-table:has([data-flight$="-discard"]) .table-discard > .playing-card {
-    opacity: 0;
-}
-
-[data-flight="local-draw"] > .table-card-flight-art {
+[data-flight="to-hand"] > .table-card-flight-art {
     animation: table-card-arrival var(--motion-travel) var(--motion-out) both;
     perspective: 400px;
 }
@@ -97,34 +93,9 @@
     }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .chinchon-table:has([data-stock-refill]) .table-deck {
-        animation: table-stock-refill var(--motion-travel) var(--motion-out)
-            both;
-    }
-}
-
-@keyframes table-stock-refill {
-    from,
-    60% {
-        opacity: 0.55;
-        scale: 0.86;
-    }
-    87% {
-        opacity: 1;
-        scale: 1.05;
-    }
-    to {
-        scale: 1;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .table-card-flight {
         animation-duration: 1ms;
         visibility: hidden;
-    }
-    .chinchon-table:has([data-flight]) .table-discard > .playing-card {
-        opacity: 1;
     }
 }

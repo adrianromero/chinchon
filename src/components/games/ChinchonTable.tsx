@@ -2,14 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import Button from "../Button";
-import {
-    For,
-    Show,
-    createEffect,
-    createMemo,
-    createSignal,
-    on,
-} from "solid-js";
+import { For, Show, createMemo, createSignal } from "solid-js";
 import { useCommPlayer } from "../../gamecomm/CommContextHooks";
 import PlayingCard, { cardName } from "../cards/PlayingCard";
 import {
@@ -23,18 +16,13 @@ import {
 import GameContainer from "./GameContainer";
 import TableRoster from "./TableRoster";
 import TableFelt from "./TableFelt";
-import TableCardFlight, { type CardFlight } from "./TableCardFlight";
+import TableCardFlight from "./TableCardFlight";
 import VictoryFireworks from "./VictoryFireworks";
-import {
-    cardKey,
-    measureAnchor,
-    measureHand,
-    moveHand,
-    tableMove,
-    wantsTableMotion,
-} from "./tableMotion";
+import { cardKey, createTableMotion, handAnchor } from "./tableMotion";
+import { chinchonTransition } from "./chinchon/tableMotion";
 import { deck, isRun } from "./chinchon/hands";
 import { parseTableView } from "./chinchon/protocol";
+import "./TableLayout.css";
 import "./ChinchonTable.css";
 
 const cardsByKey = new Map(deck("full").map(card => [cardKey(card), card]));
@@ -100,7 +88,7 @@ function Results(props: { view: TableView; onAdvance: () => void }) {
     const winnerNames = () =>
         props.view.winners.map(id => playerName(props.view, id)).join(" y ");
     return (
-        <section class="table-results">
+        <section class="table-results table-result-enter">
             <div
                 class="table-result-heading"
                 classList={{
@@ -162,88 +150,18 @@ function Results(props: { view: TableView; onAdvance: () => void }) {
 }
 
 export default function ChinchonTable(props: { navigateBack: () => void }) {
-    const { playerMessage, playerDispatch } = useCommPlayer();
+    const { playerMessage, playerDispatch, networkNotice } = useCommPlayer();
     const received = createMemo(() => parseTableView(playerMessage().payload));
-    const [view, setView] = createSignal(received());
+    const motion = createTableMotion(
+        received,
+        networkNotice,
+        chinchonTransition,
+    );
+    const { view } = motion;
     const variantLabel = () => {
         const variant = view()?.variant;
         return variant ? variants[variant].label : undefined;
     };
-    const [flight, setFlight] = createSignal<CardFlight>();
-    const [closing, setClosing] = createSignal(false);
-    const [dealing, setDealing] = createSignal(view()?.revision === 0);
-    function finishFlight(current: CardFlight) {
-        if (flight() !== current) return;
-        setFlight(undefined);
-        setClosing(false);
-    }
-    let tableRoot!: HTMLDivElement;
-    const pile = (from: "stock" | "discard") =>
-        tableRoot?.querySelector<HTMLElement>(
-            from === "stock" ? ".table-deck" : ".table-discard",
-        );
-    const avatar = (player: string) =>
-        tableRoot?.querySelector<HTMLElement>(
-            `[data-player-avatar="${CSS.escape(player)}"]`,
-        );
-
-    const handCard = (card: Card) =>
-        tableRoot?.querySelector<HTMLElement>(
-            `[data-card-key="${cardKey(card)}"]`,
-        );
-
-    createEffect(
-        on(received, next => {
-            const before = view();
-            if (
-                next &&
-                before?.revision === next.revision &&
-                before.self === next.self
-            )
-                return;
-
-            const move = tableMove(before, next);
-            const animate = move && wantsTableMotion();
-            const oldHand =
-                animate && move.local ? measureHand(tableRoot) : undefined;
-            const origin = animate
-                ? measureAnchor(
-                      move.type === "draw"
-                          ? pile(move.from)
-                          : move.local
-                            ? handCard(move.card)
-                            : avatar(move.player),
-                  )
-                : undefined;
-            setFlight(undefined);
-            setClosing(!!(next?.result && origin));
-            setDealing(
-                next?.phase === "draw" &&
-                    next.turn === 1 &&
-                    (before
-                        ? next.revision === before.revision + 1 &&
-                          (next.round === before.round + 1 ||
-                              (before.phase === "finished" && next.round === 1))
-                        : next.revision === 0),
-            );
-            setView(next);
-            if (!move || !origin) return;
-
-            queueMicrotask(() => {
-                if (!tableRoot.isConnected || view() !== next) return;
-                const destination = measureAnchor(
-                    move.type === "discard"
-                        ? pile("discard")
-                        : move.local && move.card
-                          ? handCard(move.card)
-                          : avatar(move.player),
-                );
-                if (oldHand) moveHand(tableRoot, oldHand);
-                if (destination) setFlight({ move, origin, destination });
-                else setClosing(false);
-            });
-        }),
-    );
     const [selection, select] = createSignal<{
         revision: number;
         card: Card;
@@ -261,35 +179,6 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                     : suitOrder || a.rank - b.rank;
             }),
     );
-    const incomingCard = (card: Card) => {
-        const move = flight()?.move;
-        return (
-            move?.local &&
-            move.type === "draw" &&
-            move.card &&
-            sameCard(card, move.card)
-        );
-    };
-    function toggleSort() {
-        const next = !sortByRank();
-        const before = wantsTableMotion() ? measureHand(tableRoot) : undefined;
-        const currentView = view();
-        if (flight()?.move.local && flight()?.move.type === "draw")
-            setFlight(undefined);
-        setDealing(false);
-        setSortByRank(next);
-        if (!before) return;
-
-        queueMicrotask(() => {
-            if (
-                tableRoot.isConnected &&
-                view() === currentView &&
-                sortByRank() === next
-            )
-                moveHand(tableRoot, before);
-        });
-    }
-
     const selected = () =>
         selection()?.revision === view()?.revision
             ? selection()?.card
@@ -332,13 +221,10 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
             : "Tu turno · Elige un descarte";
     };
     const table = (
-        <div class="chinchon-table" ref={tableRoot}>
-            <Show when={flight()} keyed>
-                {current => (
-                    <TableCardFlight
-                        flight={current}
-                        onFinish={() => finishFlight(current)}
-                    />
+        <div class="game-table chinchon-table" ref={motion.attach}>
+            <Show when={motion.flight()} keyed>
+                {flight => (
+                    <TableCardFlight flight={flight} onFinish={motion.finish} />
                 )}
             </Show>
             <Show
@@ -370,7 +256,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                             }}
                         />
                         <Show
-                            when={!game().result || closing()}
+                            when={!game().result || motion.settling()}
                             fallback={
                                 <Results
                                     view={game()}
@@ -404,7 +290,18 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                         disabled={!drawing()}
                                         onClick={() => draw("stock")}
                                     >
-                                        <div class="table-deck">
+                                        <div
+                                            class="table-deck"
+                                            data-motion-anchor="stock"
+                                            classList={{
+                                                "table-deck-refilling":
+                                                    motion.arriving(
+                                                        "discard",
+                                                    ) &&
+                                                    !!motion.transition()
+                                                        ?.refillsStock,
+                                            }}
+                                        >
                                             <Show when={game().stockCount}>
                                                 <PlayingCard faceDown />
                                             </Show>
@@ -424,7 +321,14 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                         disabled={!drawing() || !game().top}
                                         onClick={() => draw("discard")}
                                     >
-                                        <div class="table-discard">
+                                        <div
+                                            class="table-discard"
+                                            data-motion-anchor="discard"
+                                            classList={{
+                                                "table-card-in-flight":
+                                                    motion.arriving("discard"),
+                                            }}
+                                        >
                                             <Show when={game().top}>
                                                 {top => (
                                                     <PlayingCard {...top()} />
@@ -447,7 +351,11 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                     <Button
                                         variant="secondary"
                                         compact
-                                        onClick={toggleSort}
+                                        onClick={() =>
+                                            motion.reorderHand(() =>
+                                                setSortByRank(value => !value),
+                                            )
+                                        }
                                     >
                                         {sortByRank()
                                             ? "Ordenar por palo"
@@ -457,7 +365,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                 <div
                                     class="table-hand-cards"
                                     classList={{
-                                        "table-hand-dealing": dealing(),
+                                        "table-hand-dealing": motion.dealing(),
                                     }}
                                 >
                                     <For each={cards()}>
@@ -482,9 +390,10 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                                 <Button
                                                     variant="card"
                                                     class="table-card"
-                                                    data-card-key={cardKey(
+                                                    data-motion-anchor={handAnchor(
                                                         card,
                                                     )}
+                                                    data-motion-shift="hand"
                                                     style={{
                                                         "--deal-position":
                                                             position(),
@@ -500,8 +409,10 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                                     aria-pressed={chosen()}
                                                     classList={{
                                                         "table-card-in-flight":
-                                                            !!incomingCard(
-                                                                card,
+                                                            motion.arriving(
+                                                                handAnchor(
+                                                                    card,
+                                                                ),
                                                             ),
                                                         "table-card-chosen":
                                                             chosen(),

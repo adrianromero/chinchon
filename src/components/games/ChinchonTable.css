@@ -1,91 +1,5 @@
 /* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
 
-.chinchon-table {
-    box-sizing: border-box;
-    margin: 0 auto;
-    padding: 0 var(--table-inset) var(--screen-gap);
-    color: var(--text);
-    line-height: 1.24;
-}
-.chinchon-table *,
-.chinchon-table *::before,
-.chinchon-table *::after {
-    box-sizing: border-box;
-}
-.chinchon-table h1,
-.chinchon-table h2,
-.chinchon-table h3,
-.chinchon-table h4,
-.chinchon-table p {
-    margin: 0;
-}
-.table-hand > header,
-.table-hand-result > header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-.table-hint,
-.table-player-points {
-    font-size: 0.73rem;
-}
-.table-scores {
-    list-style: none;
-    display: flex;
-    align-items: stretch;
-    margin: 10px 0 12px;
-    padding: 0;
-    gap: 6px;
-}
-.table-scores li {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
-    align-items: center;
-    padding: 5px;
-    border-radius: 10px;
-    border: 1px solid var(--border-muted);
-    background-color: var(--bg-light);
-    transition:
-        border-color var(--motion-quick),
-        box-shadow var(--motion-quick);
-}
-.table-scores li.table-score-active {
-    border-color: var(--secondary);
-    box-shadow: inset 0 -2px var(--secondary);
-}
-.table-scores li img {
-    width: 26px;
-    height: auto;
-    border-radius: 50%;
-    background: #faefd9;
-    flex-shrink: 0;
-}
-.table-scores li > div {
-    flex: 1 1 5ch;
-    min-width: 0;
-    text-align: center;
-}
-.table-player-name {
-    display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 0.75rem;
-    font-weight: 700;
-}
-.table-player-points {
-    display: block;
-    font:
-        600 0.65rem/1.5 Sono,
-        system-ui,
-        sans-serif;
-    color: var(--text-muted);
-}
 .table-piles {
     display: flex;
     justify-content: center;
@@ -151,48 +65,6 @@
     font-family: Sono, system-ui, sans-serif;
     font-size: 0.63rem;
 }
-.table-hand {
-    margin-top: 14px;
-}
-.table-hand > header {
-    margin-bottom: 8px;
-}
-.table-hand h2,
-.table-results h3 {
-    font-size: 1.05rem;
-}
-.table-hand-cards {
-    --hand-gap: 6px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: var(--hand-gap);
-}
-.table-card {
-    display: block;
-    /* Ocho cartas si caben; las siguientes pasan de fila al llegar al mínimo. */
-    flex: 0 0 clamp(58px, (100% - 7 * var(--hand-gap)) / 8, 114px);
-}
-.table-card-shifting {
-    animation: table-hand-shift var(--motion-standard) var(--motion-out)
-        backwards;
-}
-
-@keyframes table-hand-shift {
-    from {
-        translate: var(--card-shift-x) var(--card-shift-y);
-    }
-    to {
-        translate: 0 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .table-card-shifting {
-        animation: none;
-    }
-}
 
 .table-card-chosen {
     transform: translateY(-4px);
@@ -214,26 +86,11 @@
 .table-card-new {
     --card-outline: var(--info);
 }
-@media (prefers-reduced-motion: no-preference) {
-    .table-card.table-card-in-flight {
-        outline-color: transparent;
 
-        > .playing-card {
-            opacity: 0;
-        }
-    }
-}
-
-.table-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 14px;
-}
 .chinchon-table .table-hint {
     margin-block-start: 8px;
     color: var(--text-muted);
+    font-size: 0.73rem;
 }
 .table-results {
     display: flex;
@@ -241,41 +98,19 @@
     gap: var(--screen-gap);
     min-height: 0;
 }
-.table-result-heading,
+.table-results h3 {
+    font-size: 1.05rem;
+}
+.table-hand-result > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
 .table-hand-result {
     border: 1px solid var(--border-muted);
     border-radius: 12px;
     background: var(--bg-light);
-}
-.table-result-heading {
-    display: grid;
-    gap: 12px;
-    padding: 16px;
-    border-inline-start: 4px solid var(--primary);
-    background: color-mix(in srgb, var(--primary) 6%, var(--bg-light));
-}
-.table-result-heading > .chinchoncommons-button {
-    justify-self: end;
-}
-.table-result-heading h2 {
-    font-size: 1.24rem;
-    overflow-wrap: anywhere;
-}
-.table-result-heading p {
-    font-size: 0.85rem;
-}
-.table-result-heading h2 + p {
-    margin-block-start: 4px;
-}
-.table-victory-fireworks {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 20;
-    pointer-events: none;
-}
-.table-hand-result {
     padding: 12px;
 }
 .table-hand-result h4 {
@@ -309,45 +144,6 @@
 .table-result-cards .playing-card > svg {
     /* El redondeo de la altura puede recortar el último píxel del trazo. */
     overflow: visible;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .table-hand-dealing .table-card > .playing-card {
-        animation: table-deal var(--motion-standard) var(--motion-out) both;
-        animation-delay: calc(var(--deal-position) * 28ms);
-    }
-
-    .table-results {
-        animation: table-results-in var(--motion-standard) var(--motion-out)
-            both;
-    }
-
-    .table-result-highlight {
-        animation: table-result-accent var(--motion-travel)
-            var(--motion-standard) var(--motion-out) both;
-    }
-}
-
-@keyframes table-deal {
-    from {
-        opacity: 0;
-        translate: 0 -12px;
-        scale: 0.94;
-    }
-}
-
-@keyframes table-results-in {
-    from {
-        opacity: 0;
-        translate: 0 8px;
-    }
-}
-
-@keyframes table-result-accent {
-    45% {
-        box-shadow: 0 0 0 3px
-            color-mix(in srgb, var(--primary) 36%, transparent);
-    }
 }
 
 @media (hover: hover) {
@@ -384,4 +180,26 @@
 .table-result-hands:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .table-deck-refilling {
+        animation: table-stock-refill var(--motion-travel) var(--motion-out)
+            both;
+    }
+}
+
+@keyframes table-stock-refill {
+    from,
+    60% {
+        opacity: 0.55;
+        scale: 0.86;
+    }
+    87% {
+        opacity: 1;
+        scale: 1.05;
+    }
+    to {
+        scale: 1;
+    }
 }

@@ -3,6 +3,7 @@
 
 import { For, type JSX } from "solid-js";
 import { avatars, type Account } from "../gamenames/Account";
+import { avatarAnchor } from "./tableMotion";
 
 export default function TableRoster(props: {
     players: { id: string; account: Account }[];
@@ -23,7 +24,7 @@ export default function TableRoster(props: {
                         >
                             <img
                                 alt=""
-                                data-player-avatar={id}
+                                data-motion-anchor={avatarAnchor(id)}
                                 src={avatars[player().account.avatar]}
                                 width="38"
                                 height="38"

@@ -1,17 +1,28 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
-import { For, Show, createMemo } from "solid-js";
+import {
+    For,
+    Show,
+    createEffect,
+    createMemo,
+    createSignal,
+    onCleanup,
+} from "solid-js";
 import { useCommPlayer } from "../../gamecomm/CommContextHooks";
 import Button from "../Button";
 import PlayingCard, { cardName } from "../cards/PlayingCard";
-import { sameCard, suits } from "../cards/spanishDeck";
+import { ranks, suitedDeck, suits } from "../cards/spanishDeck";
 import GameContainer from "./GameContainer";
 import TableRoster from "./TableRoster";
 import TableFelt from "./TableFelt";
+import TableCardFlight from "./TableCardFlight";
+import VictoryFireworks from "./VictoryFireworks";
+import { cardKey, createTableMotion, handAnchor } from "./tableMotion";
 import { seriesGames } from "./cinquillo/model";
+import { seriesAnchor, seriesTransition } from "./cinquillo/tableMotion";
 import { parseSeriesView } from "./cinquillo/protocol";
-import "./ChinchonTable.css";
+import "./TableLayout.css";
 import "./CinquilloTable.css";
 
 const suitLabels = {
@@ -21,9 +32,27 @@ const suitLabels = {
     bastos: "Bastos",
 };
 
+const cardsByKey = new Map(
+    suitedDeck(ranks).map(card => [cardKey(card), card]),
+);
+
 export default function SeriesTable(props: { navigateBack: () => void }) {
-    const { playerMessage, playerDispatch } = useCommPlayer();
-    const view = createMemo(() => parseSeriesView(playerMessage().payload));
+    const { playerMessage, playerDispatch, networkNotice } = useCommPlayer();
+    const received = createMemo(() => parseSeriesView(playerMessage().payload));
+    const motion = createTableMotion(received, networkNotice, seriesTransition);
+    const { view } = motion;
+    const hand = createMemo(() =>
+        (view()?.hand ?? []).map(card => cardsByKey.get(cardKey(card))!),
+    );
+    const playable = createMemo(() => new Set(view()?.playable.map(cardKey)));
+    const [passed, setPassed] = createSignal<string>();
+    createEffect(() => {
+        const player = motion.transition()?.passed;
+        setPassed(player);
+        if (!player) return;
+        const timer = window.setTimeout(() => setPassed(undefined), 1500);
+        onCleanup(() => window.clearTimeout(timer));
+    });
     const rules = () => {
         const kind = view()?.kind;
         return kind ? seriesGames[kind] : undefined;
@@ -34,7 +63,15 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
             title={rules()?.label ?? "Mesa"}
             navigateBack={props.navigateBack}
         >
-            <div class="chinchon-table cinquillo-table">
+            <div class="game-table cinquillo-table" ref={motion.attach}>
+                <Show when={motion.flight()} keyed>
+                    {flight => (
+                        <TableCardFlight
+                            flight={flight}
+                            onFinish={motion.finish}
+                        />
+                    )}
+                </Show>
                 <Show
                     when={view()}
                     fallback={<p role="status">Esperando el reparto…</p>}
@@ -44,6 +81,7 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                             game().players.find(p => p.id === id)?.account.name;
                         const myTurn = () => game().self === game().current;
                         const turnText = () => {
+                            if (game().winner) return "Última carta";
                             if (!myTurn())
                                 return `Turno de ${name(game().current)}`;
                             if (!game().series.oros.length)
@@ -72,9 +110,11 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                         </span>
                                     )}
                                 />
-                                <Show when={game().winner}>
+                                <Show
+                                    when={!motion.settling() && game().winner}
+                                >
                                     {winner => (
-                                        <section class="table-result-heading table-result-highlight">
+                                        <section class="table-result-heading table-result-enter table-result-highlight">
                                             <div role="status">
                                                 <h2>
                                                     Victoria de {name(winner())}
@@ -84,6 +124,11 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                                     cartas.
                                                 </p>
                                             </div>
+                                            <Show
+                                                when={game().self === winner()}
+                                            >
+                                                <VictoryFireworks />
+                                            </Show>
                                             <Show
                                                 when={
                                                     game().self === game().host
@@ -112,11 +157,15 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                 </Show>
                                 <TableFelt
                                     player={
-                                        game().winner
+                                        game().winner && !motion.settling()
                                             ? undefined
                                             : game().current
                                     }
-                                    turnText={turnText()}
+                                    turnText={
+                                        passed()
+                                            ? `${turnText()} · ${name(passed()!)} pasa`
+                                            : turnText()
+                                    }
                                 >
                                     <ul
                                         class="cinquillo-series"
@@ -126,9 +175,18 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                             {suit => {
                                                 const run = () =>
                                                     game().series[suit];
-                                                const low = () => run()[0];
-                                                const high = () =>
-                                                    run()[run().length - 1];
+                                                const extremes = () => {
+                                                    const cards = run();
+                                                    return cards.length < 2
+                                                        ? cards
+                                                        : [
+                                                              cards[0],
+                                                              cards[
+                                                                  cards.length -
+                                                                      1
+                                                              ],
+                                                          ];
+                                                };
                                                 return (
                                                     <li>
                                                         <h2>
@@ -143,26 +201,58 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                                             }
                                                         >
                                                             <div class="cinquillo-extremes">
-                                                                <PlayingCard
-                                                                    suit={suit}
-                                                                    rank={low()}
-                                                                />
-                                                                <Show
-                                                                    when={
-                                                                        low() !==
-                                                                        high()
-                                                                    }
+                                                                <For
+                                                                    each={extremes()}
                                                                 >
-                                                                    <span aria-hidden="true">
-                                                                        –
-                                                                    </span>
-                                                                    <PlayingCard
-                                                                        suit={
-                                                                            suit
-                                                                        }
-                                                                        rank={high()}
-                                                                    />
-                                                                </Show>
+                                                                    {(
+                                                                        rank,
+                                                                        position,
+                                                                    ) => {
+                                                                        const anchor =
+                                                                            seriesAnchor(
+                                                                                {
+                                                                                    suit,
+                                                                                    rank,
+                                                                                },
+                                                                            );
+                                                                        return (
+                                                                            <>
+                                                                                <Show
+                                                                                    when={
+                                                                                        position() ===
+                                                                                        1
+                                                                                    }
+                                                                                >
+                                                                                    <span aria-hidden="true">
+                                                                                        –
+                                                                                    </span>
+                                                                                </Show>
+                                                                                <div
+                                                                                    class="cinquillo-extreme"
+                                                                                    data-motion-anchor={
+                                                                                        anchor
+                                                                                    }
+                                                                                    data-motion-shift="series"
+                                                                                    classList={{
+                                                                                        "table-card-in-flight":
+                                                                                            motion.arriving(
+                                                                                                anchor,
+                                                                                            ),
+                                                                                    }}
+                                                                                >
+                                                                                    <PlayingCard
+                                                                                        suit={
+                                                                                            suit
+                                                                                        }
+                                                                                        rank={
+                                                                                            rank
+                                                                                        }
+                                                                                    />
+                                                                                </div>
+                                                                            </>
+                                                                        );
+                                                                    }}
+                                                                </For>
                                                             </div>
                                                         </Show>
                                                     </li>
@@ -171,28 +261,43 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                         </For>
                                     </ul>
                                 </TableFelt>
-                                <Show when={!game().winner}>
+                                <Show
+                                    when={
+                                        !game().winner ||
+                                        (motion.settling() && !!hand().length)
+                                    }
+                                >
                                     <section class="table-hand">
                                         <header>
                                             <h2>Tu mano</h2>
                                         </header>
-                                        <div class="table-hand-cards">
-                                            <For each={game().hand}>
-                                                {card => (
+                                        <div
+                                            class="table-hand-cards"
+                                            classList={{
+                                                "table-hand-dealing":
+                                                    motion.dealing(),
+                                            }}
+                                        >
+                                            <For each={hand()}>
+                                                {(card, position) => (
                                                     <Button
                                                         variant="card"
                                                         class="table-card"
+                                                        data-motion-anchor={handAnchor(
+                                                            card,
+                                                        )}
+                                                        data-motion-shift="hand"
+                                                        style={{
+                                                            "--deal-position":
+                                                                position(),
+                                                        }}
                                                         aria-label={cardName(
                                                             card.suit,
                                                             card.rank,
                                                         )}
                                                         disabled={
-                                                            !game().playable.some(
-                                                                legal =>
-                                                                    sameCard(
-                                                                        legal,
-                                                                        card,
-                                                                    ),
+                                                            !playable().has(
+                                                                cardKey(card),
                                                             )
                                                         }
                                                         onClick={() =>

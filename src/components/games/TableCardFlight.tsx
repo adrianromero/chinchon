@@ -1,35 +1,34 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
-import { Show } from "solid-js";
+import { onMount, Show } from "solid-js";
 import PlayingCard from "../cards/PlayingCard";
-import type { Anchor, TableMove } from "./tableMotion";
+import type { CardFlight } from "./tableMotion";
 import "./TableCardFlight.css";
-
-export type CardFlight = {
-    move: TableMove;
-    origin: Anchor;
-    destination: Anchor;
-};
 
 export default function TableCardFlight(props: {
     flight: CardFlight;
-    onFinish: () => void;
+    onFinish: (flight: CardFlight) => void;
 }) {
-    const { move, origin, destination } = props.flight;
-    const drawing = move.type === "draw";
-    const direction = drawing ? "draw" : "discard";
-    const flip = drawing && move.local && move.from === "stock" && move.card;
-    const width = drawing ? origin.width : destination.width;
+    const { card, profile, flip, angle, origin, destination } = props.flight;
+    const width =
+        profile === "to-hand" || profile === "to-avatar"
+            ? origin.width
+            : destination.width;
     const height = width * (77 / 50);
+    let element!: HTMLDivElement;
+    onMount(() => {
+        const animations = element.getAnimations();
+        void Promise.allSettled(
+            animations.map(animation => animation.finished),
+        ).then(() => props.onFinish(props.flight));
+    });
 
     return (
         <div
+            ref={element}
             class="table-card-flight"
-            data-flight={`${move.local ? "local" : "remote"}-${direction}`}
-            data-stock-refill={
-                move.type === "discard" && move.refillsStock ? "" : undefined
-            }
+            data-flight={profile}
             aria-hidden="true"
             style={{
                 "--flight-width": width + "px",
@@ -39,30 +38,21 @@ export default function TableCardFlight(props: {
                 "--flight-to-y": destination.y - height / 2 + "px",
                 "--flight-origin-scale": origin.width / width,
                 "--flight-destination-scale": destination.width / width,
-                "--flight-from-angle":
-                    drawing && move.from === "stock" ? "-4deg" : "0deg",
-            }}
-            onAnimationEnd={event => {
-                if (event.target === event.currentTarget) props.onFinish();
+                "--flight-from-angle": (angle ?? 0) + "deg",
             }}
         >
             <div class="table-card-flight-art">
-                <Show
-                    when={flip}
-                    fallback={
+                <Show when={card} fallback={<PlayingCard faceDown />}>
+                    {face => (
                         <Show
-                            when={move.card}
-                            fallback={<PlayingCard faceDown />}
+                            when={flip}
+                            fallback={<PlayingCard {...face()} />}
                         >
-                            {card => <PlayingCard {...card()} />}
+                            <div class="table-card-flight-flip">
+                                <PlayingCard faceDown />
+                                <PlayingCard {...face()} />
+                            </div>
                         </Show>
-                    }
-                >
-                    {card => (
-                        <div class="table-card-flight-flip">
-                            <PlayingCard faceDown />
-                            <PlayingCard {...card()} />
-                        </div>
                     )}
                 </Show>
             </div>

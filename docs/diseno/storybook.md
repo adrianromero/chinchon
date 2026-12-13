@@ -28,7 +28,7 @@ En [Lista para empezar](http://localhost:6006/?path=/story/pantallas-sala-de-jue
 | [Reponer el mazo](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--reponer-el-mazo) | Roba la última carta y descarta para ver cómo se repone el mazo. |
 | [Reconexión](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--reconectando) | Alterna entre simular la reconexión y recuperarla para ver entrar y salir el aviso. |
 
-Las escenas de Cinquillo y Los Seises usan un reparto fijo y el motor de cada juego. Incluyen el turno de otro jugador, la última carta, una nueva partida desde el resultado y los estados de conexión.
+Las escenas de Cinquillo y Los Seises usan un reparto fijo y el motor de cada juego. **Reparto** permite repetir la entrada escalonada de la mano con **Reiniciar escena**. **Abrir** muestra el vuelo de la primera carta. **Colocar carta** y **Prolongar por arriba** muestran la llegada a los dos extremos de una serie. En **Jugada remota** y **Última carta remota**, pulsa **Simular carta remota** para ver el vuelo desde el avatar. **Pasar** muestra quién pasa junto al aviso del turno siguiente. En **Última carta** y **Última carta remota**, la victoria aparece después de que aterrice la carta. En **Resultado final**, pulsa **Iniciar nuevo juego** para repetir el reparto.
 
 Usa **Reiniciar escena** para repetir las jugadas. También puedes activar la preferencia de movimiento reducido del sistema o emularla en el navegador para comparar el resultado.
 

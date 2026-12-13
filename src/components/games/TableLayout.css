@@ -1,0 +1,145 @@
+/* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.game-table {
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0 var(--table-inset) var(--screen-gap);
+    color: var(--text);
+    line-height: 1.24;
+}
+.game-table *,
+.game-table *::before,
+.game-table *::after {
+    box-sizing: border-box;
+}
+.game-table h1,
+.game-table h2,
+.game-table h3,
+.game-table h4,
+.game-table p {
+    margin: 0;
+}
+.table-hand > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.table-scores {
+    list-style: none;
+    display: flex;
+    align-items: stretch;
+    margin: 10px 0 12px;
+    padding: 0;
+    gap: 6px;
+}
+.table-scores li {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    align-items: center;
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid var(--border-muted);
+    background-color: var(--bg-light);
+    transition:
+        border-color var(--motion-quick),
+        box-shadow var(--motion-quick);
+}
+.table-scores li.table-score-active {
+    border-color: var(--secondary);
+    box-shadow: inset 0 -2px var(--secondary);
+}
+.table-scores li img {
+    width: 26px;
+    height: auto;
+    border-radius: 50%;
+    background: #faefd9;
+    flex-shrink: 0;
+}
+.table-scores li > div {
+    flex: 1 1 5ch;
+    min-width: 0;
+    text-align: center;
+}
+.table-player-name {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.table-player-points {
+    display: block;
+    font:
+        600 0.65rem/1.5 Sono,
+        system-ui,
+        sans-serif;
+    color: var(--text-muted);
+}
+
+.table-hand {
+    margin-top: 14px;
+}
+.table-hand > header {
+    margin-bottom: 8px;
+}
+.table-hand h2 {
+    font-size: 1.05rem;
+}
+.table-hand-cards {
+    --hand-gap: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--hand-gap);
+}
+.table-card {
+    display: block;
+    /* Ocho cartas si caben; las siguientes pasan de fila al llegar al mínimo. */
+    flex: 0 0 clamp(58px, (100% - 7 * var(--hand-gap)) / 8, 114px);
+}
+
+.table-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.table-result-heading {
+    border: 1px solid var(--border-muted);
+    border-radius: 12px;
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    border-inline-start: 4px solid var(--primary);
+    background: color-mix(in srgb, var(--primary) 6%, var(--bg-light));
+}
+.table-result-heading > .chinchoncommons-button {
+    justify-self: end;
+}
+.table-result-heading h2 {
+    font-size: 1.24rem;
+    overflow-wrap: anywhere;
+}
+.table-result-heading p {
+    font-size: 0.85rem;
+}
+.table-result-heading h2 + p {
+    margin-block-start: 4px;
+}
+.table-victory-fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    pointer-events: none;
+}

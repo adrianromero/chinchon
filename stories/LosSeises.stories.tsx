@@ -20,6 +20,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Reparto: Story = { args: { stage: "opening" } };
 export const Abrir: Story = scenes.opening;
 export const AbrirConCuatro: Story = {
     ...scenes.opening,
@@ -27,9 +28,17 @@ export const AbrirConCuatro: Story = {
 };
 export const PrimeraRespuesta: Story = scenes.firstReply;
 export const ColocarCarta: Story = scenes.place;
-export const TurnoDeOtroJugador: Story = scenes.other;
+export const ProlongarPorArriba: Story = scenes.placeHigh;
+export const TurnoDeOtroJugador: Story = {
+    ...scenes.other,
+    name: "Jugada remota",
+};
 export const Pasar: Story = scenes.pass;
 export const UltimaCarta: Story = { ...scenes.lastCard, name: "Última carta" };
+export const UltimaCartaRemota: Story = {
+    ...scenes.lastCardRemote,
+    name: "Última carta remota",
+};
 export const ResultadoFinal: Story = scenes.finished;
 export const Reconectando: Story = scenes.reconnect;
 export const PartidaInterrumpida: Story = scenes.ended;

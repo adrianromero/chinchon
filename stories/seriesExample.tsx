@@ -21,9 +21,11 @@ type Stage =
     | "opening"
     | "firstReply"
     | "place"
+    | "placeHigh"
     | "other"
     | "pass"
     | "lastCard"
+    | "lastCardRemote"
     | "finished"
     | "reconnect"
     | "ended";
@@ -89,20 +91,41 @@ function example(kind: SeriesGame, count: number, stage: Stage) {
                 if (match.firstReply) return { engine, match, player };
                 break;
             case "place":
+            case "placeHigh":
+                if (card && hand.length > 1) {
+                    const run = match.series[card.suit];
+                    const extendsSeries =
+                        stage === "place"
+                            ? card.rank < run[0]
+                            : card.rank > run[run.length - 1];
+                    if (run.length && extendsSeries)
+                        return { engine, match, player };
+                }
+                break;
             case "other":
                 if (twoOpenSuits && card && hand.length > 1) {
-                    const localPlayer =
-                        stage === "other"
-                            ? players[(match.current + 1) % count]
-                            : player;
-                    return { engine, match, player: localPlayer };
+                    return {
+                        engine,
+                        match,
+                        player: players[(match.current + 1) % count],
+                    };
                 }
                 break;
             case "pass":
                 if (!card && !match.winner) return { engine, match, player };
                 break;
             case "lastCard":
-                if (card && hand.length === 1) return { engine, match, player };
+            case "lastCardRemote":
+                if (card && hand.length === 1) {
+                    return {
+                        engine,
+                        match,
+                        player:
+                            stage === "lastCard"
+                                ? player
+                                : players[(match.current + 1) % count],
+                    };
+                }
                 break;
             case "finished":
                 if (match.winner) return { engine, match, player: players[0] };
@@ -132,14 +155,45 @@ export function SeriesExample(props: {
         example(props.kind, props.playerCount, props.stage),
     );
     const [match, setMatch] = createSignal(scene().match);
+    const [replay, setReplay] = createSignal(0);
     const [reconnecting, setReconnecting] = createSignal(false);
     const [disconnected, setDisconnected] = createSignal(false);
     const reset = () => {
         setMatch(scene().match);
         setReconnecting(props.stage === "reconnect");
         setDisconnected(props.stage === "ended");
+        setReplay(value => value + 1);
     };
     createEffect(reset);
+    const dispatch = (conn: string, payload: unknown) =>
+        setMatch(previous =>
+            scene().engine.next(previous, {
+                conn,
+                id: "storybook",
+                payload,
+            }),
+        );
+    const remoteCard = () => {
+        const state = match();
+        if (state.winner) return;
+        const seat = state.seats[state.current];
+        if (seat.id !== scene().player.conn)
+            return playableCards(
+                seat.hand,
+                state.series,
+                props.kind,
+                state.firstReply,
+            )[0];
+    };
+    function playRemote() {
+        const card = remoteCard();
+        if (card)
+            dispatch(match().seats[match().current].id, {
+                type: "play",
+                card,
+                revision: match().revision,
+            });
+    }
 
     return (
         <CommPlayer.Provider
@@ -154,19 +208,23 @@ export function SeriesExample(props: {
                         : scene().engine.message(match(), scene().player),
                 }),
                 playerDispatch: payload =>
-                    setMatch(previous =>
-                        scene().engine.next(previous, {
-                            conn: scene().player.conn,
-                            id: "storybook",
-                            payload,
-                        }),
-                    ),
+                    dispatch(scene().player.conn, payload),
                 stopConn: () => setDisconnected(true),
             }}
         >
             <Show when={props.stage !== "ended"}>
                 <div class="table-story-controls">
                     <Button onClick={reset}>Reiniciar escena</Button>
+                    <Show
+                        when={
+                            props.stage === "other" ||
+                            props.stage === "lastCardRemote"
+                        }
+                    >
+                        <Button disabled={!remoteCard()} onClick={playRemote}>
+                            Simular carta remota
+                        </Button>
+                    </Show>
                     <Show when={props.stage === "reconnect"}>
                         <Button
                             onClick={() => setReconnecting(value => !value)}
@@ -178,7 +236,9 @@ export function SeriesExample(props: {
                     </Show>
                 </div>
             </Show>
-            <SeriesTable navigateBack={props.navigateBack} />
+            <Show when={replay()} keyed>
+                {_replay => <SeriesTable navigateBack={props.navigateBack} />}
+            </Show>
         </CommPlayer.Provider>
     );
 }
@@ -200,19 +260,82 @@ function playableCard(
     return card;
 }
 
+function prefersMotion(canvas: HTMLElement) {
+    return !canvas.ownerDocument.defaultView?.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+    ).matches;
+}
+
+async function playWithFlight(
+    canvas: HTMLElement,
+    profile: "between-cards" | "from-avatar",
+    play: () => Promise<void>,
+) {
+    const flights: string[] = [];
+    const observer = new MutationObserver(records => {
+        for (const record of records) {
+            for (const node of record.addedNodes) {
+                if (node instanceof HTMLElement && node.dataset.flight)
+                    flights.push(node.dataset.flight);
+            }
+        }
+    });
+    observer.observe(canvas, { childList: true, subtree: true });
+    try {
+        await play();
+        if (prefersMotion(canvas))
+            await waitFor(() => expect(flights).toEqual([profile]));
+        else await expect(flights).toHaveLength(0);
+    } finally {
+        observer.disconnect();
+    }
+}
+
+function extendSeries(stage: "place" | "placeHigh") {
+    return {
+        args: { stage },
+        play: async ({ canvas, canvasElement, userEvent }) => {
+            const card = playableCard(canvas);
+            const anchor = card.dataset.motionAnchor!.replace(
+                "hand:",
+                "series:",
+            );
+            await playWithFlight(canvasElement, "between-cards", () =>
+                userEvent.click(card),
+            );
+            const target = () =>
+                canvasElement.querySelector(`[data-motion-anchor="${anchor}"]`);
+            const extremes =
+                target()!.parentElement!.querySelectorAll(".cinquillo-extreme");
+            await expect(target()).toBe(extremes[stage === "place" ? 0 : 1]);
+            await waitFor(() =>
+                expect(target()).not.toHaveClass("table-card-in-flight"),
+            );
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Reiniciar escena" }),
+            );
+        },
+    } satisfies Story;
+}
+
 export const scenes = {
     opening: {
-        play: async ({ args, canvas, userEvent }) => {
+        play: async ({ args, canvas, canvasElement, userEvent }) => {
             const opening = `${seriesGames[args.kind].openingRank} de oros`;
             await expect(
                 canvas.getAllByRole("button", { name: handCard }),
             ).toHaveLength(40 / args.playerCount);
-            await userEvent.click(
-                canvas.getByRole("button", { name: opening }),
-            );
             await expect(
-                canvas.getByRole("img", { name: opening }),
-            ).toBeVisible();
+                canvasElement.querySelector(".table-hand-dealing"),
+            ).toBeInTheDocument();
+            await playWithFlight(canvasElement, "between-cards", () =>
+                userEvent.click(canvas.getByRole("button", { name: opening })),
+            );
+            await waitFor(() =>
+                expect(
+                    canvas.getByRole("img", { name: opening }),
+                ).toBeVisible(),
+            );
             await waitFor(() =>
                 expect(canvas.getByText(/^Turno de /)).toBeVisible(),
             );
@@ -234,21 +357,11 @@ export const scenes = {
             }
         },
     },
-    place: {
-        args: { stage: "place" },
-        play: async ({ canvas, userEvent }) => {
-            await userEvent.click(playableCard(canvas));
-            await waitFor(() =>
-                expect(canvas.getByText(/^Turno de /)).toBeVisible(),
-            );
-            await userEvent.click(
-                canvas.getByRole("button", { name: "Reiniciar escena" }),
-            );
-        },
-    },
+    place: extendSeries("place"),
+    placeHigh: extendSeries("placeHigh"),
     other: {
         args: { stage: "other" },
-        play: async ({ canvas }) => {
+        play: async ({ canvas, canvasElement, userEvent }) => {
             await waitFor(() =>
                 expect(canvas.getByText(/^Turno de /)).toBeVisible(),
             );
@@ -257,17 +370,35 @@ export const scenes = {
             })) {
                 await expect(card).toBeDisabled();
             }
+            await playWithFlight(canvasElement, "from-avatar", () =>
+                userEvent.click(
+                    canvas.getByRole("button", {
+                        name: "Simular carta remota",
+                    }),
+                ),
+            );
+            await waitFor(() =>
+                expect(
+                    canvasElement.querySelector(".table-card-flight"),
+                ).toBeNull(),
+            );
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Reiniciar escena" }),
+            );
         },
     },
     pass: {
         args: { stage: "pass" },
-        play: async ({ canvas, userEvent }) => {
+        play: async ({ canvas, canvasElement, userEvent }) => {
             await userEvent.click(
                 canvas.getByRole("button", { name: "Pasar" }),
             );
             await waitFor(() =>
-                expect(canvas.getByText(/^Turno de /)).toBeVisible(),
+                expect(canvas.getByText(/^Turno de .* pasa$/)).toBeVisible(),
             );
+            await expect(
+                canvasElement.querySelector(".table-card-flight"),
+            ).toBeNull();
             await userEvent.click(
                 canvas.getByRole("button", { name: "Reiniciar escena" }),
             );
@@ -275,14 +406,54 @@ export const scenes = {
     },
     lastCard: {
         args: { stage: "lastCard" },
-        play: async ({ canvas, userEvent }) => {
+        play: async ({ canvas, canvasElement, userEvent }) => {
             await expect(
                 canvas.getAllByRole("button", { name: handCard }),
             ).toHaveLength(1);
             await userEvent.click(playableCard(canvas));
+            if (prefersMotion(canvasElement))
+                await expect(
+                    canvas.queryByRole("heading", { name: victory }),
+                ).toBeNull();
+            await waitFor(() =>
+                expect(
+                    canvas.getByRole("heading", { name: victory }),
+                ).toBeVisible(),
+            );
             await expect(
-                canvas.getByRole("heading", { name: victory }),
-            ).toBeVisible();
+                canvasElement.ownerDocument.querySelector(
+                    ".table-victory-fireworks",
+                ),
+            ).toBeInTheDocument();
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Reiniciar escena" }),
+            );
+        },
+    },
+    lastCardRemote: {
+        args: { stage: "lastCardRemote" },
+        play: async ({ canvas, canvasElement, userEvent }) => {
+            await playWithFlight(canvasElement, "from-avatar", () =>
+                userEvent.click(
+                    canvas.getByRole("button", {
+                        name: "Simular carta remota",
+                    }),
+                ),
+            );
+            if (prefersMotion(canvasElement))
+                await expect(
+                    canvas.queryByRole("heading", { name: victory }),
+                ).toBeNull();
+            await waitFor(() =>
+                expect(
+                    canvas.getByRole("heading", { name: victory }),
+                ).toBeVisible(),
+            );
+            await expect(
+                canvasElement.ownerDocument.querySelector(
+                    ".table-victory-fireworks",
+                ),
+            ).toBeNull();
             await userEvent.click(
                 canvas.getByRole("button", { name: "Reiniciar escena" }),
             );
@@ -290,19 +461,25 @@ export const scenes = {
     },
     finished: {
         args: { stage: "finished" },
-        play: async ({ args, canvas, userEvent }) => {
-            await expect(
-                canvas.getByRole("heading", { name: victory }),
-            ).toBeVisible();
+        play: async ({ args, canvas, canvasElement, userEvent }) => {
+            await waitFor(() =>
+                expect(
+                    canvas.getByRole("heading", { name: victory }),
+                ).toBeVisible(),
+            );
             await userEvent.click(
                 canvas.getByRole("button", { name: "Iniciar nuevo juego" }),
             );
-            await expect(
-                canvas.queryByRole("heading", { name: victory }),
-            ).toBeNull();
+            if (prefersMotion(canvasElement))
+                await expect(
+                    canvas.queryByRole("heading", { name: victory }),
+                ).toBeNull();
             await expect(
                 canvas.getAllByRole("button", { name: handCard }),
             ).toHaveLength(40 / args.playerCount);
+            await expect(
+                canvasElement.querySelector(".table-hand-dealing"),
+            ).toBeInTheDocument();
             await userEvent.click(
                 canvas.getByRole("button", { name: "Reiniciar escena" }),
             );

@@ -22,7 +22,7 @@ it("actualiza perfil e imagen con el mismo ID sin reemplazar la fila y retira ju
         setPlayers([
             {
                 id: "same",
-                account: { name: "Luis", avatar: 2 },
+                account: { name: "Luis", avatar: 32 },
                 image: "/listo.png",
             },
         ]);
@@ -38,7 +38,7 @@ it("actualiza perfil e imagen con el mismo ID sin reemplazar la fila y retira ju
             root
                 .querySelector<HTMLImageElement>(".chinchonplayer-icon")
                 ?.getAttribute("src"),
-        ).toContain("avatar-003.png");
+        ).toContain("03-sota.png");
         setPlayers([{ id: "same", account: { name: "Luis", avatar: 2 } }]);
         expect(root.querySelector(".chinchonplayers-image")).toBeNull();
         setPlayers([]);

@@ -12,29 +12,29 @@ import "./avatares.css";
 
 type Avatar = { name: string; src: string };
 
-const currentAvatars = avatars.map((src, index) => ({
-    name: `Avatar ${String(index + 1).padStart(2, "0")}`,
-    src,
-}));
-
 const namedPortraits: Record<string, string> = {
     bufon: "Bufón",
     musica: "Música",
     piloto: "Piloto de navío",
 };
-const portraitFiles = import.meta.glob<string>(
-    "./assets/avatares-simeon-dura/*.png",
+const currentAvatars = avatars.map(src => {
+    const slug = src.split("/").at(-1)!.slice(3, -4);
+    return {
+        name: namedPortraits[slug] ?? slug[0].toUpperCase() + slug.slice(1),
+        src,
+    };
+});
+
+const previousFiles = import.meta.glob<string>(
+    "./assets/avatares-anteriores/*.png",
     { eager: true, import: "default", query: "?url" },
 );
-const alternateAvatars = Object.keys(portraitFiles)
+const previousAvatars = Object.keys(previousFiles)
     .sort()
-    .map(path => {
-        const slug = path.split("/").at(-1)!.slice(3, -4);
-        return {
-            name: namedPortraits[slug] ?? slug[0].toUpperCase() + slug.slice(1),
-            src: portraitFiles[path],
-        };
-    });
+    .map((path, index) => ({
+        name: `Avatar ${String(index + 1).padStart(2, "0")}`,
+        src: previousFiles[path],
+    }));
 
 const sizes = [
     { pixels: 30, use: "Marcador de mesa" },
@@ -159,21 +159,21 @@ function AvatarComparison() {
                     </select>
                 </label>
                 <nav aria-label="Ir a colección">
-                    <a href="#avatar-current">Colección actual</a>
-                    <a href="#avatar-alternative">Simeón Durá</a>
+                    <a href="#avatar-current">Simeón Durá</a>
+                    <a href="#avatar-previous">Colección anterior</a>
                 </nav>
             </header>
             <div class="avatar-collections">
                 <Collection
                     id="avatar-current"
-                    title="Colección actual"
+                    title="Simeón Durá"
                     avatars={currentAvatars}
                     size={size()}
                 />
                 <Collection
-                    id="avatar-alternative"
-                    title="Simeón Durá"
-                    avatars={alternateAvatars}
+                    id="avatar-previous"
+                    title="Colección anterior"
+                    avatars={previousAvatars}
                     size={size()}
                 />
             </div>
@@ -194,16 +194,16 @@ export const CompararColecciones: Story = {
     name: "Comparar colecciones",
     play: async ({ canvas, canvasElement, userEvent }) => {
         const current = within(
-            canvas.getByRole("region", { name: "Colección actual" }),
-        );
-        const alternate = within(
             canvas.getByRole("region", { name: "Simeón Durá" }),
         );
-        await expect(current.getAllByRole("button")).toHaveLength(46);
-        await expect(alternate.getAllByRole("button")).toHaveLength(30);
+        const previous = within(
+            canvas.getByRole("region", { name: "Colección anterior" }),
+        );
+        await expect(current.getAllByRole("button")).toHaveLength(30);
+        await expect(previous.getAllByRole("button")).toHaveLength(46);
 
-        const first = current.getByRole("button", { name: "Avatar 01" });
-        const second = alternate.getByRole("button", { name: "Rey" });
+        const first = current.getByRole("button", { name: "Rey" });
+        const second = previous.getByRole("button", { name: "Avatar 01" });
         const control = canvas.getByRole("combobox", {
             name: "Tamaño de visualización",
         });

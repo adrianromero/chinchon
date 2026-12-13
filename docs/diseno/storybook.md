@@ -14,7 +14,7 @@ Ejecuta `npm run storybook` y abre [el catálogo local](http://localhost:6006/).
 
 En **Componentes → Barra de jugadores** puedes comparar [Mi turno](http://localhost:6006/?path=/story/componentes-barra-de-jugadores--mi-turno), [Turno de otro jugador](http://localhost:6006/?path=/story/componentes-barra-de-jugadores--turno-de-otro-jugador) y [Mi asiento eliminado](http://localhost:6006/?path=/story/componentes-barra-de-jugadores--mi-asiento-eliminado). La silueta dorada identifica tu asiento, la cruz y el avatar gris indican eliminación, y el borde verde indica el turno. Las insignias pueden coincidir en un mismo avatar.
 
-En **Componentes → Avatares → Comparar colecciones** puedes elegir un retrato de los 46 actuales y otro de los 30 de Simeón Durá. El selector aplica a ambas colecciones los tamaños del marcador de mesa (30 px), el botón de perfil (32 px), la lista de jugadores (40 px), la sala (96 px) y el selector de perfil (150 px). La selección se conserva al cambiar de tamaño y se limita a la historia. [Comparar colecciones](http://localhost:6006/?path=/story/componentes-avatares--comparar-colecciones)
+En **Componentes → Avatares → Comparar colecciones** puedes elegir uno de los 30 retratos de Simeón Durá que usa el juego y otro de los 46 de la colección anterior. El selector aplica a ambas colecciones los tamaños del marcador de mesa (30 px), el botón de perfil (32 px), la lista de jugadores (40 px), la sala (96 px) y el selector de perfil (150 px). La selección se conserva al cambiar de tamaño y se limita a la historia. [Comparar colecciones](http://localhost:6006/?path=/story/componentes-avatares--comparar-colecciones)
 
 En **Componentes → Overlays** puedes comparar los efectos de victoria y derrota a pantalla completa.
 

@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 */
 
 import { type Component } from "solid-js";
-import { avatars } from "./gamenames/Account";
+import { avatarUrl } from "./gamenames/Account";
 
 import "./Player.css";
 
@@ -16,7 +16,7 @@ const Player: Component<PlayerProps> = props => {
         <div class={"chinchonplayer-container " + (props.class || "")}>
             <div class="chinchonplayer-iconcontainer">
                 <img
-                    src={avatars[props.avatar]}
+                    src={avatarUrl(props.avatar)}
                     class="chinchonplayer-icon"
                     alt=""
                     draggable={false}

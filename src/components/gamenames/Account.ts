@@ -86,54 +86,47 @@ export const players = [
     "Pifostio",
 ];
 
+// El orden fija los índices que se guardan en los perfiles y se envían a la sala.
 export const avatars = [
-    new URL("/images/avatares/avatar-001.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-002.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-003.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-004.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-005.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-006.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-007.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-008.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-009.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-010.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-011.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-012.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-013.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-014.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-015.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-016.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-017.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-018.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-019.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-020.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-021.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-022.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-023.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-024.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-025.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-026.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-027.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-028.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-029.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-030.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-031.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-032.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-033.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-034.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-035.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-036.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-037.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-038.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-039.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-040.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-041.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-042.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-043.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-044.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-045.png", import.meta.url).href,
-    new URL("/images/avatares/avatar-046.png", import.meta.url).href,
-];
+    "01-rey.png",
+    "02-dama.png",
+    "03-sota.png",
+    "04-caballera.png",
+    "05-bufon.png",
+    "06-mercader.png",
+    "07-erudito.png",
+    "08-halconera.png",
+    "09-marinero.png",
+    "10-abadesa.png",
+    "11-monje.png",
+    "12-guerrero.png",
+    "13-piloto.png",
+    "14-hidalgo.png",
+    "15-monja.png",
+    "16-sirvienta.png",
+    "17-estudiante.png",
+    "18-ladrona.png",
+    "19-mesonero.png",
+    "20-alfarera.png",
+    "21-curandera.png",
+    "22-herrera.png",
+    "23-arquera.png",
+    "24-impresora.png",
+    "25-musica.png",
+    "26-pastor.png",
+    "27-cocinero.png",
+    "28-cantero.png",
+    "29-mensajero.png",
+    "30-barbero.png",
+].map(file => `${import.meta.env.BASE_URL}images/avatares/${file}`);
+
+export function normalizeAvatarIndex(index: number): number {
+    return index % avatars.length;
+}
+
+export function avatarUrl(index: number): string {
+    return avatars[normalizeAvatarIndex(index)];
+}
 
 export type Account = {
     name: string;
@@ -141,8 +134,7 @@ export type Account = {
 };
 
 export type AccountContextType =
-    | [() => Account, (account: Account) => void]
-    | null;
+    [() => Account, (account: Account) => void] | null;
 
 export const AccountContext = createContext<AccountContextType>(null);
 

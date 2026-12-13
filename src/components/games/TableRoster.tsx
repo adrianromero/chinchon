@@ -4,7 +4,7 @@
 import UserRound from "lucide-solid/icons/user-round";
 import X from "lucide-solid/icons/x";
 import { For, Show, type JSX } from "solid-js";
-import { avatars, type Account } from "../gamenames/Account";
+import { avatarUrl, type Account } from "../gamenames/Account";
 import { avatarAnchor } from "./tableMotion";
 
 export default function TableRoster(props: {
@@ -33,7 +33,7 @@ export default function TableRoster(props: {
                                 <img
                                     alt=""
                                     data-motion-anchor={avatarAnchor(id)}
-                                    src={avatars[player().account.avatar]}
+                                    src={avatarUrl(player().account.avatar)}
                                     width="38"
                                     height="38"
                                 />

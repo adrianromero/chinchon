@@ -2,19 +2,22 @@
 // SPDX-License-Identifier: MIT
 
 import { describe, expect, it, vi } from "vitest";
-import { AVATAR_COUNT, parseAccount } from "../src/commons/validation";
+import { parseAccount } from "../src/commons/validation";
 import { readPreference, savePreference } from "../src/commons/preferences";
-import { avatars } from "../src/components/gamenames/Account";
+import { avatars, avatarUrl } from "../src/components/gamenames/Account";
 
 describe("perfil", () => {
-    it("normaliza nombres y acepta todos los avatares disponibles", () => {
-        expect(avatars).toHaveLength(AVATAR_COUNT);
+    it("normaliza nombres y conserva los índices de avatar de la sala", () => {
+        expect(avatars).toHaveLength(30);
         expect(
             parseAccount({ name: "  Ana 🎲  ", avatar: 45, ignored: true }),
         ).toEqual({ name: "Ana 🎲", avatar: 45 });
         expect(
             parseAccount({ name: "A".repeat(40), avatar: 0 }),
         ).not.toBeNull();
+        expect(avatarUrl(29)).toBe(avatars[29]);
+        expect(avatarUrl(30)).toBe(avatars[0]);
+        expect(avatarUrl(45)).toBe(avatars[15]);
     });
     it.each([
         null,

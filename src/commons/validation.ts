@@ -3,7 +3,8 @@
 
 import type { Account } from "../components/gamenames/Account";
 
-export const AVATAR_COUNT = 46;
+// Las salas siguen aceptando los índices de la colección anterior.
+const AVATAR_ID_LIMIT = 46;
 export const MAX_NAME_LENGTH = 40;
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
@@ -23,7 +24,7 @@ export function parseAccount(value: unknown): Account | null {
         typeof value.avatar !== "number" ||
         !Number.isInteger(value.avatar) ||
         value.avatar < 0 ||
-        value.avatar >= AVATAR_COUNT
+        value.avatar >= AVATAR_ID_LIMIT
     )
         return null;
     return { name, avatar: value.avatar };

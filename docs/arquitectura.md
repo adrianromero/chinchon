@@ -6,6 +6,8 @@
 
 `index.tsx` monta `GameChinchon`. Los contextos de perfil y sala conservan preferencias validadas y la navegación monta un proveedor distinto según quién crea o se une. El lobby inicia la conexión y el anfitrión cierra la admisión al pulsar **Comenzar**. Las pantallas de juego se montan al inicializar el motor o al recibir una primera vista válida, respectivamente. Desmontar el proveedor cierra su sesión.
 
+El selector de perfil ofrece 30 avatares de Simeón Durá. Al cargar un perfil anterior se conserva el alias y, si su índice está entre 30 y 45, se guarda el índice equivalente en la colección actual restándole 30. El protocolo sigue aceptando los índices anteriores. La interfaz aplica la misma correspondencia al mostrar a los jugadores.
+
 | Capa | Responsabilidad | Contrato |
 | --- | --- | --- |
 | Perfil y sala | Persistir nombre, avatar y código normalizado en el dispositivo | `components/gamenames/` y `commons/validation.ts` |

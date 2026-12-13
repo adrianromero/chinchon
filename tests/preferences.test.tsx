@@ -58,6 +58,20 @@ it("repara perfiles guardados inválidos y persiste solo perfiles válidos", () 
     }
 });
 
+it("reasigna un avatar de la colección anterior sin perder el alias", () => {
+    const accountKey = "chinchon-account-" + location.search;
+    localStorage.setItem(accountKey, '{"name":"Ana","avatar":45}');
+    const { account, dispose } = mount();
+    try {
+        expect(account[0]()).toEqual({ name: "Ana", avatar: 15 });
+        expect(JSON.parse(localStorage.getItem(accountKey)!)).toEqual(
+            account[0](),
+        );
+    } finally {
+        dispose();
+    }
+});
+
 it("mantiene perfil y sala operativos si localStorage no está disponible", () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
         throw new DOMException("Bloqueado");

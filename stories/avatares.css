@@ -1,0 +1,141 @@
+/* Copyright (c) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.avatar-comparison {
+    display: grid;
+    gap: 1.5rem;
+    box-sizing: border-box;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.avatar-comparison-heading,
+.avatar-collection > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+.avatar-comparison :is(h1, h2, p) {
+    margin: 0;
+}
+
+.avatar-comparison-heading p {
+    margin-top: 0.35rem;
+    color: var(--text-muted);
+}
+
+.avatar-comparison-heading label {
+    display: grid;
+    gap: 0.35rem;
+    max-width: 100%;
+    font-weight: 700;
+}
+
+.avatar-comparison-heading select {
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--bg-light);
+    color: var(--text);
+    font: inherit;
+}
+
+.avatar-comparison-heading nav {
+    display: none;
+}
+
+@media (max-width: 46rem) {
+    .avatar-comparison-heading nav {
+        display: flex;
+        flex-wrap: wrap;
+        flex-basis: 100%;
+        gap: 0.5rem 1rem;
+    }
+
+    .avatar-comparison-heading nav a {
+        color: var(--primary);
+        padding-block: 0.35rem;
+    }
+}
+
+.avatar-collections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    align-items: start;
+    gap: 1rem;
+}
+
+.avatar-collection {
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--border-muted);
+    border-radius: 0.75rem;
+    background: var(--bg-light);
+}
+
+.avatar-collection > header {
+    margin-bottom: 0.75rem;
+}
+
+.avatar-collection h2 {
+    font-size: 1.2rem;
+}
+
+.avatar-collection > header span {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(max(5rem, calc(var(--avatar-size) + 1rem)), 1fr)
+    );
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.avatar-grid button {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.45rem;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 0.45rem 0.25rem;
+    border: 1px solid var(--border-muted);
+    border-radius: 0.5rem;
+    background: var(--bg-light);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.avatar-grid button:hover,
+.avatar-grid button[aria-pressed="true"] {
+    border-color: var(--primary);
+}
+
+.avatar-grid button[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px var(--primary);
+    background: color-mix(in srgb, var(--primary) 8%, var(--bg-light));
+}
+
+.avatar-grid button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.avatar-grid .chinchonaccount-avatarcontainer {
+    max-width: none;
+}

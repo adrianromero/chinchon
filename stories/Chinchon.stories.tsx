@@ -353,8 +353,8 @@ export const Recuento: Story = {
         await expect(toolbar.right).toBeCloseTo(table.right, 1);
     },
 };
-export const RapidaConComodines: Story = {
-    name: "Rápida con comodines",
+export const ChinchonRapidoConComodines: Story = {
+    name: "Chinchón Rápido con comodines",
     args: { stage: "quick" },
     play: async ({ canvas }) => {
         await expect(
@@ -365,8 +365,8 @@ export const RapidaConComodines: Story = {
         ).toBeVisible();
     },
 };
-export const FinalDeRapida: Story = {
-    name: "Final de Rápida",
+export const FinalDeChinchonRapido: Story = {
+    name: "Final de Chinchón Rápido",
     args: { stage: "quickEnd" },
     play: async ({ canvas }) => {
         await waitFor(() =>
@@ -376,8 +376,8 @@ export const FinalDeRapida: Story = {
         );
     },
 };
-export const Eliminacion48Cartas: Story = {
-    name: "48 cartas · Eliminación",
+export const EliminacionChinchon48Cartas: Story = {
+    name: "Chinchón 48 Cartas · Eliminación",
     args: { stage: "fullElimination" },
     play: async ({ canvas }) => {
         await expect(
@@ -396,8 +396,8 @@ export const Eliminacion48Cartas: Story = {
         ).toBeEnabled();
     },
 };
-export const Espectador48Cartas: Story = {
-    name: "48 cartas · Espectador",
+export const EspectadorChinchon48Cartas: Story = {
+    name: "Chinchón 48 Cartas · Espectador",
     args: { stage: "fullSpectator" },
     play: async ({ canvas }) => {
         await expect(

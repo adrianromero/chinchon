@@ -12,7 +12,6 @@ import Player from "./Player";
 import Players, { type ComponentPlayer } from "./Players";
 import Toolbar from "./Toolbar";
 import "./TextField.css";
-import "./VariantSelect.css";
 import "./RoomLobby.css";
 
 type RoomLobbyProps = {
@@ -36,8 +35,8 @@ const gameOptions = [
     ...Object.keys(variants)
         .filter(isVariant)
         .map(variant => ({
-            value: variant,
-            label: `${games.chinchon.label} · ${variants[variant].label}`,
+            value: variants[variant].optionId,
+            label: `${games.chinchon.label} ${variants[variant].titleSuffix}`,
             gameId: "chinchon" as const,
             variant,
         })),
@@ -114,13 +113,13 @@ export default function RoomLobby(props: RoomLobbyProps) {
                                     : `mínimo ${counts()[0]}`}
                             </p>
                             <Players players={host().players} />
-                            <div class="chinchoncommons-inputcontainer chinchon-variant-select">
+                            <div class="chinchoncommons-inputcontainer chinchon-lobby-game-select">
                                 <select
                                     class="chinchoncommons-input"
                                     id={gameSelectId}
                                     value={
                                         host().gameId === "chinchon"
-                                            ? host().variant
+                                            ? variants[host().variant].optionId
                                             : host().gameId
                                     }
                                     disabled={

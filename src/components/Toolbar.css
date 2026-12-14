@@ -37,13 +37,18 @@
     min-width: 0;
 }
 
-.chinchon-toolbar-start:has(> .chinchon-toolbar-label) {
+.chinchon-toolbar-brand:has(> .chinchon-toolbar-suffix) {
     display: flex;
     align-items: center;
     gap: var(--screen-gap);
 }
 
-.chinchon-toolbar-label {
+.chinchon-toolbar-brand:has(> .chinchon-toolbar-suffix) img {
+    min-width: 0;
+}
+
+.chinchon-toolbar-suffix {
+    font-size: 1rem;
     font-weight: 700;
 }
 

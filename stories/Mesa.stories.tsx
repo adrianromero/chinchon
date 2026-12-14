@@ -203,17 +203,19 @@ export const DeLaSalaALaMesa: Story = {
 
         await userEvent.selectOptions(
             canvas.getByRole("combobox", { name: "Juego" }),
-            "quick",
+            "chinchon-quick",
         );
         await userEvent.click(canvas.getByRole("button", { name: "Comenzar" }));
         await expect(
-            await canvas.findByText("Rápida", { selector: "span" }),
+            await canvas.findByRole("heading", {
+                name: /^Chinchón Rápido$/,
+            }),
         ).toBeVisible();
         await expect(await canvas.findByText("Ronda 1")).toBeVisible();
         await leaveTable();
         await expect(
             canvas.getByRole("combobox", { name: "Juego" }),
-        ).toHaveValue("quick");
+        ).toHaveValue("chinchon-quick");
 
         for (const id of ["cinquillo", "seises"] as const) {
             const gameSelect = await canvas.findByRole("combobox", {
@@ -236,7 +238,7 @@ export const DeLaSalaALaMesa: Story = {
         }
         await userEvent.selectOptions(
             canvas.getByRole("combobox", { name: "Juego" }),
-            "classic",
+            "chinchon-classic",
         );
     },
 };

@@ -11,9 +11,27 @@ export {
 } from "../../cards/spanishDeck";
 
 export const variants = {
-    classic: { label: "Clásica", ranks, jokers: 0, limit: 100 },
-    quick: { label: "Rápida", ranks, jokers: 2, limit: 50 },
-    full: { label: "48 cartas", ranks: fullRanks, jokers: 2, limit: 100 },
+    classic: {
+        optionId: "chinchon-classic",
+        titleSuffix: "Clásico",
+        ranks,
+        jokers: 0,
+        limit: 100,
+    },
+    quick: {
+        optionId: "chinchon-quick",
+        titleSuffix: "Rápido",
+        ranks,
+        jokers: 2,
+        limit: 50,
+    },
+    full: {
+        optionId: "chinchon-48-cards",
+        titleSuffix: "48 Cartas",
+        ranks: fullRanks,
+        jokers: 2,
+        limit: 100,
+    },
 } as const;
 export type Variant = keyof typeof variants;
 export const isVariant = (value: unknown): value is Variant =>

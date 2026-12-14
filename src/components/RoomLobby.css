@@ -29,11 +29,29 @@
     padding-block-start: 0;
 }
 
-.chinchon-lobby-roster > .chinchon-variant-select {
+.chinchon-lobby-roster > .chinchon-lobby-game-select {
     width: min(calc(100% - 2 * var(--screen-inset)), var(--form-width));
     margin: var(--screen-gap) auto;
 }
 
-.chinchon-lobby-roster .chinchon-variant-select select {
+.chinchon-lobby-roster .chinchon-lobby-game-select select {
     font-size: 1.25rem;
+}
+
+.chinchon-lobby-game-select select {
+    appearance: none;
+    padding-inline: 2rem;
+    cursor: pointer;
+}
+.chinchon-lobby-game-select select:disabled {
+    border-color: var(--border);
+    opacity: 0.65;
+    cursor: default;
+}
+.chinchon-lobby-game-select > svg {
+    position: absolute;
+    inset-inline-end: 0.75rem;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
 }

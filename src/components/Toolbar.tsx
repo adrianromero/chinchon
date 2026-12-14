@@ -17,7 +17,7 @@ export default function Toolbar(props: {
     /** Un título convierte el logotipo en el encabezado de la pantalla. */
     logo?: true | string;
     game?: GameId;
-    logoLabel?: string;
+    logoSuffix?: string;
     children: JSX.Element;
 }) {
     const brand = () => gameLogos[props.game ?? "chinchon"];
@@ -38,11 +38,13 @@ export default function Toolbar(props: {
                                 height="342"
                                 draggable={false}
                             />
+                            <Show when={props.logoSuffix}>
+                                <span class="chinchon-toolbar-suffix">
+                                    {props.logoSuffix}
+                                </span>
+                            </Show>
                         </Dynamic>
                     )}
-                </Show>
-                <Show when={props.logo && props.logoLabel}>
-                    <span class="chinchon-toolbar-label">{props.logoLabel}</span>
                 </Show>
             </div>
             <div class="chinchon-toolbar-actions">{props.children}</div>

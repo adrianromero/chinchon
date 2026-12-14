@@ -4,41 +4,41 @@
 
 ## Qué partida vamos a jugar
 
-De dos a cinco jugadores juegan individualmente. Antes del primer reparto, el anfitrión elige la modalidad en la sala. Todos empiezan con cero puntos e intentan ligar sus siete cartas. Las cartas sueltas suman puntos en contra.
+De dos a cinco jugadores juegan individualmente. Antes del primer reparto, el anfitrión elige en el selector **Juego** de la sala. Todos empiezan con cero puntos e intentan ligar sus siete cartas. Las cartas sueltas suman puntos en contra.
 
-| Modalidad | Baraja                    | Final por puntos                                                          |
+| Juego | Baraja | Final por puntos |
 | --------- | ------------------------- | ------------------------------------------------------------------------- |
-| Clásica   | 40 cartas                 | Cuando alguien llega a 100 o más, gana el total más bajo.                 |
-| Rápida    | 40 cartas y dos comodines | Cuando alguien llega a 50 o más, gana el total más bajo.                  |
-| 48 cartas | 48 cartas y dos comodines | Quien llega a 100 o más queda eliminado. Gana el último jugador en juego. |
+| Chinchón Clásico | 40 cartas | Cuando alguien llega a 100 o más, gana el total más bajo. |
+| Chinchón Rápido | 40 cartas y dos comodines | Cuando alguien llega a 50 o más, gana el total más bajo. |
+| Chinchón 48 Cartas | 48 cartas y dos comodines | Quien llega a 100 o más queda eliminado. Gana el último jugador en juego. |
 
-El reparto, los turnos, el cierre y el recuento individual funcionan igual en las tres modalidades. Quien cierra con un chinchón gana la partida en cualquiera de ellas.
+El reparto, los turnos, el cierre y el recuento individual funcionan igual en los tres juegos de Chinchón. Quien cierra con un chinchón gana la partida en cualquiera de ellos.
 
 ## Cartas y combinaciones
 
-Cada palo —oros, copas, espadas y bastos— tiene la misma serie. En Clásica y Rápida, el orden y los puntos son los de esta tabla.
+Cada palo —oros, copas, espadas y bastos— tiene la misma serie. En Chinchón Clásico y Chinchón Rápido, el orden y los puntos son los de esta tabla.
 
 | Carta | As | 2 | 3 | 4 | 5 | 6 | 7 | Sota | Caballo | Rey |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Índice impreso | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 10 | 11 | 12 |
 | Puntos si queda suelta | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 
-En **48 cartas**, el ocho y el nueve van entre el siete y la sota. Del as al nueve, cada carta vale su número. Sota, caballo y rey valen 10, 11 y 12 puntos. En Rápida y 48 cartas, cada comodín suelto vale 10 puntos.
+En **Chinchón 48 Cartas**, el ocho y el nueve van entre el siete y la sota. Del as al nueve, cada carta vale su número. Sota, caballo y rey valen 10, 11 y 12 puntos. En Chinchón Rápido y Chinchón 48 Cartas, cada comodín suelto vale 10 puntos.
 
 - **Trío o cuarteto.** Tres o cuatro cartas del mismo índice, cada una de un palo distinto.
-- **Escalera.** Tres o más cartas consecutivas del mismo palo en el orden de la tabla. El 6, el 7 y la sota de copas forman escalera en Clásica y Rápida. En 48 cartas, el 7, el 8 y el 9 del mismo palo son consecutivos. El caballo, el rey y el as de copas dejan de ser consecutivos al pasar del rey al as.
-- **Comodín.** Sustituye una carta del grupo. Cada grupo debe contener al menos dos cartas de palo. Por ejemplo, en 48 cartas, un 7 de oros, un comodín y un 9 de oros pueden formar escalera.
+- **Escalera.** Tres o más cartas consecutivas del mismo palo en el orden de la tabla. El 6, el 7 y la sota de copas forman escalera en Chinchón Clásico y Chinchón Rápido. En Chinchón 48 Cartas, el 7, el 8 y el 9 del mismo palo son consecutivos. El caballo, el rey y el as de copas dejan de ser consecutivos al pasar del rey al as.
+- **Comodín.** Sustituye una carta del grupo. Cada grupo debe contener al menos dos cartas de palo. Por ejemplo, en Chinchón 48 Cartas, un 7 de oros, un comodín y un 9 de oros pueden formar escalera.
 - **Chinchón.** Una sola escalera de siete cartas sin comodines.
 - Cada carta cuenta en un solo grupo. Las combinaciones se calculan sobre la mano completa y son independientes del orden visual. Se mantienen privadas hasta el cierre.
 
 ## Reparto y turno
 
 1. El orden de asientos queda fijado al empezar la partida. En la primera ronda empieza el asiento inicial. En las siguientes empieza el siguiente asiento en juego, volviendo al primero después del último.
-2. En cada ronda se reúne y baraja la baraja de la modalidad. Se reparten siete cartas a cada jugador en juego, de una en una por vueltas desde quien empieza. Se descubre una carta para iniciar la pila de descarte. Las demás forman el mazo oculto.
+2. En cada ronda se juntan y mezclan todas las cartas del juego elegido. Se reparten siete cartas a cada jugador en juego, de una en una por vueltas desde quien empieza. Se descubre una carta para iniciar la pila de descarte. Las demás forman el mazo oculto.
 3. En su turno, el jugador roba la carta superior del mazo o la carta visible del descarte. Tiene temporalmente ocho cartas. Escoge una de ellas y la deja encima del descarte. Si tomó la carta visible debe descartar una diferente. Si robó del mazo puede descartar la recién robada.
 4. Al descartar puede **pasar el turno** al siguiente asiento o **cerrar la ronda** si cumple las condiciones. Puede cerrar desde su primer turno. Cumplir las condiciones permite seguir jugando si lo desea.
 
-En Clásica el mazo oculto empieza con 25, 18, 11 o 4 cartas para dos, tres, cuatro o cinco jugadores, respectivamente. Rápida añade dos cartas a esas cantidades y 48 cartas añade diez. Al comienzo de un turno con el mazo vacío se conserva el descarte superior, se mezclan las demás cartas del descarte y pasan a formar el mazo. La carta visible sigue disponible. El estado intermedio entre robo y descarte puede tener la pila de descarte vacía.
+En Chinchón Clásico el mazo oculto empieza con 25, 18, 11 o 4 cartas para dos, tres, cuatro o cinco jugadores, respectivamente. Chinchón Rápido añade dos cartas a esas cantidades y Chinchón 48 Cartas añade diez. Al comienzo de un turno con el mazo vacío se conserva el descarte superior, se mezclan las demás cartas del descarte y pasan a formar el mazo. La carta visible sigue disponible. El estado intermedio entre robo y descarte puede tener la pila de descarte vacía.
 
 ## Cierre y puntos
 
@@ -50,15 +50,15 @@ El cierre se declara **junto con el descarte**, sobre las siete cartas que queda
 | Siete cartas ligadas en dos grupos, o en una escalera con comodín | Resta 10 puntos de su total. El marcador puede ser negativo.                                           |
 | Seis cartas ligadas y una suelta de hasta 5                       | Suma el valor de esa carta. Si hay varias formas legales de cerrar, cuenta la de menor valor sobrante. |
 
-Al cerrar se muestran las manos. Cada rival distribuye sus propias cartas en combinaciones disjuntas de forma que la suma de las sueltas sea la menor posible. El juego hace esta cuenta automáticamente. Un rival que liga sus siete cartas suma cero. El premio y la victoria inmediata están reservados a quien declara el cierre. En esta variante los grupos permanecen separados por jugador, así que las cartas de un rival no se añaden a los grupos de otro.
+Al cerrar se muestran las manos. Cada rival distribuye sus propias cartas en combinaciones disjuntas de forma que la suma de las sueltas sea la menor posible. El juego hace esta cuenta automáticamente. Un rival que liga sus siete cartas suma cero. El premio y la victoria inmediata están reservados a quien declara el cierre. Los grupos permanecen separados por jugador, así que las cartas de un rival no se añaden a los grupos de otro.
 
 **Límite de una ronda.** Un robo seguido de su descarte cuenta como un turno completado. Si nadie ha cerrado al terminar el turno 80, se muestran las manos y cada jugador suma el mínimo valor de sus cartas sueltas. Nadie recibe bonificación. Un cierre voluntario válido en el turno 80 tiene prioridad. El límite se cuenta por ronda y cubre también la situación en que todos se pasan cartas del descarte sin consumir el mazo.
 
-**Final por puntos en Clásica y Rápida.** Después de anotar simultáneamente los puntos de la ronda, se comprueba el límite de la modalidad. Si alguien lo alcanza o supera, gana el total más bajo. Si hay varios mínimos, comparten la victoria.
+**Final por puntos en Chinchón Clásico y Chinchón Rápido.** Después de anotar simultáneamente los puntos de la ronda, se comprueba el límite del juego. Si alguien lo alcanza o supera, gana el total más bajo. Si hay varios mínimos, comparten la victoria.
 
-**Eliminación en 48 cartas.** Después de anotar el recuento, quienes alcancen o superen 100 puntos quedan fuera definitivamente. Pueden seguir viendo la partida. Los repartos y turnos continúan entre quienes siguen en juego hasta que quede una sola persona. Si todos los jugadores activos alcanzan el límite en la misma ronda, gana quien tenga el total más bajo. Si empatan, gana quien ocupe el primer asiento entre ellos en el orden inicial. El anfitrión abre la siguiente ronda aunque esté eliminado.
+**Eliminación en Chinchón 48 Cartas.** Después de anotar el recuento, quienes alcancen o superen 100 puntos quedan fuera definitivamente. Pueden seguir viendo la partida. Los repartos y turnos continúan entre quienes siguen en juego hasta que quede una sola persona. Si todos los jugadores activos alcanzan el límite en la misma ronda, gana quien tenga el total más bajo. Si empatan, gana quien ocupe el primer asiento entre ellos en el orden inicial. El anfitrión abre la siguiente ronda aunque esté eliminado.
 
-Al terminar, el anfitrión puede pulsar **Iniciar nuevo juego**. La nueva partida conserva la sala, los asientos y la modalidad, pone los totales a cero y vuelve a repartir a todos, incluidos quienes habían quedado eliminados.
+Al terminar, el anfitrión puede pulsar **Iniciar nuevo juego**. La nueva partida conserva la sala, los asientos y el juego elegido, pone los totales a cero y vuelve a repartir a todos, incluidos quienes habían quedado eliminados.
 
 ## Ejemplos para verificar una implementación
 

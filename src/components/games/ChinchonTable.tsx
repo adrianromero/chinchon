@@ -161,9 +161,9 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
         chinchonTransition,
     );
     const { view } = motion;
-    const variantLabel = () => {
+    const titleSuffix = () => {
         const variant = view()?.variant;
-        return variant ? variants[variant].label : undefined;
+        return variant ? variants[variant].titleSuffix : undefined;
     };
     const [selection, select] = createSignal<{
         revision: number;
@@ -485,9 +485,9 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
     return (
         <GameContainer
             game="chinchon"
-            logoLabel={variantLabel()}
+            logoSuffix={titleSuffix()}
             navigateBack={props.navigateBack}
-            title="Mesa de Chinchón"
+            title="Chinchón"
         >
             {table}
         </GameContainer>

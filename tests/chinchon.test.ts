@@ -287,7 +287,7 @@ describe("recuento y final", () => {
     });
 });
 
-describe("Rápida y 48 cartas", () => {
+describe("Chinchón Rápido y Chinchón 48 Cartas", () => {
     it.each([
         ["quick", 42],
         ["full", 50],
@@ -331,7 +331,7 @@ describe("Rápida y 48 cartas", () => {
         expect(end.winners).toEqual([]);
     });
 
-    it("termina Rápida a partir de 50 y gana el marcador menor", () => {
+    it("termina Chinchón Rápido a partir de 50 y gana el marcador menor", () => {
         const s = position(
             ["4O 5O 6O 7O 10O 11O J1", "3C 4C 5C 1B 2B 3B 1E"],
             "6C",

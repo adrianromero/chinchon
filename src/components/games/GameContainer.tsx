@@ -23,7 +23,7 @@ type GameContainerProps = {
     navigateBack: () => void;
     title: string;
     game?: GameId;
-    logoLabel?: string;
+    logoSuffix?: string;
     children: JSX.Element;
 };
 const GameContainer: Component<GameContainerProps> = props => {
@@ -62,7 +62,7 @@ const GameContainer: Component<GameContainerProps> = props => {
             <Toolbar
                 logo={props.game ? props.title : undefined}
                 game={props.game}
-                logoLabel={props.logoLabel}
+                logoSuffix={props.logoSuffix}
                 start={
                     props.game ? undefined : (
                         <h1 class="gamecont-title">{props.title}</h1>

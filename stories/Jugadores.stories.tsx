@@ -63,9 +63,9 @@ export const MiTurno: Story = {
             within(seat).getByRole("img", { name: "Tú" }),
         ).toBeVisible();
         const eliminatedSeat = canvas.getByText("Vera").closest("li")!;
-        await expect(
-            within(eliminatedSeat).getByRole("img", { name: "Fuera de juego" }),
-        ).toBeVisible();
+        await expect(eliminatedSeat).toHaveAccessibleDescription(
+            "Fuera de juego",
+        );
     },
 };
 
@@ -92,8 +92,7 @@ export const MiAsientoEliminado: Story = {
         await expect(
             within(seat).getByRole("img", { name: "Tú" }),
         ).toBeVisible();
-        await expect(
-            within(seat).getByRole("img", { name: "Fuera de juego" }),
-        ).toBeVisible();
+        await expect(seat).toHaveAccessibleDescription("Fuera de juego");
+        await expect(within(seat).getAllByRole("img")).toHaveLength(1);
     },
 };

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 
 import UserRound from "lucide-solid/icons/user-round";
-import X from "lucide-solid/icons/x";
 import { For, Show, type JSX } from "solid-js";
 import { avatarUrl, type Account } from "../gamenames/Account";
 import { avatarAnchor } from "./tableMotion";
@@ -28,6 +27,9 @@ export default function TableRoster(props: {
                                 "table-score-eliminated": eliminated(),
                             }}
                             aria-current={active() ? "step" : undefined}
+                            aria-description={
+                                eliminated() ? "Fuera de juego" : undefined
+                            }
                         >
                             <span class="table-player-avatar">
                                 <img
@@ -37,16 +39,9 @@ export default function TableRoster(props: {
                                     width="38"
                                     height="38"
                                 />
-                                <Show when={eliminated()}>
-                                    <X
-                                        class="table-player-badge table-player-badge-eliminated"
-                                        role="img"
-                                        aria-label="Fuera de juego"
-                                    />
-                                </Show>
                                 <Show when={id === props.self}>
                                     <UserRound
-                                        class="table-player-badge table-player-badge-self"
+                                        class="table-player-badge-self"
                                         role="img"
                                         aria-label="Tú"
                                     />

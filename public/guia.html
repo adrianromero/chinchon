@@ -41,25 +41,21 @@
             />
             <h1>Acerca de Chinchón</h1>
             <p>
-                Chinchón es una versión independiente del juego de cartas
-                tradicional para dos a cinco personas. Se juega desde el
-                navegador y puede instalarse como aplicación. El dispositivo del
-                anfitrión reparte las cartas y aplica las reglas. Un servidor
-                MQTT, también llamado broker, comunica los dispositivos.
+                En esta aplicación podéis jugar al Chinchón, al Cinquillo y a
+                Los Seises. Se juega desde el navegador y puede instalarse como
+                aplicación. El dispositivo del anfitrión reparte las cartas y
+                aplica las reglas. Un servidor MQTT, también llamado broker,
+                comunica los dispositivos.
             </p>
             <p>
-                <a href="#como-jugar">Ir a las reglas del juego</a> ·
+                <a href="#preparad-la-mesa">Preparad la mesa</a> ·
+                <a href="#como-jugar">Chinchón</a> ·
+                <a href="#cinquillo">Cinquillo</a> ·
+                <a href="#seises">Los Seises</a> ·
                 <a href="#privacidad">Privacidad</a>
             </p>
 
-            <h2 id="como-jugar">Cómo jugar</h2>
-            <p>
-                Jugáis de dos a cinco amigos. Cada persona tiene siete cartas y
-                busca formar grupos. Las cartas que quedan sueltas suman puntos
-                en contra. Gana quien consiga un chinchón o quien termine con
-                menos puntos.
-            </p>
-            <h3>Preparad la mesa</h3>
+            <h2 id="preparad-la-mesa">Preparad la mesa</h2>
             <ol>
                 <li>
                     Abrid el juego en cada móvil. Tocad el perfil para elegir un
@@ -104,8 +100,14 @@
                 height="1040"
                 alt="Sala con dos jugadores, Chinchón Clásico seleccionado y el botón Comenzar disponible."
             />
+
+            <h2 id="como-jugar">Cómo jugar al Chinchón</h2>
+            <p>
+                Jugáis de dos a cinco. Cada persona recibe siete cartas y busca
+                formar grupos. Las cartas que quedan sueltas suman puntos en
+                contra.
+            </p>
             <h3>Qué Chinchón elegir</h3>
-            <p>Los tres juegos admiten de dos a cinco jugadores.</p>
             <ul>
                 <li>
                     <strong>Chinchón Clásico.</strong> 40 cartas. Cuando alguien
@@ -205,8 +207,11 @@
                 incluso si ha quedado eliminado. Empieza el siguiente jugador
                 que siga en juego.
             </p>
+            <h3>Cómo termina la partida</h3>
             <p>
-                En Chinchón Clásico y Chinchón Rápido, un empate en el mínimo da
+                Un chinchón da la victoria inmediata en las tres variantes.
+                Si la partida termina por puntos en Chinchón Clásico o
+                Chinchón Rápido, un empate en el mínimo da
                 una victoria compartida. En Chinchón 48 Cartas, si todos los que
                 siguen jugando alcanzan 100 en la misma ronda, gana quien tenga
                 menos puntos. Si empatan, gana quien esté antes en el orden
@@ -218,36 +223,47 @@
                 desde la primera ronda, con cero puntos y el mismo juego,
                 sin salir de la sala.
             </p>
+
             <h2 id="cinquillo">Cómo jugar al Cinquillo</h2>
             <p>
-                En la sala, el anfitrión elige <strong>Cinquillo</strong> en
-                <strong>Juego</strong>. La partida necesita exactamente cuatro
-                personas. Se reparte una baraja española de 40 cartas, diez por
-                jugador.
+                Jugáis cuatro. Cada persona recibe diez cartas de una baraja
+                española de 40 cartas y busca quedarse sin cartas.
             </p>
+            <h3>Cuando te toque</h3>
             <ol>
-                <li>Empieza quien tiene el cinco de oros y debe colocarlo.</li>
+                <li>Si tienes el cinco de oros, abre la partida colocándolo.</li>
                 <li>
                     Toca una carta habilitada para abrir su palo con el cinco o
-                    ampliar la serie por uno de sus extremos. Después del siete
-                    viene la sota. El tapete muestra los extremos de cada palo.
+                    ampliar la serie por uno de los extremos que ves en el
+                    tapete. Después del siete viene la sota.
                 </li>
-                <li>Si no tienes ninguna carta válida, pulsa <strong>Pasar</strong>.</li>
                 <li>
-                    Gana quien se queda primero sin cartas. El anfitrión puede
-                    iniciar otro juego con las mismas personas.
+                    Si no tienes ninguna carta válida, pulsa
+                    <strong>Pasar</strong>.
                 </li>
             </ol>
+            <img
+                src="./images/mesa-cinquillo.webp"
+                width="1680"
+                height="1428"
+                alt="Mesa de Cinquillo con cuatro jugadores. En oros están el cinco y el seis. Desde la mano se puede colocar el cuatro de oros."
+            />
+            <h3>Cómo termina la partida</h3>
+            <p>
+                Gana quien se queda primero sin cartas. El anfitrión puede
+                pulsar <strong>Iniciar nuevo juego</strong> para volver a
+                jugar con las mismas personas.
+            </p>
 
             <h2 id="seises">Cómo jugar a Los Seises</h2>
             <p>
-                En la sala, el anfitrión elige <strong>Los Seises</strong> en
-                <strong>Juego</strong>. Con la baraja española de 40 cartas se
-                reparten diez a cada persona si juegan cuatro y ocho si juegan
-                cinco.
+                Jugáis cuatro o cinco. Se reparten las 40 cartas de la baraja
+                española. Cada persona recibe diez si jugáis cuatro y ocho si
+                jugáis cinco. El objetivo es quedarse sin cartas.
             </p>
+            <h3>Cuando te toque</h3>
             <ol>
-                <li>Empieza quien tiene el seis de oros y debe colocarlo.</li>
+                <li>Si tienes el seis de oros, abre la partida colocándolo.</li>
                 <li>
                     En el turno siguiente, hay que colocar el cinco o el siete
                     de oros si se tiene alguno. Si no, se puede abrir otro palo
@@ -255,15 +271,27 @@
                 </li>
                 <li>
                     En los turnos posteriores, toca una carta habilitada para
-                    abrir su palo con el seis o ampliar una serie por un
-                    extremo. Después del siete viene la sota.
+                    abrir su palo con el seis o ampliar la serie por uno de
+                    los extremos que ves en el tapete. Después del siete
+                    viene la sota.
                 </li>
-                <li>Si no tienes ninguna carta válida, pulsa <strong>Pasar</strong>.</li>
                 <li>
-                    Gana quien se queda primero sin cartas. El anfitrión puede
-                    iniciar otro juego con las mismas personas.
+                    Si no tienes ninguna carta válida, pulsa
+                    <strong>Pasar</strong>.
                 </li>
             </ol>
+            <img
+                src="./images/mesa-seises.webp"
+                width="1680"
+                height="1428"
+                alt="Primera respuesta en Los Seises con cinco jugadores. El seis de oros está en el tapete y el siete de oros está habilitado en la mano."
+            />
+            <h3>Cómo termina la partida</h3>
+            <p>
+                Gana quien se queda primero sin cartas. El anfitrión puede
+                pulsar <strong>Iniciar nuevo juego</strong> para volver a
+                jugar con las mismas personas.
+            </p>
 
             <h2>Instala Chinchón como aplicación</h2>
             <p>

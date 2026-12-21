@@ -46,10 +46,6 @@ main {
     text-decoration: underline;
     text-underline-offset: 0.25rem;
 }
-.guide-index a[href="#instalacion"] {
-    border-top: 1px solid #ded3cb;
-    margin-top: 0.5rem;
-}
 .guide-intro {
     text-align: center;
     margin: 1.5rem auto;

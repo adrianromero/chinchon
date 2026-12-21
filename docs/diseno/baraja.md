@@ -20,7 +20,7 @@ Las cartas se componen con motivos WebP transparentes generados con ImageGen a p
 
 ## Reverso
 
-El reverso recrea en SVG la trama, la greca y la roseta central de las cartas de Simeón Durá. El fondo es azul tinta y el dibujo es crema. La trama se dibuja de forma continua y se centra en ambos ejes para que las cuatro esquinas encajen igual.
+El reverso recrea en SVG la trama, la greca y la roseta central de las cartas de Simeón Durá. El fondo es azul tinta y el dibujo es crema. El marco interior corta los cuadrados de la trama por la mitad en los cuatro lados. El rombo central sigue las líneas de la trama. Las grecas horizontales y verticales guardan la misma distancia a los círculos de las esquinas. La cenefa exterior tiene 12 rombos con punto por lado corto y 19 por lado largo, contando los de las esquinas en ambos lados.
 
 ## Ases
 

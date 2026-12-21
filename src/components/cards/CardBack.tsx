@@ -5,13 +5,29 @@ import { For, createUniqueId } from "solid-js";
 
 const background = "#102b38";
 const ink = "#f5df9b";
+// Nine half-steps between the horizontal and vertical edges give identical cuts.
+const latticeStep = (2 * (56 - 30)) / 9;
+// Keep the outer edge fixed and end the opening at a row of intersections.
+const frameWidth = 31.6 - 5 * latticeStep;
+const frameInset = frameWidth / 2;
+const diamondRadius = 4 * latticeStep - 1.25;
 const lattice = Array.from({ length: 33 }, (_, index) => {
-    const x = -10 + (index - 16) * 6;
+    const x = -10 + (index - 16) * latticeStep;
     return `M${x} 17l120 120M${x} 137l120-120`;
 }).join("");
 
+// Share the corner diamonds between the two runs of the border.
+const borderColumns = Array.from(
+    { length: 12 },
+    (_, i) => 5.6 + (88.8 * i) / 11,
+);
+const borderRows = Array.from(
+    { length: 17 },
+    (_, i) => 5.6 + (142.8 * (i + 1)) / 18,
+);
+
 const horizontalOrnaments = [25, 35, 45, 55, 65, 75];
-const verticalOrnaments = [27, 37, 47, 57, 67, 77, 87, 97, 107, 117, 127];
+const verticalOrnaments = [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50];
 const petalAngles = [0, 90, 180, 270];
 
 export default function CardBack() {
@@ -23,22 +39,15 @@ export default function CardBack() {
     return (
         <g class="playing-card-back">
             <defs>
-                <pattern
-                    id={border}
-                    x="46"
-                    y="73"
-                    width="8"
-                    height="8"
-                    patternUnits="userSpaceOnUse"
-                >
+                <g id={border}>
                     <path
-                        d="M4 .6 7.4 4 4 7.4 .6 4Z"
+                        d="M0-3 3 0 0 3-3 0Z"
                         fill="none"
                         stroke={ink}
                         stroke-width=".6"
                     />
-                    <circle cx="4" cy="4" r=".75" fill={ink} />
-                </pattern>
+                    <circle r=".75" fill={ink} />
+                </g>
                 <clipPath id={latticeClip}>
                     <rect x="20" y="21" width="60" height="112" rx="1.5" />
                 </clipPath>
@@ -58,14 +67,22 @@ export default function CardBack() {
                 stroke={ink}
                 stroke-width="1.5"
             />
-            <rect
-                x="2"
-                y="2"
-                width="96"
-                height="150"
-                rx="5"
-                fill={`url(#${border})`}
-            />
+            <For each={borderColumns}>
+                {x => (
+                    <>
+                        <use href={`#${border}`} x={x} y="5.6" />
+                        <use href={`#${border}`} x={x} y="148.4" />
+                    </>
+                )}
+            </For>
+            <For each={borderRows}>
+                {y => (
+                    <>
+                        <use href={`#${border}`} x="5.6" y={y} />
+                        <use href={`#${border}`} x="94.4" y={y} />
+                    </>
+                )}
+            </For>
             <rect
                 x="10"
                 y="10"
@@ -86,12 +103,12 @@ export default function CardBack() {
                     stroke-width=".6"
                 />
                 <rect
-                    x="19"
-                    y="20"
-                    width="62"
-                    height="114"
-                    rx="2"
-                    stroke-width="1.2"
+                    x={18.4 + frameInset}
+                    y={19.4 + frameInset}
+                    width={63.2 - frameWidth}
+                    height={115.2 - frameWidth}
+                    rx={2.6 - frameInset}
+                    stroke-width={frameWidth}
                 />
                 <path
                     d={lattice}
@@ -107,20 +124,23 @@ export default function CardBack() {
                             </>
                         )}
                     </For>
-                    <For each={verticalOrnaments}>
-                        {y => (
-                            <>
-                                <use
-                                    href={`#${ornament}`}
-                                    transform={`translate(15.5 ${y}) rotate(90)`}
-                                />
-                                <use
-                                    href={`#${ornament}`}
-                                    transform={`translate(84.5 ${y}) rotate(90)`}
-                                />
-                            </>
-                        )}
-                    </For>
+                    {/* Both runs end 4.5 units from the corner circle centres. */}
+                    <g transform={`translate(0 77) scale(1 ${56.5 / 55})`}>
+                        <For each={verticalOrnaments}>
+                            {y => (
+                                <>
+                                    <use
+                                        href={`#${ornament}`}
+                                        transform={`translate(15.5 ${y}) rotate(90)`}
+                                    />
+                                    <use
+                                        href={`#${ornament}`}
+                                        transform={`translate(84.5 ${y}) rotate(90)`}
+                                    />
+                                </>
+                            )}
+                        </For>
+                    </g>
                     <circle cx="15.5" cy="16" r="1.4" />
                     <circle cx="84.5" cy="16" r="1.4" />
                     <circle cx="15.5" cy="138" r="1.4" />
@@ -129,10 +149,10 @@ export default function CardBack() {
             </g>
             <g transform="translate(50 77)">
                 <path
-                    d="M0-22 22 0 0 22-22 0Z"
+                    d={`M0 ${-diamondRadius} L${diamondRadius} 0 0 ${diamondRadius} ${-diamondRadius} 0Z`}
                     fill={background}
                     stroke={ink}
-                    stroke-width="1.4"
+                    stroke-width="2.5"
                 />
                 <path
                     d="M0-18 18 0 0 18-18 0Z"

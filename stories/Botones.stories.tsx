@@ -71,7 +71,7 @@ export const Enlace: Story = {
         <ButtonLink
             variant="icon"
             href={import.meta.env.BASE_URL + "guia.html"}
-            aria-label="Acerca de Chinchón"
+            aria-label="Guía de Chinchón y más"
         >
             <CircleQuestionMark aria-hidden="true" />
         </ButtonLink>

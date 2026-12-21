@@ -2,13 +2,13 @@
 
 [Índice de documentación](README.md)
 
-La [licencia MIT](../LICENSE) se aplica al código, la documentación y las aportaciones gráficas propias de Chinchón en la medida en que sus responsables puedan licenciarlas. Cada componente de terceros conserva sus condiciones. Los créditos identifican las fuentes y herramientas utilizadas.
+La [licencia MIT](../LICENSE) se aplica al código, la documentación y las aportaciones gráficas propias de Chinchón y más en la medida en que sus responsables puedan licenciarlas. Cada componente de terceros conserva sus condiciones. Los créditos identifican las fuentes y herramientas utilizadas.
 
 ## Baraja histórica
 
 **Imágenes procedentes de los fondos de la Biblioteca Nacional de España.** *Simeón Durá*, baraja española de 48 naipes, de autoría catalogada como anónima e impresa en Valencia por Simeón Durá entre 1900 y 1930, según BNE Digital. Signatura **EPH/1268/1–EPH/1268/48**, identificador **0161112764**. [Procedencia de la baraja](biblioteca-nacional/README.md) · [Ejemplar en BNE Digital](https://bnedigital.bne.es/bd/card?id=11d2f021-1efe-426e-9628-bbeeb2b43935) · [Normas de reutilización de la BNE, apartado 3.1](https://www.bne.es/sites/default/files/repositorio-archivos/procedimiento_normas_reproduccion_0.pdf#page=3).
 
-El registro de la BNE indica que la obra histórica está en dominio público y que las imágenes se ofrecen bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) o equivalente, con atribución a la Biblioteca Nacional de España. El juego incluye reinterpretaciones de los ases, las figuras y los motivos numerados, un reverso redibujado en SVG y un icono derivado del as de oros. Se adaptaron la composición, el color y los personajes, y se omitieron las inscripciones de los naipes. Chinchón es un proyecto independiente.
+El registro de la BNE indica que la obra histórica está en dominio público y que las imágenes se ofrecen bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) o equivalente, con atribución a la Biblioteca Nacional de España. El juego incluye reinterpretaciones de los ases, las figuras y los motivos numerados, un reverso redibujado en SVG y un icono derivado del as de oros. Se adaptaron la composición, el color y los personajes, y se omitieron las inscripciones de los naipes. Chinchón y más es un proyecto independiente.
 
 ## Tipografías e iconos
 

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { Show, type JSX } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import AppBrand from "./AppBrand";
 import type { GameId } from "./games/gameCatalog";
 import "./Toolbar.css";
 
@@ -26,25 +26,26 @@ export default function Toolbar(props: {
         <header class="chinchon-toolbar">
             <div class="chinchon-toolbar-start">
                 <Show when={props.logo} fallback={props.start} keyed>
-                    {logo => (
-                        <Dynamic
-                            component={logo === true ? "div" : "h1"}
-                            class="chinchon-toolbar-brand"
-                        >
-                            <img
-                                src={`${import.meta.env.BASE_URL}images/logos/${brand().file}`}
-                                alt={logo === true ? "Chinchón" : logo}
-                                width={brand().width}
-                                height="342"
-                                draggable={false}
-                            />
-                            <Show when={props.logoSuffix}>
-                                <span class="chinchon-toolbar-suffix">
-                                    {props.logoSuffix}
-                                </span>
-                            </Show>
-                        </Dynamic>
-                    )}
+                    {logo =>
+                        logo === true ? (
+                            <AppBrand compact />
+                        ) : (
+                            <h1 class="chinchon-toolbar-brand">
+                                <img
+                                    src={`${import.meta.env.BASE_URL}images/logos/${brand().file}`}
+                                    alt={logo}
+                                    width={brand().width}
+                                    height="342"
+                                    draggable={false}
+                                />
+                                <Show when={props.logoSuffix}>
+                                    <span class="chinchon-toolbar-suffix">
+                                        {props.logoSuffix}
+                                    </span>
+                                </Show>
+                            </h1>
+                        )
+                    }
                 </Show>
             </div>
             <div class="chinchon-toolbar-actions">{props.children}</div>

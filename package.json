@@ -1,7 +1,7 @@
 {
     "name": "chinchon",
     "version": "0.0.0",
-    "description": "Juego multijugador de Chinchón con MQTT",
+    "description": "Chinchón y más — Chinchón, Cinquillo y Los Seises con MQTT",
     "type": "module",
     "packageManager": "npm@11.21.2",
     "engines": {

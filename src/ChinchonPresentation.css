@@ -45,11 +45,6 @@
     margin: -4% auto 0;
     animation: chinchongame-title-rubber-band 3.4s ease-in-out infinite;
 }
-.chinchongame-title img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
 
 @keyframes chinchongame-title-rubber-band {
     from,

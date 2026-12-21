@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -15 358 146" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <title>y más</title>
+    <defs>
+        <path id="firma" d="M18 34C9 102 59 81 65 34L58 88Q53 118 18 105 M109 35L103 81M107 53C122 23 150 23 147 51L144 81M147 52C161 23 191 24 187 53L184 81 M255 56C259 24 210 25 208 59C206 93 247 88 255 56M258 34L254 81 M324 39C306 25 272 39 288 53C298 61 326 56 319 72Q309 91 281 78 M227 14L246 3"/>
+    </defs>
+    <use href="#firma" stroke="white" stroke-width="32"/>
+    <use href="#firma" stroke="#152842" stroke-width="18"/>
+</svg>

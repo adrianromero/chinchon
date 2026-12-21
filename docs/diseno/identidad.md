@@ -1,6 +1,8 @@
-# Recursos de identidad de Chinchón
+# Recursos de identidad de Chinchón y más
 
 [Índice de documentación](../README.md#índice-de-documentación) · [Originales de diseño](README.md) · [Baraja](baraja.md)
+
+El nombre largo es **Chinchón y más**. El nombre corto de instalación y la etiqueta del icono de iOS son **Chinchón**. La portada, el perfil, la conexión MQTT, la sala y la guía superponen la [firma de rotulador redondo](../../public/images/logos/y-mas.svg) al rótulo original. La [composición compartida](../../public/marca.css) reserva espacio debajo del rótulo y aumenta la firma en las barras. Solo la imagen base lleva el nombre accesible completo.
 
 El título de portada se ilustró a partir del rótulo de la versión anterior. El original de los iconos actuales reutiliza la adaptación del as de oros. [Procedencia de la baraja histórica](../biblioteca-nacional/README.md).
 

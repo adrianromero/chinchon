@@ -1,0 +1,134 @@
+/* Copyright (c) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+body {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 45rem);
+    justify-content: center;
+    align-items: start;
+}
+main {
+    width: 100%;
+    margin: 0;
+    padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+.guide-index {
+    position: sticky;
+    top: 0;
+    padding: 1.5rem 0.75rem;
+    background: #fffdfa;
+    max-height: 100dvh;
+    overflow: auto;
+    font-size: 1rem;
+    z-index: 1;
+}
+.guide-index strong {
+    display: block;
+    font:
+        700 1.35rem Grandstander,
+        system-ui;
+    padding: 0.75rem;
+    color: #573256;
+}
+.guide-index button {
+    display: none;
+}
+.guide-index a {
+    display: block;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.55rem;
+    text-decoration: none;
+    font-weight: 600;
+}
+.guide-index a[aria-current],
+.guide-index a:hover,
+.games a:hover {
+    background: #ebdfeb;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+.guide-index a[href="#instalacion"] {
+    border-top: 1px solid #ded3cb;
+    margin-top: 0.5rem;
+}
+.guide-intro {
+    text-align: center;
+    margin: 1.5rem auto;
+}
+.guide-intro .chinchon-brand {
+    width: min(80%, 16rem);
+    margin: auto;
+}
+.guide-intro h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 1.25rem 0 0;
+}
+.guide-intro p {
+    max-width: 29rem;
+    margin: 0.75rem auto 1.5rem;
+}
+.games {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.25rem, 1vw, 0.75rem);
+}
+.games a {
+    padding: 1rem 0.125rem;
+    font:
+        700 clamp(0.875rem, 3.8vw, 1.25rem) Grandstander,
+        system-ui;
+    background: #fffdfa;
+    border: 1px solid #ded3cb;
+    border-radius: 0.65rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.games small {
+    display: block;
+    margin-top: 0.4rem;
+    font: 400 clamp(0.75rem, 3vw, 0.9rem) system-ui;
+}
+h2 {
+    border-top: 1px solid #ded3cb;
+    padding-top: 1.5rem;
+}
+@media (max-width: 52rem) {
+    body {
+        display: block;
+    }
+    main {
+        margin: auto;
+        padding-top: 1rem;
+    }
+    .guide-index {
+        position: static;
+        padding: 0;
+    }
+    .guide-index strong {
+        display: none;
+    }
+    .guide-index:has(button[aria-expanded]) {
+        position: sticky;
+    }
+    .guide-index button[aria-expanded] {
+        display: block;
+        width: 100%;
+        background: #573256;
+        color: white;
+        border: none;
+        text-align: left;
+        padding: 0.75rem 1rem;
+        font: 600 1rem/1.5 system-ui;
+        cursor: pointer;
+    }
+    .guide-index button[aria-expanded="false"] + div {
+        display: none;
+    }
+    html {
+        scroll-padding-top: 3.5rem;
+    }
+}
+@media (max-width: 19rem) {
+    .games {
+        grid-template-columns: 1fr;
+    }
+}

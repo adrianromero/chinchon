@@ -36,7 +36,7 @@ export const ConPerfil: Story = {
                 </Button>
                 <ButtonLink
                     variant="icon"
-                    aria-label="Acerca de Chinchón"
+                    aria-label="Guía de Chinchón y más"
                     href={import.meta.env.BASE_URL + "guia.html"}
                 >
                     <CircleQuestionMark aria-hidden="true" />
@@ -47,6 +47,7 @@ export const ConPerfil: Story = {
 };
 export const Confirmacion: Story = {
     args: {
+        logo: true,
         children: (
             <>
                 <Button variant="secondary" onClick={fn()}>

@@ -1,0 +1,38 @@
+/* Copyright (c) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.chinchon-brand {
+    display: block;
+    position: relative;
+    /* Reserva el espacio que sobresale por debajo del rótulo original. */
+    aspect-ratio: 1172 / 438;
+}
+
+.chinchon-brand > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+}
+
+.chinchon-brand > .chinchon-signature {
+    position: absolute;
+    right: -1%;
+    bottom: 0;
+    width: 51.3%;
+    height: 44.6%;
+    transform: rotate(-2deg);
+    filter: drop-shadow(0 1px 0.6px #19133255);
+}
+
+.chinchon-brand-compact {
+    max-width: 128px;
+    aspect-ratio: 1172 / 462;
+}
+
+.chinchon-brand-compact > .chinchon-signature {
+    width: 56.5%;
+    height: 50%;
+    transform: rotate(-1deg);
+    filter: none;
+}

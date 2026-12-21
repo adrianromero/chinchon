@@ -1,4 +1,4 @@
-# Storybook de Chinchón
+# Storybook de Chinchón y más
 
 Ejecuta `npm run storybook` y abre [el catálogo local](http://localhost:6006/). Las historias usan los componentes del juego, el mismo CSS y datos de ejemplo. Puedes cambiar el tamaño de la ventana para revisar los tramos de ancho. Las pantallas de sala y mesa se pueden probar sin un broker MQTT.
 

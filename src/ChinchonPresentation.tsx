@@ -22,8 +22,8 @@ import { mqttSettings, validBroker } from "./Config";
 import { useI18N } from "./Localization";
 import PlayingCard from "./components/cards/PlayingCard";
 import { normalizeRoomCode } from "./commons/roomCode";
+import AppBrand from "./components/AppBrand";
 
-const chinchonTitle = `${import.meta.env.BASE_URL}images/logos/chinchon-title.webp`;
 // Paint the cards back to front so the ace sits on top of the fan.
 const coinRun = [7, 6, 5, 4, 3, 2, 1] as const;
 
@@ -68,8 +68,8 @@ export function HomeScreen(props: HomeScreenProps) {
                 <ButtonLink
                     variant="icon"
                     href={import.meta.env.BASE_URL + "guia.html"}
-                    aria-label="Acerca de Chinchón"
-                    title="Acerca de Chinchón"
+                    aria-label="Guía de Chinchón y más"
+                    title="Guía de Chinchón y más"
                 >
                     <CircleQuestionMark aria-hidden="true" />
                 </ButtonLink>
@@ -94,13 +94,7 @@ export function HomeScreen(props: HomeScreenProps) {
                         </For>
                     </div>
                     <h1 class="chinchongame-title">
-                        <img
-                            src={chinchonTitle}
-                            alt="Chinchón"
-                            width="1172"
-                            height="342"
-                            draggable={false}
-                        />
+                        <AppBrand />
                     </h1>
                 </div>
                 <div class="chinchongame-controls">

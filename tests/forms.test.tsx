@@ -72,8 +72,14 @@ it("edita MQTT desde la portada y aplica los cambios solo al aceptar", () => {
     try {
         expect(brokerInput()).toBeNull();
         expect(
+            root.querySelector('h1 img[alt="Chinchón y más"]'),
+        ).not.toBeNull();
+        expect(root.querySelector('h1 img[alt=""]')?.getAttribute("src")).toBe(
+            import.meta.env.BASE_URL + "images/logos/y-mas.svg",
+        );
+        expect(
             root
-                .querySelector('a[aria-label="Acerca de Chinchón"]')
+                .querySelector('a[aria-label="Guía de Chinchón y más"]')
                 ?.getAttribute("href"),
         ).toBe(import.meta.env.BASE_URL + "guia.html");
         expect(initial.broker).toBe("");
@@ -82,6 +88,9 @@ it("edita MQTT desde la portada y aplica los cambios solo al aceptar", () => {
         expect(button("Unirme a un juego").disabled).toBe(true);
         button("Configurar conexión MQTT").click();
         expect(root.querySelector("h1")?.textContent).toBe("Conexión MQTT");
+        expect(
+            root.querySelector('header img[alt="Chinchón y más"]'),
+        ).not.toBeNull();
         expect(brokerInput().value).toBe(initial.broker);
         type(brokerInput(), "mqtt://example.test:1883");
         expect(brokerInput().getAttribute("aria-invalid")).toBe("true");

@@ -22,9 +22,9 @@ export default defineConfig({
                 maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
             },
             manifest: {
-                name: "Chinchón",
+                name: "Chinchón y más",
                 short_name: "Chinchón",
-                description: "El juego de cartas Chinchón",
+                description: "Chinchón, Cinquillo y Los Seises con baraja española",
                 lang: "es",
                 theme_color: "#ffffff",
                 background_color: "#ffffff",

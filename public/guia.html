@@ -4,9 +4,12 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#573256" />
-        <title>Acerca de Chinchón</title>
+        <title>Guía de Chinchón y más</title>
         <link rel="stylesheet" href="./informacion.css" />
         <link rel="stylesheet" href="./creditos.css" />
+        <link rel="stylesheet" href="./marca.css" />
+        <link rel="stylesheet" href="./guia.css" />
+        <script defer src="./guia.js"></script>
         <style>
             .mqtt-notice {
                 background: #fff3d4;
@@ -30,30 +33,53 @@
         </style>
     </head>
     <body>
-        <main>
-            <nav><a href="./">← Volver al juego</a></nav>
-            <img
-                class="titulo"
-                src="./images/logos/chinchon-title.webp"
-                width="1172"
-                height="342"
-                alt=""
-            />
-            <h1>Acerca de Chinchón</h1>
-            <p>
-                En esta aplicación podéis jugar al Chinchón, al Cinquillo y a
-                Los Seises. Se juega desde el navegador y puede instalarse como
-                aplicación. El dispositivo del anfitrión reparte las cartas y
-                aplica las reglas. Un servidor MQTT, también llamado broker,
-                comunica los dispositivos.
-            </p>
-            <p>
-                <a href="#preparad-la-mesa">Preparad la mesa</a> ·
-                <a href="#como-jugar">Chinchón</a> ·
-                <a href="#cinquillo">Cinquillo</a> ·
-                <a href="#seises">Los Seises</a> ·
+        <nav class="guide-index" aria-label="Índice de la guía">
+            <strong>En esta guía</strong>
+            <button type="button" aria-controls="secciones">Índice</button>
+            <div id="secciones">
+                <a href="#inicio">Inicio</a>
+                <a href="#preparad-la-mesa">Preparad la mesa</a>
+                <a href="#como-jugar">Chinchón</a>
+                <a href="#cinquillo">Cinquillo</a>
+                <a href="#seises">Los Seises</a>
+                <a href="#instalacion">Instalación</a>
+                <a href="#sin-conexion">Sin conexión</a>
+                <a href="#elegir-broker">Conexión MQTT</a>
                 <a href="#privacidad">Privacidad</a>
-            </p>
+                <a href="#creditos">Créditos</a>
+            </div>
+        </nav>
+        <main id="inicio">
+            <a href="./">← Volver a Chinchón y más</a>
+            <header class="guide-intro">
+                <div class="chinchon-brand">
+                    <img
+                        src="./images/logos/chinchon-title.webp"
+                        width="1172"
+                        height="342"
+                        alt="Chinchón y más"
+                    />
+                    <img
+                        class="chinchon-signature"
+                        src="./images/logos/y-mas.svg"
+                        alt=""
+                    />
+                </div>
+                <h1>Guía de juego</h1>
+                <p>
+                    Chinchón y más reúne tres juegos de cartas de la baraja
+                    española. Elige uno para ver cómo se juega.
+                </p>
+                <nav class="games" aria-label="Reglas por juego">
+                    <a href="#como-jugar"
+                        >Chinchón<small>2 a 5 jugadores</small></a
+                    >
+                    <a href="#cinquillo">Cinquillo<small>4 jugadores</small></a>
+                    <a href="#seises"
+                        >Los Seises<small>4 o 5 jugadores</small></a
+                    >
+                </nav>
+            </header>
 
             <h2 id="preparad-la-mesa">Preparad la mesa</h2>
             <ol>
@@ -97,7 +123,7 @@
             <img
                 src="./images/sala.png"
                 width="1520"
-                height="1040"
+                height="1100"
                 alt="Sala con dos jugadores, Chinchón Clásico seleccionado y el botón Comenzar disponible."
             />
 
@@ -209,19 +235,19 @@
             </p>
             <h3>Cómo termina la partida</h3>
             <p>
-                Un chinchón da la victoria inmediata en las tres variantes.
-                Si la partida termina por puntos en Chinchón Clásico o
-                Chinchón Rápido, un empate en el mínimo da
-                una victoria compartida. En Chinchón 48 Cartas, si todos los que
-                siguen jugando alcanzan 100 en la misma ronda, gana quien tenga
-                menos puntos. Si empatan, gana quien esté antes en el orden
-                inicial de la mesa. Los totales pueden ser negativos.
+                Un chinchón da la victoria inmediata en las tres variantes. Si
+                la partida termina por puntos en Chinchón Clásico o Chinchón
+                Rápido, un empate en el mínimo da una victoria compartida. En
+                Chinchón 48 Cartas, si todos los que siguen jugando alcanzan 100
+                en la misma ronda, gana quien tenga menos puntos. Si empatan,
+                gana quien esté antes en el orden inicial de la mesa. Los
+                totales pueden ser negativos.
             </p>
             <p>
                 En el recuento final, el anfitrión puede pulsar
                 <strong>Iniciar nuevo juego</strong>. Todos vuelven a jugar
-                desde la primera ronda, con cero puntos y el mismo juego,
-                sin salir de la sala.
+                desde la primera ronda, con cero puntos y el mismo juego, sin
+                salir de la sala.
             </p>
 
             <h2 id="cinquillo">Cómo jugar al Cinquillo</h2>
@@ -231,7 +257,9 @@
             </p>
             <h3>Cuando te toque</h3>
             <ol>
-                <li>Si tienes el cinco de oros, abre la partida colocándolo.</li>
+                <li>
+                    Si tienes el cinco de oros, abre la partida colocándolo.
+                </li>
                 <li>
                     Toca una carta habilitada para abrir su palo con el cinco o
                     ampliar la serie por uno de los extremos que ves en el
@@ -251,8 +279,8 @@
             <h3>Cómo termina la partida</h3>
             <p>
                 Gana quien se queda primero sin cartas. El anfitrión puede
-                pulsar <strong>Iniciar nuevo juego</strong> para volver a
-                jugar con las mismas personas.
+                pulsar <strong>Iniciar nuevo juego</strong> para volver a jugar
+                con las mismas personas.
             </p>
 
             <h2 id="seises">Cómo jugar a Los Seises</h2>
@@ -271,9 +299,9 @@
                 </li>
                 <li>
                     En los turnos posteriores, toca una carta habilitada para
-                    abrir su palo con el seis o ampliar la serie por uno de
-                    los extremos que ves en el tapete. Después del siete
-                    viene la sota.
+                    abrir su palo con el seis o ampliar la serie por uno de los
+                    extremos que ves en el tapete. Después del siete viene la
+                    sota.
                 </li>
                 <li>
                     Si no tienes ninguna carta válida, pulsa
@@ -289,13 +317,14 @@
             <h3>Cómo termina la partida</h3>
             <p>
                 Gana quien se queda primero sin cartas. El anfitrión puede
-                pulsar <strong>Iniciar nuevo juego</strong> para volver a
-                jugar con las mismas personas.
+                pulsar <strong>Iniciar nuevo juego</strong> para volver a jugar
+                con las mismas personas.
             </p>
 
-            <h2>Instala Chinchón como aplicación</h2>
+            <h2 id="instalacion">Instala Chinchón y más como aplicación</h2>
             <p>
-                Abre la portada de Chinchón en el navegador de tu dispositivo.
+                Abre la portada de Chinchón y más en el navegador de tu
+                dispositivo.
             </p>
             <ul>
                 <li>
@@ -330,9 +359,9 @@
                 </li>
             </ul>
 
-            <h2>Qué funciona sin conexión</h2>
+            <h2 id="sin-conexion">Qué funciona sin conexión</h2>
             <p>
-                Abre Chinchón al menos una vez con conexión desde el icono
+                Abre Chinchón y más al menos una vez con conexión desde el icono
                 instalado para que la aplicación guarde sus archivos. Una vez
                 guardados, puedes volver a abrir la portada y consultar esta
                 guía sin conexión a internet.
@@ -412,8 +441,8 @@
                 >.
             </p>
 
-            <a href="./">Volver a Chinchón</a>
-            <footer class="chinchon-credits">
+            <a href="./">Volver a Chinchón y más</a>
+            <footer id="creditos" class="chinchon-credits">
                 <span>Copyright © 2025–2026 Adrián Romero</span>
                 <div class="chinchon-credits-links">
                     <a

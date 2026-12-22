@@ -7,8 +7,7 @@ SPDX-License-Identifier: MIT
 import TextField from "./components/TextField";
 import Button, { ButtonLink } from "./components/Button";
 import CircleQuestionMark from "lucide-solid/icons/circle-question-mark";
-import Settings from "lucide-solid/icons/settings";
-import { For, Show, type Component } from "solid-js";
+import { For, type Component } from "solid-js";
 import {
     useAccountContext,
     type Account,
@@ -56,15 +55,6 @@ export function HomeScreen(props: HomeScreenProps) {
                     </Button>
                 }
             >
-                <Button
-                    variant="icon"
-                    type="button"
-                    aria-label="Conexión MQTT"
-                    title="Conexión MQTT"
-                    onClick={() => props.navigate("mqtt")}
-                >
-                    <Settings aria-hidden="true" />
-                </Button>
                 <ButtonLink
                     variant="icon"
                     href={import.meta.env.BASE_URL + "guia.html"}
@@ -113,14 +103,12 @@ export function HomeScreen(props: HomeScreenProps) {
                         }}
                     />
                     <div class="chinchongame-gamebuttons">
-                        <Show when={!props.brokerAvailable}>
-                            <Button
-                                variant="secondary"
-                                onClick={() => props.navigate("mqtt")}
-                            >
-                                Configurar conexión MQTT
-                            </Button>
-                        </Show>
+                        <Button
+                            variant="secondary"
+                            onClick={() => props.navigate("mqtt")}
+                        >
+                            Configurar conexión MQTT
+                        </Button>
                         <Button
                             variant="prominent"
                             onClick={() => {

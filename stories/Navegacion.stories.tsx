@@ -70,11 +70,10 @@ export const PortadaPerfilYOpciones: StoryObj<typeof meta> = {
             await userEvent.click(button);
             await button.ownerDocument.activeViewTransition?.finished;
         };
-        const homeTop = toolbarTop(
-            canvas.getByRole("button", { name: "Conexión MQTT" }),
-        );
+        const profile = canvas.getByRole("button", { name: "Lola" });
+        const homeTop = toolbarTop(profile);
 
-        await navigate(canvas.getByRole("button", { name: "Lola" }));
+        await navigate(profile);
         await expect(
             await canvas.findByRole("textbox", { name: "Alias" }),
         ).toBeVisible();
@@ -83,7 +82,9 @@ export const PortadaPerfilYOpciones: StoryObj<typeof meta> = {
         await navigate(profileBack);
 
         await navigate(
-            await canvas.findByRole("button", { name: "Conexión MQTT" }),
+            await canvas.findByRole("button", {
+                name: "Configurar conexión MQTT",
+            }),
         );
         await expect(
             await canvas.findByRole("textbox", {

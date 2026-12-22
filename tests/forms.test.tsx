@@ -83,6 +83,7 @@ it("edita MQTT desde la portada y aplica los cambios solo al aceptar", () => {
                 ?.getAttribute("href"),
         ).toBe(import.meta.env.BASE_URL + "guia.html");
         expect(initial.broker).toBe("");
+        expect(button("Conexión MQTT")).toBeUndefined();
         type(root.querySelector<HTMLInputElement>("#gameinput")!, "LUNAROJA");
         expect(button("Crear un juego nuevo").disabled).toBe(true);
         expect(button("Unirme a un juego").disabled).toBe(true);
@@ -105,7 +106,7 @@ it("edita MQTT desde la portada y aplica los cambios solo al aceptar", () => {
         expect(localStorage.getItem(key)).toBe(savedUrl);
 
         button("Cancelar").click();
-        button("Conexión MQTT").click();
+        button("Configurar conexión MQTT").click();
         expect(brokerInput().value).toBe(initial.broker);
         expect(userInput().value).toBe(initial.username);
         expect(passwordInput().value).toBe(initial.password);
@@ -115,7 +116,6 @@ it("edita MQTT desde la portada y aplica los cambios solo al aceptar", () => {
         button("Aceptar").click();
 
         expect(brokerInput()).toBeNull();
-        expect(button("Configurar conexión MQTT")).toBeUndefined();
         expect(button("Crear un juego nuevo").disabled).toBe(false);
         expect(button("Unirme a un juego").disabled).toBe(false);
         expect(mqttSettings.broker()).toBe("wss://example.test:8443/mqtt");
@@ -123,6 +123,9 @@ it("edita MQTT desde la portada y aplica los cambios solo al aceptar", () => {
         expect(mqttSettings.password()).toBe("clave-de-prueba");
         expect(localStorage.getItem(key)).toBe("wss://example.test:8443/mqtt");
         expect(JSON.stringify(localStorage)).not.toContain("clave-de-prueba");
+
+        button("Configurar conexión MQTT").click();
+        expect(brokerInput().value).toBe("wss://example.test:8443/mqtt");
     } finally {
         mqttSettings.setBroker(initial.broker);
         mqttSettings.setUsername(initial.username);

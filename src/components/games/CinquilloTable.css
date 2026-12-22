@@ -1,5 +1,20 @@
-.cinquillo-table .table-result-heading + .table-felt {
+.cinquillo-table .table-result-heading + .table-felt,
+.series-result-hands + .table-felt,
+.series-result-hands {
     margin-block-start: 12px;
+}
+
+.series-result-hands h3 {
+    font-size: 1.05rem;
+    margin-block-end: 8px;
+}
+
+.series-result-hands h4 {
+    margin-block-end: 8px;
+}
+
+.series-result-hands .table-result-cards {
+    flex-wrap: wrap;
 }
 
 .cinquillo-series {

@@ -5,6 +5,7 @@ import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import type { StoryObj } from "storybook-solidjs-vite";
 import { expect, waitFor, within } from "storybook/test";
 import Button from "../src/components/Button";
+import { cardName } from "../src/components/cards/PlayingCard";
 import { suitedDeck, suits } from "../src/components/cards/spanishDeck";
 import SeriesTable from "../src/components/games/SeriesTable";
 import { cinquillo, seises } from "../src/components/games/cinquillo/engine";
@@ -411,10 +412,14 @@ export const scenes = {
                 canvas.getAllByRole("button", { name: handCard }),
             ).toHaveLength(1);
             await userEvent.click(playableCard(canvas));
-            if (prefersMotion(canvasElement))
+            if (prefersMotion(canvasElement)) {
                 await expect(
                     canvas.queryByRole("heading", { name: victory }),
                 ).toBeNull();
+                await expect(
+                    canvas.queryByRole("region", { name: "Cartas restantes" }),
+                ).toBeNull();
+            }
             await waitFor(() =>
                 expect(
                     canvas.getByRole("heading", { name: victory }),
@@ -467,6 +472,22 @@ export const scenes = {
                     canvas.getByRole("heading", { name: victory }),
                 ).toBeVisible(),
             );
+            const result = within(
+                canvas.getByRole("region", { name: "Cartas restantes" }),
+            );
+            await expect(
+                result.getAllByRole("heading", { level: 4 }),
+            ).toHaveLength(args.playerCount);
+            await expect(result.getByText("Sin cartas")).toBeVisible();
+            const { match } = example(args.kind, args.playerCount, "finished");
+            const expectedCards = match.seats.flatMap(seat => seat.hand);
+            await expect(
+                result
+                    .getAllByRole("img")
+                    .map(card => card.getAttribute("aria-label")),
+            ).toEqual(
+                expectedCards.map(card => cardName(card.suit, card.rank)),
+            );
             await userEvent.click(
                 canvas.getByRole("button", { name: "Iniciar nuevo juego" }),
             );
@@ -477,6 +498,9 @@ export const scenes = {
             await expect(
                 canvas.getAllByRole("button", { name: handCard }),
             ).toHaveLength(40 / args.playerCount);
+            await expect(
+                canvas.queryByRole("region", { name: "Cartas restantes" }),
+            ).toBeNull();
             await expect(
                 canvasElement.querySelector(".table-hand-dealing"),
             ).toBeInTheDocument();

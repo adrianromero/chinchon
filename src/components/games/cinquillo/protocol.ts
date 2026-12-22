@@ -89,6 +89,7 @@ export function parseSeriesView(value: unknown): View | null {
         current,
         winner,
         firstReply,
+        remainingHands,
     } = value;
     if (
         !players.every(
@@ -127,6 +128,31 @@ export function parseSeriesView(value: unknown): View | null {
         (played > 0 && !series.oros.length)
     )
         return null;
+    if (remainingHands !== undefined) {
+        if (
+            winner === null ||
+            !Array.isArray(remainingHands) ||
+            remainingHands.length !== playerCount
+        )
+            return null;
+        const seen = new Set<string>();
+        for (const [index, cards] of remainingHands.entries()) {
+            const player = players[index];
+            if (
+                !isHand(cards, player.count) ||
+                cards.length !== player.count ||
+                (player.id === self &&
+                    !cards.every(card => hand.some(own => sameCard(own, card))))
+            )
+                return null;
+            for (const card of cards) {
+                const key = `${card.suit}:${card.rank}`;
+                if (seen.has(key) || series[card.suit].includes(card.rank))
+                    return null;
+                seen.add(key);
+            }
+        }
+    }
     const legal =
         self === current && winner === null
             ? playableCards(hand, series, kind, firstReply)

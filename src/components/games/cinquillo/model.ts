@@ -47,6 +47,8 @@ export type View = {
     series: Series;
     playable: Card[];
     winner: string | null;
+    // Solo al terminar, en el mismo orden que players.
+    remainingHands?: Card[][];
 };
 
 export function canPlay(

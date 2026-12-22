@@ -366,5 +366,41 @@ it.each([
                 40 / count - Number(index === opener),
             );
         }
+
+        for (let turn = 0; turn < 200; turn++) {
+            const current = views().findIndex(
+                view => view.current === view.self,
+            );
+            const view = views()[current];
+            expect(view).not.toHaveProperty("remainingHands");
+            const card = view.playable[0];
+            const action = card
+                ? { type: "play", card, revision: view.revision }
+                : { type: "pass", revision: view.revision };
+            if (card && view.hand.length === 1) {
+                const returning = guests.find(
+                    g => g.player !== players[current],
+                )!;
+                returning.socket.active = false;
+                returning.socket.events.offline();
+                players[current].playerDispatch(action);
+                expect(
+                    parseSeriesView(returning.player.playerMessage().payload)
+                        ?.winner,
+                ).toBeNull();
+                returning.socket.active = true;
+                returning.socket.events.online();
+                break;
+            }
+            players[current].playerDispatch(action);
+        }
+        const final = views();
+        const hands = final[0].players.map(
+            ({ id }) => final.find(view => view.self === id)!.hand,
+        );
+        for (const view of final) {
+            expect(view.winner).toBeTruthy();
+            expect(view.remainingHands).toEqual(hands);
+        }
     },
 );

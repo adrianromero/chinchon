@@ -101,25 +101,6 @@
 .table-results h3 {
     font-size: 1.05rem;
 }
-.table-hand-result > header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-.table-hand-result {
-    border: 1px solid var(--border-muted);
-    border-radius: 12px;
-    background: var(--bg-light);
-    padding: 12px;
-}
-.table-hand-result h4 {
-    overflow-wrap: anywhere;
-}
-.table-hand-result > header > strong {
-    white-space: nowrap;
-    color: var(--primary);
-}
 .table-result-groups {
     display: flex;
     flex-wrap: wrap;
@@ -133,19 +114,6 @@
     font-size: 0.72rem;
     color: var(--text-muted);
 }
-.table-result-cards {
-    display: flex;
-    gap: 2px;
-}
-.table-result-cards > div {
-    width: clamp(34px, 5vw, 55px);
-    min-width: 0;
-}
-.table-result-cards .playing-card > svg {
-    /* El redondeo de la altura puede recortar el último píxel del trazo. */
-    overflow: visible;
-}
-
 @media (hover: hover) {
     .table-pile:not(:disabled):hover > span {
         background: #0c3025;
@@ -167,17 +135,11 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr);
 }
-.table-result-hands {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    align-items: start;
-    align-content: start;
-    gap: 8px;
+.chinchon-table .table-result-hands {
     overflow: auto;
     min-height: 6rem;
-    padding: 3px;
 }
-.table-result-hands:focus-visible {
+.chinchon-table .table-result-hands:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: -2px;
 }

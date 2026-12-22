@@ -30,3 +30,4 @@ Las medidas son **ancho × alto del área disponible para la página, en píxele
 - La historia **Pantallas / Cinquillo / Abrir** permite comprobar la mano de diez cartas y los extremos de los cuatro palos. La carta habilitada abre oros y la mesa muestra el siguiente turno.
 - La historia **Pantallas / Los Seises / Abrir** usa cinco jugadores y ocho cartas en la mano. Verifica la apertura con el seis de oros.
 - En **Pantallas / Los Seises / Abrir con cuatro** se comprueba la mano de diez cartas. En **Primera respuesta** se ve qué cartas quedan habilitadas al responder a la apertura.
+- En **Resultado final** de Cinquillo y Los Seises, las cartas que quedan se muestran debajo del anuncio de victoria, agrupadas por jugador. El ganador aparece con **Sin cartas**.

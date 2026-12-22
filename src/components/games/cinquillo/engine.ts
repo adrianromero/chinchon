@@ -147,6 +147,9 @@ function seriesEngine(kind: SeriesGame): GameDefinition<Match> {
                           )
                         : [],
                 winner: state.winner,
+                ...(state.winner
+                    ? { remainingHands: state.seats.map(seat => seat.hand) }
+                    : {}),
             };
         },
     };

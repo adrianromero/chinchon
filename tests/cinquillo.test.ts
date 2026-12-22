@@ -57,35 +57,82 @@ it("rechaza acciones fuera de turno, pases indebidos y revisiones antiguas", () 
 });
 
 it.each([
-    { label: "Cinquillo", game: cinquillo },
-    { label: "Los Seises", game: seises },
-])("$label termina y permite al anfitrión repartir de nuevo", ({ game }) => {
-    let state = game.init(players);
-    for (let turn = 0; turn < 160 && !state.winner; turn++) {
-        const view = game.message(state, players[state.current]) as View;
-        expect(parseSeriesView(view)).toBe(view);
-        const card = view.playable[0];
-        const next = game.next(
-            state,
-            message(
-                view.self,
-                card
-                    ? { type: "play", card, revision: view.revision }
-                    : { type: "pass", revision: view.revision },
-            ),
+    { label: "Cinquillo", game: cinquillo, seats: players },
+    { label: "Los Seises", game: seises, seats: players },
+    {
+        label: "Los Seises con cinco",
+        game: seises,
+        seats: [
+            ...players,
+            { conn: "4", label: "4", metadata: { name: "4", avatar: 4 } },
+        ],
+    },
+])(
+    "$label revela las manos al terminar y permite repartir de nuevo",
+    ({ game, seats }) => {
+        let state = game.init(seats);
+        for (let turn = 0; turn < 160 && !state.winner; turn++) {
+            const view = game.message(state, seats[state.current]) as View;
+            expect(parseSeriesView(view)).toBe(view);
+            expect(view).not.toHaveProperty("remainingHands");
+            expect(parseSeriesView({ ...view, remainingHands: [] })).toBeNull();
+            const card = view.playable[0];
+            const next = game.next(
+                state,
+                message(
+                    view.self,
+                    card
+                        ? { type: "play", card, revision: view.revision }
+                        : { type: "pass", revision: view.revision },
+                ),
+            );
+            expect(next.revision).toBe(state.revision + 1);
+            state = next;
+        }
+        expect(state.winner).toBeTruthy();
+        expect(state.seats[state.current].hand).toEqual([]);
+        const remainingHands = state.seats.map(seat => seat.hand);
+        for (const seat of seats) {
+            const view = JSON.parse(JSON.stringify(game.message(state, seat)));
+            expect(parseSeriesView(view)?.remainingHands).toEqual(
+                remainingHands,
+            );
+        }
+        const final = parseSeriesView(
+            game.message(state, seats[state.current]),
+        )!;
+        const { remainingHands: _hands, ...legacyFinal } = final;
+        expect(parseSeriesView(legacyFinal)).toBe(legacyFinal);
+        const loser = state.seats.findIndex(seat => seat.id !== state.winner);
+        const [first, ...rest] = remainingHands[loser];
+        const invalid = remainingHands.slice();
+        invalid[loser] = [
+            { ...first, suit: "oros", rank: final.series.oros[0] },
+            ...rest,
+        ];
+        expect(
+            parseSeriesView({ ...final, remainingHands: invalid }),
+        ).toBeNull();
+        const otherLoser = state.seats.findIndex(
+            (seat, index) => seat.id !== state.winner && index !== loser,
         );
+        invalid[loser] = [remainingHands[otherLoser][0], ...rest];
+        expect(
+            parseSeriesView({ ...final, remainingHands: invalid }),
+        ).toBeNull();
+        const reset: Action = { type: "newGame", revision: state.revision };
+        expect(game.next(state, message("1", reset))).toBe(state);
+        const next = game.next(state, message("0", reset));
         expect(next.revision).toBe(state.revision + 1);
-        state = next;
-    }
-    expect(state.winner).toBeTruthy();
-    expect(state.seats[state.current].hand).toEqual([]);
-    const reset: Action = { type: "newGame", revision: state.revision };
-    expect(game.next(state, message("1", reset))).toBe(state);
-    const next = game.next(state, message("0", reset));
-    expect(next.revision).toBe(state.revision + 1);
-    expect(next.winner).toBeNull();
-    expect(next.seats.every(seat => seat.hand.length === 10)).toBe(true);
-});
+        expect(next.winner).toBeNull();
+        expect(
+            next.seats.every(seat => seat.hand.length === 40 / seats.length),
+        ).toBe(true);
+        expect(game.message(next, seats[0])).not.toHaveProperty(
+            "remainingHands",
+        );
+    },
+);
 
 it("en Los Seises da prioridad a oros solo en la respuesta a la apertura", () => {
     const series: Series = { oros: [6], copas: [], espadas: [], bastos: [] };

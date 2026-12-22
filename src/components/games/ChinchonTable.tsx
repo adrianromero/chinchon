@@ -17,6 +17,7 @@ import GameContainer from "./GameContainer";
 import TableRoster from "./TableRoster";
 import TableFelt from "./TableFelt";
 import TableCardFlight from "./TableCardFlight";
+import TableResultCards from "./TableResultCards";
 import AnimatedOverlay from "../overlays/AnimatedOverlay";
 import { victoryFireworks } from "../overlays/victoryFireworks";
 import { defeatStamps } from "../overlays/defeatStamps";
@@ -38,15 +39,7 @@ function ResultCards(props: { cards: Card[]; label: string }) {
     return (
         <div class="table-result-group">
             <span>{props.label}</span>
-            <div class="table-result-cards">
-                <For each={props.cards}>
-                    {card => (
-                        <div>
-                            <PlayingCard {...card} />
-                        </div>
-                    )}
-                </For>
-            </div>
+            <TableResultCards cards={props.cards} />
         </div>
     );
 }

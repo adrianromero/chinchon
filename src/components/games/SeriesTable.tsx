@@ -17,11 +17,12 @@ import GameContainer from "./GameContainer";
 import TableRoster from "./TableRoster";
 import TableFelt from "./TableFelt";
 import TableCardFlight from "./TableCardFlight";
+import TableResultCards from "./TableResultCards";
 import AnimatedOverlay from "../overlays/AnimatedOverlay";
 import { victoryFireworks } from "../overlays/victoryFireworks";
 import { defeatStamps } from "../overlays/defeatStamps";
 import { cardKey, createTableMotion, handAnchor } from "./tableMotion";
-import { seriesGames } from "./cinquillo/model";
+import { seriesGames, type Card, type View } from "./cinquillo/model";
 import { seriesAnchor, seriesTransition } from "./cinquillo/tableMotion";
 import { parseSeriesView } from "./cinquillo/protocol";
 import "./TableLayout.css";
@@ -37,6 +38,37 @@ const suitLabels = {
 const cardsByKey = new Map(
     suitedDeck(ranks).map(card => [cardKey(card), card]),
 );
+
+function SeriesHandResults(props: {
+    players: View["players"];
+    hands: Card[][];
+}) {
+    return (
+        <section
+            class="series-result-hands table-result-enter"
+            aria-labelledby="series-result-hands"
+        >
+            <h3 id="series-result-hands">Cartas restantes</h3>
+            <div class="table-result-hands">
+                <For each={props.players}>
+                    {(player, index) => (
+                        <section class="table-hand-result">
+                            <h4>{player.account.name}</h4>
+                            <Show
+                                when={player.count}
+                                fallback={<p>Sin cartas</p>}
+                            >
+                                <TableResultCards
+                                    cards={props.hands[index()]}
+                                />
+                            </Show>
+                        </section>
+                    )}
+                </For>
+            </div>
+        </section>
+    );
+}
 
 export default function SeriesTable(props: { navigateBack: () => void }) {
     const { playerMessage, playerDispatch, networkNotice } = useCommPlayer();
@@ -157,6 +189,19 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                                 </Button>
                                             </Show>
                                         </section>
+                                    )}
+                                </Show>
+                                <Show
+                                    when={
+                                        !motion.settling() &&
+                                        game().remainingHands
+                                    }
+                                >
+                                    {hands => (
+                                        <SeriesHandResults
+                                            players={game().players}
+                                            hands={hands()}
+                                        />
                                     )}
                                 </Show>
                                 <TableFelt

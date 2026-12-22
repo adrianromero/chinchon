@@ -472,13 +472,31 @@ export const scenes = {
                     canvas.getByRole("heading", { name: victory }),
                 ).toBeVisible(),
             );
-            const result = within(
-                canvas.getByRole("region", { name: "Cartas restantes" }),
-            );
+            const hands = canvas.getByRole("region", {
+                name: "Cartas restantes",
+            });
+            const result = within(hands);
+            const board = canvas.getByRole("list", {
+                name: "Cartas en la mesa",
+            });
+            const heading = canvas.getByRole("heading", {
+                name: "Cartas restantes",
+            });
+            await expect(heading.previousElementSibling).toBe(board);
+            await expect(hands.previousElementSibling).toBe(heading);
+            await expect(
+                canvas.queryByRole("region", { name: "Tapete" }),
+            ).toBeNull();
+            await expect(hands).toHaveAttribute("tabindex", "0");
             await expect(
                 result.getAllByRole("heading", { level: 4 }),
             ).toHaveLength(args.playerCount);
             await expect(result.getByText("Sin cartas")).toBeVisible();
+            const handHeights = Array.from(
+                hands.querySelectorAll(".table-hand-result"),
+                hand => hand.getBoundingClientRect().height,
+            );
+            await expect(new Set(handHeights).size).toBe(1);
             const { match } = example(args.kind, args.playerCount, "finished");
             const expectedCards = match.seats.flatMap(seat => seat.hand);
             await expect(

@@ -92,15 +92,6 @@
     color: var(--text-muted);
     font-size: 0.73rem;
 }
-.table-results {
-    display: flex;
-    flex-direction: column;
-    gap: var(--screen-gap);
-    min-height: 0;
-}
-.table-results h3 {
-    font-size: 1.05rem;
-}
 .table-result-groups {
     display: flex;
     flex-wrap: wrap;
@@ -119,29 +110,6 @@
         background: #0c3025;
         border-color: #fff7dd;
     }
-}
-
-/* Keep the score, result and next-round control visible while inspecting all hands. */
-.gamecont-screen:has(.table-results) {
-    display: flex;
-    flex-direction: column;
-    height: var(--screen-height);
-}
-.chinchon-table:has(.table-results) {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr);
-}
-.chinchon-table .table-result-hands {
-    overflow: auto;
-    min-height: 6rem;
-}
-.chinchon-table .table-result-hands:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: -2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

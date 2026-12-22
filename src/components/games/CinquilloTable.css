@@ -1,19 +1,37 @@
-.cinquillo-table .table-result-heading + .table-felt,
-.series-result-hands + .table-felt,
-.series-result-hands {
-    margin-block-start: 12px;
+.series-result-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    list-style: none;
 }
 
-.series-result-hands h3 {
-    font-size: 1.05rem;
-    margin-block-end: 8px;
+.series-result-board > li {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 4px;
+    min-width: 0;
+    font-size: 0.75rem;
+    text-align: center;
 }
 
-.series-result-hands h4 {
-    margin-block-end: 8px;
+.series-result-board .table-result-cards {
+    max-width: 100%;
 }
 
-.series-result-hands .table-result-cards {
+.series-results .table-result-grid {
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+}
+
+.series-results .table-result-grid .table-hand-result {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.series-results .table-result-grid .table-result-cards {
     flex-wrap: wrap;
 }
 

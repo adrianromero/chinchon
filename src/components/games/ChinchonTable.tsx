@@ -18,6 +18,7 @@ import TableRoster from "./TableRoster";
 import TableFelt from "./TableFelt";
 import TableCardFlight from "./TableCardFlight";
 import TableResultCards from "./TableResultCards";
+import TableResultHands from "./TableResultHands";
 import AnimatedOverlay from "../overlays/AnimatedOverlay";
 import { victoryFireworks } from "../overlays/victoryFireworks";
 import { defeatStamps } from "../overlays/defeatStamps";
@@ -130,17 +131,11 @@ function Results(props: { view: TableView; onAdvance: () => void }) {
                     </Button>
                 </Show>
             </div>
-            <h3 id="round-breakdown">Recuento de la ronda</h3>
-            <div
-                class="table-result-hands"
-                role="region"
-                aria-labelledby="round-breakdown"
-                tabindex="0"
-            >
+            <TableResultHands title="Recuento de la ronda">
                 <For each={result().hands}>
                     {hand => <HandResult view={props.view} hand={hand} />}
                 </For>
-            </div>
+            </TableResultHands>
         </section>
     );
 }

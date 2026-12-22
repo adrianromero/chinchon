@@ -4,7 +4,9 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { render } from "solid-js/web";
 import { type JSX } from "solid-js";
+import GameChinchon from "../src/GameChinchon";
 import EngineGame from "../src/components/games/EngineGame";
+import { createGame } from "../src/components/games/chinchon/engine";
 import { cinquillo, seises } from "../src/components/games/cinquillo/engine";
 import {
     parseGameView,
@@ -157,6 +159,7 @@ beforeEach(() => {
 afterEach(() => {
     while (cleanups.length) cleanups.pop()!();
     sockets.length = 0;
+    vi.unstubAllGlobals();
     vi.useRealTimers();
 });
 
@@ -186,6 +189,56 @@ it("separa dos salas, respeta aforo y empieza con al menos dos participantes", (
     expect(bob.player.playerMessage().payload).toBe(null);
     expect(guest("A").client.lastError()).toBe("room-full");
 });
+
+it("muestra el fin de partida al invitado y le permite volver a la portada", () => {
+    vi.stubGlobal("matchMedia", () => ({
+        matches: true,
+        addEventListener() {},
+        removeEventListener() {},
+    }));
+    const room = "MESA PRUEBA";
+    const h = host(room, {
+        playerCounts: [2],
+        validateAction: () => false,
+        engine: () => (
+            <EngineGame game_definition={createGame(() => "classic")} />
+        ),
+    });
+    const container = document.createElement("div");
+    document.body.append(container);
+    const dispose = render(() => <GameChinchon />, container);
+    cleanups.push(() => {
+        dispose();
+        container.remove();
+    });
+
+    const roomInput = container.querySelector<HTMLInputElement>("#gameinput")!;
+    roomInput.value = room;
+    roomInput.dispatchEvent(new Event("input", { bubbles: true }));
+    const join = Array.from(container.querySelectorAll("button")).find(
+        button => button.textContent?.trim() === "Unirme a un juego",
+    );
+    join!.click();
+    sockets.at(-1)!.events.online();
+    h.host.stopRoom();
+    expect(container.querySelector(".gamecont-screen")).not.toBeNull();
+    for (const dialog of container.querySelectorAll("dialog")) {
+        dialog.showModal = () => {
+            dialog.open = true;
+        };
+        dialog.close = () => {
+            dialog.open = false;
+        };
+    }
+
+    h.host.stopGame();
+
+    const ended = container.querySelector<HTMLDialogElement>("dialog[open]");
+    expect(ended?.textContent).toContain("Se ha terminado el juego");
+    ended!.querySelector("button")!.click();
+    expect(container.querySelector("#gameinput")).not.toBeNull();
+});
+
 it("detecta anfitrión previo y sala inexistente", () => {
     const first = host();
     expect(host().host.lastError()).toBe("unavailable-id");

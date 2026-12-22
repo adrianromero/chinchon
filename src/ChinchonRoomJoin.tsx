@@ -5,11 +5,13 @@ SPDX-License-Identifier: MIT
 */
 
 import { createSignal, Show, type Component } from "solid-js";
+import { Dynamic } from "solid-js/web";
 
 import {
-    JoinedGameTable,
+    games,
     parseGameView,
     validateGameAction,
+    type GameId,
 } from "./components/games/gameCatalog";
 import CommClientProvider from "./gamecomm/ComClientProvider";
 import ChinchonRoomJoinConnecting from "./ChinchonRoomJoinConnecting";
@@ -21,20 +23,28 @@ type ChinchonRoomJoinProps = {
 const ChinchonRoomJoin: Component<ChinchonRoomJoinProps> = ({
     navigateBack,
 }) => {
-    const [page, setPage] = createSignal("connecting");
+    const [game, setGame] = createSignal<GameId>();
     return (
         <CommClientProvider
             parseMessage={parseGameView}
             validateAction={validateGameAction}
         >
-            <Show when={page() === "connecting"}>
-                <ChinchonRoomJoinConnecting
-                    navigateBack={navigateBack}
-                    route={next => changeScreen(() => setPage(next))}
-                />
-            </Show>
-            <Show when={page() === "game"}>
-                <JoinedGameTable navigateBack={navigateBack} />
+            <Show
+                when={game()}
+                keyed
+                fallback={
+                    <ChinchonRoomJoinConnecting
+                        navigateBack={navigateBack}
+                        onStart={id => changeScreen(() => setGame(id))}
+                    />
+                }
+            >
+                {id => (
+                    <Dynamic
+                        component={games[id].Table}
+                        navigateBack={navigateBack}
+                    />
+                )}
             </Show>
         </CommClientProvider>
     );

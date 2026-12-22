@@ -1,10 +1,9 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
-import { Show, type Component } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { type Component } from "solid-js";
 import { isRecord } from "../../commons/validation";
-import { MAX_PLAYERS, useCommPlayer } from "../../gamecomm/CommContextHooks";
+import { MAX_PLAYERS } from "../../gamecomm/CommContextHooks";
 import ChinchonTable from "./ChinchonTable";
 import SeriesTable from "./SeriesTable";
 import EngineGame from "./EngineGame";
@@ -60,7 +59,7 @@ export function isGameId(value: unknown): value is GameId {
     return typeof value === "string" && Object.hasOwn(games, value);
 }
 
-function viewGame(value: unknown) {
+export function viewGame(value: unknown) {
     return isRecord(value) && isGameId(value.kind) ? value.kind : undefined;
 }
 
@@ -72,18 +71,4 @@ export function parseGameView(value: unknown) {
 export function validateGameAction(action: unknown, view: unknown) {
     const id = viewGame(view);
     return id !== undefined && games[id].validateAction(action);
-}
-
-export function JoinedGameTable(props: { navigateBack: () => void }) {
-    const { playerMessage } = useCommPlayer();
-    return (
-        <Show when={viewGame(playerMessage().payload)} keyed>
-            {id => (
-                <Dynamic
-                    component={games[id].Table}
-                    navigateBack={props.navigateBack}
-                />
-            )}
-        </Show>
-    );
 }

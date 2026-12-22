@@ -5,21 +5,26 @@ SPDX-License-Identifier: MIT
 */
 
 import RoomLobby from "./components/RoomLobby";
-import { createEffect, onMount, type Component } from "solid-js";
+import { createEffect, on, onMount, type Component } from "solid-js";
 
-import { useCommConnectClient } from "./gamecomm/CommContextHooks";
+import {
+    useCommConnectClient,
+    useCommPlayer,
+} from "./gamecomm/CommContextHooks";
 import { useAccountContext } from "./components/gamenames/Account";
 import { useRoomContext } from "./components/gamenames/Room";
+import { viewGame, type GameId } from "./components/games/gameCatalog";
 
 type ChinchonRoomJoinConnectingProps = {
     navigateBack: () => void;
-    route: (page: string) => void;
+    onStart: (game: GameId) => void;
 };
 const ChinchonRoomJoinConnecting: Component<
     ChinchonRoomJoinConnectingProps
-> = ({ navigateBack, route }) => {
+> = ({ navigateBack, onStart }) => {
     const { status, lastError, connectRoom, disconnect } =
         useCommConnectClient();
+    const { playerMessage } = useCommPlayer();
 
     const [account] = useAccountContext();
     const [room] = useRoomContext();
@@ -31,11 +36,14 @@ const ChinchonRoomJoinConnecting: Component<
         });
     });
 
-    createEffect(() => {
-        if (status() === "CONNECTED-READY") {
-            route("game");
-        }
-    });
+    createEffect(
+        on(status, current => {
+            if (current === "CONNECTED-READY") {
+                const game = viewGame(playerMessage().payload);
+                if (game) onStart(game);
+            }
+        }),
+    );
 
     return (
         <RoomLobby

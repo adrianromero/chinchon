@@ -28,6 +28,8 @@ Ejecuta `npm run storybook` para revisar los componentes, las pantallas y la bar
 
 Abre `http://localhost:3000/?host` y `http://localhost:3000/?guest` en dos ventanas. La query separa las preferencias de perfil y de sala. Para probar con el broker local, pulsa **Configurar conexión MQTT** en la portada, escribe `ws://localhost:9001/mqtt` y pulsa **Aceptar**. Escribe el mismo código en ambos clientes, crea la sala en uno y únete desde el otro. En un teléfono, `localhost` designa el propio teléfono.
 
+Para comprobar el cierre con dos jugadores, pulsa **Comenzar** en la ventana del anfitrión. En una de las mesas, abre **Opciones de partida** con el botón de pausa y pulsa **Salir**. La otra ventana debe mostrar **Se ha terminado el juego**. Pulsa **Salir** en el aviso para volver a la portada. Repite la prueba saliendo desde el otro rol.
+
 ```sh
 npm run check
 PAGES_BASE=/chinchon/ npm run build

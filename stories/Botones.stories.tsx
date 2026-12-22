@@ -36,7 +36,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Primario: Story = {};
+export const Primario: Story = {
+    play: async ({ args, canvas, userEvent, step }) => {
+        await step("Activar con el teclado", async () => {
+            await userEvent.tab();
+            await expect(
+                canvas.getByRole("button", { name: "Aceptar" }),
+            ).toHaveFocus();
+            await userEvent.keyboard("{Enter}");
+            await expect(args.onClick).toHaveBeenCalledOnce();
+        });
+    },
+};
 export const Secundario: Story = {
     args: { variant: "secondary", children: "Cancelar" },
 };
@@ -88,16 +99,4 @@ export const Carta: Story = {
             <PlayingCard suit="oros" rank={1} />
         </Button>
     ),
-};
-
-export const ConTeclado: Story = {
-    args: { onClick: fn() },
-    play: async ({ args, canvas, userEvent }) => {
-        await userEvent.tab();
-        await expect(
-            canvas.getByRole("button", { name: "Aceptar" }),
-        ).toHaveFocus();
-        await userEvent.keyboard("{Enter}");
-        await expect(args.onClick).toHaveBeenCalledOnce();
-    },
 };

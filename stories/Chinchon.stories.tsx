@@ -302,6 +302,17 @@ function TableExample(props: {
                         />
                     )}
                 </Show>
+                <Show
+                    when={
+                        props.stage === "draw" &&
+                        !props.replay &&
+                        match().revision > 0
+                    }
+                >
+                    <div class="table-story-controls">
+                        <Button onClick={reset}>Reiniciar escena</Button>
+                    </div>
+                </Show>
             </CommPlayer.Provider>
         </Show>
     );
@@ -317,40 +328,98 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Robar: Story = {};
-export const JugadasPropias: Story = { args: { replay: true } };
-export const OrdenarLaMano: Story = {
+export const Robar: Story = {
+    args: { replay: false },
+    play: async ({ args, canvas, userEvent, step }) => {
+        async function resetDraw() {
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Reiniciar escena" }),
+            );
+            await expect(
+                canvas.getByRole("button", { name: "Robar del mazo" }),
+            ).toBeEnabled();
+        }
+        await step("Robar del mazo y descartar", async () => {
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Robar del mazo" }),
+            );
+            await expect(canvas.getByText(/Elige un descarte/)).toBeVisible();
+            const drawn = canvas.getByRole("button", {
+                description: "Carta nueva del mazo",
+            });
+            await expect(drawn).toHaveClass("table-card-new");
+            await expect(drawn).toBeEnabled();
+            await expect(getComputedStyle(drawn).outlineStyle).toBe("dashed");
+            await userEvent.click(drawn);
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Descartar" }),
+            );
+            await expect(args.onAction).toHaveBeenLastCalledWith(
+                expect.objectContaining({ type: "discard" }),
+            );
+            await expect(canvas.getByText("Turno 2/80")).toBeVisible();
+            await expect(
+                canvas.queryByRole("button", {
+                    description: "Carta nueva del mazo",
+                }),
+            ).toBeNull();
+        });
+        await resetDraw();
+        await step("Robar del descarte y bloquear la carta", async () => {
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Robar del descarte" }),
+            );
+            const drawn = canvas.getByRole("button", {
+                description: "Carta robada del descarte",
+            });
+            await expect(drawn).toHaveClass("table-card-forbidden");
+            await expect(drawn).toBeDisabled();
+            await expect(getComputedStyle(drawn).outlineStyle).toBe("dashed");
+        });
+        await resetDraw();
+    },
+};
+export const DescartarYCerrar: Story = {
     args: { stage: "discard", replay: true },
 };
-export const Descartar: Story = { args: { stage: "discard" } };
-export const CambioDeTurno: Story = {
-    args: { stage: "discard", replay: true },
-};
-export const TurnoDeOtroJugador: Story = { args: { stage: "other" } };
 export const JugadasRemotas: Story = {
     args: { stage: "other", replay: true, remote: true },
 };
 export const ReponerElMazo: Story = {
     args: { stage: "stockLow", replay: true },
 };
-export const Reparto: Story = { args: { replay: true } };
-export const CerrarYRecontar: Story = {
-    args: { stage: "discard", replay: true },
-};
 export const CerrarYRecontarDosJugadores: Story = {
     name: "Cerrar y recontar · 2 jugadores",
-    args: { ...CerrarYRecontar.args, playerCount: 2 },
+    args: { ...DescartarYCerrar.args, playerCount: 2 },
 };
+async function checkAlignment({
+    canvas,
+}: Parameters<NonNullable<Story["play"]>>[0]) {
+    const toolbar = canvas
+        .getByRole("button", { name: "Opciones de partida" })
+        .closest("header")!
+        .getBoundingClientRect();
+    const table = canvas.getByRole("main").getBoundingClientRect();
+    await expect(toolbar.left).toBeCloseTo(table.left, 1);
+    await expect(toolbar.right).toBeCloseTo(table.right, 1);
+}
 export const Recuento: Story = {
     args: { stage: "results", replay: true },
-    play: async ({ canvas }) => {
-        const toolbar = canvas
-            .getByRole("button", { name: "Opciones de partida" })
-            .closest("header")!
-            .getBoundingClientRect();
-        const table = canvas.getByRole("main").getBoundingClientRect();
-        await expect(toolbar.left).toBeCloseTo(table.left, 1);
-        await expect(toolbar.right).toBeCloseTo(table.right, 1);
+    play: async context => {
+        const { args, canvas, userEvent, step } = context;
+        await checkAlignment(context);
+        await step("Avanzar a la siguiente ronda", async () => {
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Siguiente ronda" }),
+            );
+            await expect(args.onAction).toHaveBeenCalledWith(
+                expect.objectContaining({ type: "nextRound" }),
+            );
+            await expect(canvas.getByText("Ronda 2")).toBeVisible();
+        });
+        await userEvent.click(
+            canvas.getByRole("button", { name: "Reiniciar escena" }),
+        );
     },
 };
 export const ChinchonRapidoConComodines: Story = {
@@ -411,12 +480,33 @@ export const EspectadorChinchon48Cartas: Story = {
 export const ResultadoFinal: Story = {
     args: { stage: "finished", replay: true },
     play: async context => {
-        await Recuento.play?.(context);
+        const { args, canvas, userEvent, step } = context;
+        await checkAlignment(context);
         await expect(
             context.canvasElement.ownerDocument.querySelector(
                 '[data-overlay="victory-fireworks"]',
             ),
         ).toBeInTheDocument();
+        await step("Iniciar una nueva partida", async () => {
+            await waitFor(() =>
+                expect(
+                    canvas.getByRole("heading", { name: /Victoria/ }),
+                ).toBeVisible(),
+            );
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Iniciar nuevo juego" }),
+            );
+            await expect(args.onAction).toHaveBeenLastCalledWith(
+                expect.objectContaining({ type: "newGame" }),
+            );
+            await expect(canvas.getByText("Ronda 1")).toBeVisible();
+            await expect(
+                canvas.getByRole("button", { name: "Robar del mazo" }),
+            ).toBeEnabled();
+        });
+        await userEvent.click(
+            canvas.getByRole("button", { name: "Reiniciar escena" }),
+        );
     },
 };
 export const ResultadoFinalDerrota: Story = {
@@ -435,80 +525,7 @@ export const ResultadoFinalDerrota: Story = {
         ).toBeInTheDocument();
     },
 };
-export const NuevaPartida: Story = {
-    args: { stage: "finished", onAction: fn() },
-    play: async ({ args, canvas, userEvent }) => {
-        await waitFor(() =>
-            expect(
-                canvas.getByRole("heading", { name: /Victoria/ }),
-            ).toBeVisible(),
-        );
-        await userEvent.click(
-            canvas.getByRole("button", { name: "Iniciar nuevo juego" }),
-        );
-        await expect(args.onAction).toHaveBeenLastCalledWith(
-            expect.objectContaining({ type: "newGame" }),
-        );
-        await expect(canvas.getByText("Ronda 1")).toBeVisible();
-        await expect(
-            canvas.getByRole("button", { name: "Robar del mazo" }),
-        ).toBeEnabled();
-    },
-};
 export const Reconectando: Story = {
     args: { stage: "reconnect", replay: true, networkControl: true },
 };
 export const PartidaInterrumpida: Story = { args: { stage: "ended" } };
-export const RobarYDescartar: Story = {
-    args: { onAction: fn() },
-    play: async ({ args, canvas, userEvent }) => {
-        await userEvent.click(
-            canvas.getByRole("button", { name: "Robar del mazo" }),
-        );
-        await expect(canvas.getByText(/Elige un descarte/)).toBeVisible();
-        const drawn = canvas.getByRole("button", {
-            description: "Carta nueva del mazo",
-        });
-        await expect(drawn).toHaveClass("table-card-new");
-        await expect(drawn).toBeEnabled();
-        await expect(getComputedStyle(drawn).outlineStyle).toBe("dashed");
-        await userEvent.click(drawn);
-        await userEvent.click(
-            canvas.getByRole("button", { name: "Descartar" }),
-        );
-        await expect(args.onAction).toHaveBeenLastCalledWith(
-            expect.objectContaining({ type: "discard" }),
-        );
-        await expect(canvas.getByText("Turno 2/80")).toBeVisible();
-        await expect(
-            canvas.queryByRole("button", {
-                description: "Carta nueva del mazo",
-            }),
-        ).toBeNull();
-    },
-};
-export const RobarDelDescarte: Story = {
-    play: async ({ canvas, userEvent }) => {
-        await userEvent.click(
-            canvas.getByRole("button", { name: "Robar del descarte" }),
-        );
-        const drawn = canvas.getByRole("button", {
-            description: "Carta robada del descarte",
-        });
-        await expect(drawn).toHaveClass("table-card-forbidden");
-        await expect(drawn).toBeDisabled();
-        await expect(getComputedStyle(drawn).outlineStyle).toBe("dashed");
-    },
-};
-export const SiguienteRonda: Story = {
-    args: { stage: "results", onAction: fn() },
-    play: async ({ args, canvas, userEvent }) => {
-        await userEvent.click(
-            canvas.getByRole("button", { name: "Siguiente ronda" }),
-        );
-        await expect(args.onAction).toHaveBeenCalledWith(
-            expect.objectContaining({ type: "nextRound" }),
-        );
-        await expect(canvas.getByText("Ronda 2")).toBeVisible();
-    },
-};

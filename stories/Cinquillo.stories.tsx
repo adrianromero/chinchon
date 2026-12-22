@@ -20,7 +20,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Reparto: Story = { args: { stage: "opening" } };
 export const Abrir: Story = scenes.opening;
 export const ColocarCarta: Story = scenes.place;
 export const ProlongarPorArriba: Story = scenes.placeHigh;

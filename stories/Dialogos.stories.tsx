@@ -47,22 +47,36 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Opciones: Story = {};
-export const AbrirYCerrar: Story = { args: { initiallyOpen: false } };
+export const AbrirYCerrar: Story = {
+    args: { initiallyOpen: false },
+    play: async ({ args, canvas, userEvent, step }) => {
+        const open = canvas.getByRole("button", { name: "Abrir diálogo" });
+        await step("Abrir y comprobar el foco", async () => {
+            await userEvent.click(open);
+            await waitFor(() =>
+                expect(
+                    canvas.getByRole("dialog", { name: args.title }),
+                ).toBeVisible(),
+            );
+            await expect(
+                canvas.getByRole("button", { name: "Continuar" }),
+            ).toHaveFocus();
+        });
+        await step("Cerrar con Intro", async () => {
+            await userEvent.keyboard("{Enter}");
+            await waitFor(() =>
+                expect(canvas.queryByRole("dialog")).toBeNull(),
+            );
+        });
+        await step("Volver a abrir y cerrar desde el fondo", async () => {
+            await userEvent.click(open);
+            await userEvent.click(canvas.getByRole("dialog"));
+            await waitFor(() =>
+                expect(canvas.queryByRole("dialog")).toBeNull(),
+            );
+        });
+    },
+};
 export const FinDePartida: Story = {
     args: { title: "Se ha terminado el juego", dismissible: false },
-};
-export const CierreConTeclado: Story = {
-    play: async ({ canvas, userEvent }) => {
-        await waitFor(() =>
-            expect(
-                canvas.getByRole("dialog", { name: "Opciones" }),
-            ).toBeVisible(),
-        );
-        await expect(
-            canvas.getByRole("button", { name: "Continuar" }),
-        ).toHaveFocus();
-        await userEvent.keyboard("{Enter}");
-        await waitFor(() => expect(canvas.queryByRole("dialog")).toBeNull());
-    },
 };

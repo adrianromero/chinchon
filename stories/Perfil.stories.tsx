@@ -3,7 +3,7 @@
 
 import { createSignal } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { expect, fn } from "storybook/test";
+import { expect, fireEvent, fn } from "storybook/test";
 import ChinchonAccount from "../src/ChinchonAccount";
 import { AccountContext } from "../src/components/gamenames/Account";
 
@@ -26,19 +26,31 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const EditarPerfil: Story = {};
-export const CambiarAlias: Story = {
-    args: { onBack: fn() },
-    play: async ({ args, canvas, userEvent }) => {
-        const alias = canvas.getByRole("textbox", { name: "Alias" });
-        const accept = canvas.getByRole("button", { name: "Aceptar" });
-        await userEvent.clear(alias);
-        await expect(accept).toBeDisabled();
-        await userEvent.type(alias, "Trotacartas");
-        await userEvent.click(
-            canvas.getByRole("button", { name: "Avatar siguiente" }),
-        );
-        await userEvent.click(accept);
-        await expect(args.onBack).toHaveBeenCalledOnce();
+export const EditarPerfil: Story = {
+    play: async ({ args, canvas, userEvent, step }) => {
+        await step("Validar el alias y guardar el nuevo avatar", async () => {
+            const alias = canvas.getByRole("textbox", { name: "Alias" });
+            const accept = canvas.getByRole("button", { name: "Aceptar" });
+            await userEvent.clear(alias);
+            await expect(accept).toBeDisabled();
+            await userEvent.type(alias, "Trotacartas");
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Avatar siguiente" }),
+            );
+            await userEvent.click(accept);
+            await expect(args.onBack).toHaveBeenCalledOnce();
+        });
+        await step("Restaurar el perfil inicial", async () => {
+            const alias = canvas.getByRole("textbox", { name: "Alias" });
+            await fireEvent.input(alias, {
+                target: { value: args.initialAlias },
+            });
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Avatar anterior" }),
+            );
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Aceptar" }),
+            );
+        });
     },
 };

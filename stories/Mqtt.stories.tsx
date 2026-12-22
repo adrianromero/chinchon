@@ -21,7 +21,28 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Configuracion: Story = {};
+export const Configuracion: Story = {
+    play: async ({ args, canvas, userEvent, step }) => {
+        await step("Cancelar sin guardar", async () => {
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Cancelar" }),
+            );
+            await expect(args.onCancel).toHaveBeenCalledOnce();
+            await expect(args.onAccept).not.toHaveBeenCalled();
+        });
+        await step("Validar y guardar la conexión", async () => {
+            const address = canvas.getByRole("textbox", {
+                name: "Dirección del broker",
+            });
+            const accept = canvas.getByRole("button", { name: "Aceptar" });
+            await userEvent.clear(address);
+            await expect(accept).toBeDisabled();
+            await userEvent.type(address, args.initial.broker);
+            await userEvent.click(accept);
+            await expect(args.onAccept).toHaveBeenCalledWith(args.initial);
+        });
+    },
+};
 export const DireccionInvalida: Story = {
     args: {
         initial: {
@@ -29,31 +50,5 @@ export const DireccionInvalida: Story = {
             username: "",
             password: "",
         },
-    },
-};
-export const Guardar: Story = {
-    args: { onAccept: fn() },
-    play: async ({ args, canvas, userEvent }) => {
-        const address = canvas.getByRole("textbox", {
-            name: "Dirección del broker",
-        });
-        const accept = canvas.getByRole("button", { name: "Aceptar" });
-        await userEvent.clear(address);
-        await expect(accept).toBeDisabled();
-        await userEvent.type(address, broker);
-        await userEvent.click(accept);
-        await expect(args.onAccept).toHaveBeenCalledWith({
-            broker,
-            username: "",
-            password: "",
-        });
-    },
-};
-export const Cancelar: Story = {
-    args: { onCancel: fn(), onAccept: fn() },
-    play: async ({ args, canvas, userEvent }) => {
-        await userEvent.click(canvas.getByRole("button", { name: "Cancelar" }));
-        await expect(args.onCancel).toHaveBeenCalledOnce();
-        await expect(args.onAccept).not.toHaveBeenCalled();
     },
 };

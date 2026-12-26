@@ -10,8 +10,11 @@ import RoomLobby from "../src/components/RoomLobby";
 import ScreenTransition, {
     changeScreen,
 } from "../src/components/ScreenTransition";
-import type { Variant } from "../src/components/games/chinchon/model";
-import { games, type GameId } from "../src/components/games/gameCatalog";
+import {
+    games,
+    gameOptions,
+    type GameOption,
+} from "../src/components/games/gameCatalog";
 import {
     CommGame,
     CommPlayer,
@@ -33,11 +36,7 @@ const lobbyPlayers = accounts.map((account, index) => ({
     metadata: account,
 }));
 
-function LobbyTable(props: {
-    gameId: GameId;
-    variant: () => Variant;
-    navigateBack: () => void;
-}) {
+function LobbyTable(props: { option: GameOption; navigateBack: () => void }) {
     const [conn, setConn] = createSignal(HOST_PLAYER);
     const [gameMessage, setGameMessage] = createSignal<GameMessageType>({
         id: "0",
@@ -49,7 +48,7 @@ function LobbyTable(props: {
         payload: null,
     });
     let messageId = 0;
-    const game = () => games[props.gameId];
+    const game = () => games[props.option.gameId];
 
     return (
         <CommGame.Provider
@@ -76,7 +75,7 @@ function LobbyTable(props: {
                     stopConn: () => setConn(""),
                 }}
             >
-                <Dynamic component={game().Engine} variant={props.variant} />
+                <Dynamic component={props.option.Engine} />
                 <Dynamic
                     component={game().Table}
                     navigateBack={props.navigateBack}
@@ -89,8 +88,7 @@ function LobbyTable(props: {
 function LobbyToTable() {
     type Page = "lobby" | "table" | "outside";
     const [page, setPage] = createSignal<Page>("lobby");
-    const [gameId, setGameId] = createSignal<GameId>("chinchon");
-    const [variant, setVariant] = createSignal<Variant>("classic");
+    const [option, setOption] = createSignal(gameOptions[0]);
     const navigate = (next: Page) => changeScreen(() => setPage(next));
 
     return (
@@ -109,18 +107,15 @@ function LobbyToTable() {
                             })),
                             networkNotice: "",
                             onStart: () => navigate("table"),
-                            gameId: gameId(),
-                            onGame: setGameId,
-                            variant: variant(),
-                            onVariant: setVariant,
+                            option: option(),
+                            onGame: setOption,
                         }}
                         onBack={() => navigate("outside")}
                     />
                 </Screen>
                 <Screen when={page() === "table"}>
                     <LobbyTable
-                        gameId={gameId()}
-                        variant={variant}
+                        option={option()}
                         navigateBack={() => navigate("lobby")}
                     />
                 </Screen>
@@ -134,28 +129,39 @@ function LobbyToTable() {
     );
 }
 
+function Mesa(props: { selection: string; navigateBack: () => void }) {
+    return (
+        <Show when={gameOptions.find(o => o.value === props.selection)} keyed>
+            {option => (
+                <LobbyTable option={option} navigateBack={props.navigateBack} />
+            )}
+        </Show>
+    );
+}
+
 const meta = {
     title: "Pantallas/Mesa de juego",
-    component: LobbyTable,
+    component: Mesa,
     parameters: { layout: "fullscreen" },
     argTypes: {
-        gameId: {
-            control: "select",
-            options: ["chinchon", "cinquillo", "seises"],
+        selection: {
+            name: "Juego",
+            control: {
+                type: "select",
+                labels: Object.fromEntries(
+                    gameOptions.map(o => [o.value, o.label]),
+                ),
+            },
+            options: gameOptions.map(o => o.value),
         },
     },
-    args: { gameId: "chinchon", variant: () => "classic", navigateBack: fn() },
-} satisfies Meta<typeof LobbyTable>;
+    args: { selection: gameOptions[0].value, navigateBack: fn() },
+} satisfies Meta<typeof Mesa>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const PausarYContinuar: Story = {
-    render: args => (
-        <Show when={args.gameId} keyed>
-            {gameId => <LobbyTable {...args} gameId={gameId} />}
-        </Show>
-    ),
     play: async ({ canvas, userEvent }) => {
         await userEvent.click(
             canvas.getByRole("button", { name: "Opciones de partida" }),
@@ -235,6 +241,20 @@ export const DeLaSalaALaMesa: Story = {
             await expect(
                 await canvas.findByRole("combobox", { name: "Juego" }),
             ).toHaveValue(id);
+        }
+        for (const option of gameOptions.filter(o => o.gameId === "ultima")) {
+            await userEvent.selectOptions(
+                canvas.getByRole("combobox", { name: "Juego" }),
+                option.value,
+            );
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Comenzar" }),
+            );
+            await expect(
+                await canvas.findByRole("heading", { name: option.label }),
+            ).toBeVisible();
+            await expect(await canvas.findByText("Tu mano")).toBeVisible();
+            await leaveTable();
         }
         await userEvent.selectOptions(
             canvas.getByRole("combobox", { name: "Juego" }),

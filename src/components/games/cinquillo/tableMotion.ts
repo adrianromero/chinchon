@@ -23,7 +23,7 @@ export function seriesTransition(
     const added = suits.flatMap(suit =>
         next.series[suit]
             .filter(rank => !before.series[suit].includes(rank))
-            .map(rank => ({ suit, rank })),
+            .map(rank => ({ deck: 0 as const, suit, rank })),
     );
     const removed = suits.some(suit =>
         before.series[suit].some(rank => !next.series[suit].includes(rank)),

@@ -1,12 +1,12 @@
 # Chinchón y más
 
-Chinchón para dos a cinco amigos, Cinquillo para cuatro y Los Seises para cuatro o cinco. La aplicación está pensada para el móvil y adaptable a tableta y escritorio. El anfitrión reparte y arbitra la partida en su navegador. GitHub Pages sirve la aplicación y un broker MQTT sobre WebSocket comunica los dispositivos.
+Chinchón y Última para dos a cinco amigos, Cinquillo para cuatro y Los Seises para cuatro o cinco. La aplicación está pensada para el móvil y adaptable a tableta y escritorio. El anfitrión reparte y arbitra la partida en su navegador. GitHub Pages sirve la aplicación y un broker MQTT sobre WebSocket comunica los dispositivos.
 
 [Volver al repositorio](../README.md)
 
 ## Índice de documentación
 
-- [Reglamento](reglas.md) y [ejemplos de partidas en las pruebas del motor](../tests/chinchon.test.ts).
+- [Reglamento de Chinchón y Última](reglas.md) y [ejemplos de partidas en las pruebas del motor](../tests/chinchon.test.ts).
 - [Arquitectura, protocolo MQTT y reconexión](arquitectura.md).
 - [Pantallas y diseño adaptable](diseno/pantallas.md) y [catálogo de Storybook](diseno/storybook.md).
 - [Identidad visual y originales](diseno/README.md), [composición de los naipes](diseno/baraja.md) y [baraja histórica de la BNE](biblioteca-nacional/README.md).

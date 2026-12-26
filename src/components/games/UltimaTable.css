@@ -1,0 +1,56 @@
+.ultima-blocked .playing-card {
+    opacity: 0.48;
+}
+.ultima-last {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+.ultima-suits .chinchoncommons-button {
+    width: clamp(44px, 13%, 56px);
+}
+.ultima-table .table-hand header strong {
+    font-size: 0.85rem;
+    color: var(--primary);
+}
+
+.ultima-status {
+    display: grid;
+    gap: 5px;
+    color: #fff7dd;
+    font-family: Grandstander, system-ui, sans-serif;
+    font-size: 0.9rem;
+}
+
+.ultima-status-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.ultima-direction,
+.ultima-suit-icon {
+    width: 30px;
+    height: 30px;
+    flex: none;
+}
+
+.ultima-direction {
+    padding: 2px;
+    color: #ffda7c;
+}
+
+.ultima-suit-icon {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff7dd;
+}
+
+.ultima-suit-icon img {
+    display: block;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}

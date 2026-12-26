@@ -64,7 +64,7 @@ main {
 }
 .games {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(0.25rem, 1vw, 0.75rem);
 }
 .games a {

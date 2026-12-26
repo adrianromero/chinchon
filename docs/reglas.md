@@ -1,8 +1,10 @@
-# Reglamento del Chinchón
+# Reglamento de Chinchón y Última
 
 [Índice de documentación](README.md#índice-de-documentación) · [Guía para jugadores](../public/guia.html) · [Motor y mesa](arquitectura.md#motor-mesa-y-recursos)
 
-## Qué partida vamos a jugar
+## Chinchón
+
+[Ir a las reglas de Última](#última)
 
 De dos a cinco jugadores juegan individualmente. Antes del primer reparto, el anfitrión elige en el selector **Juego** de la sala. Todos empiezan con cero puntos e intentan ligar sus siete cartas. Las cartas sueltas suman puntos en contra.
 
@@ -79,3 +81,13 @@ Otras comprobaciones de mesa:
 - Con tres totales finales de 41, 100 y 41, el primer y el tercer asiento comparten la victoria.
 - Con cinco jugadores y el mazo vacío al empezar un turno, hay cinco descartes. Uno queda visible y cuatro vuelven al mazo. El reparto siempre deja al menos una carta reciclable.
 - Si alguien completa una escalera de siete en el turno 80 y descarta sin declarar el cierre, su mano suma cero en el recuento por límite. Si declara el cierre con ese descarte, gana la partida.
+
+## Última
+
+[Guía de juego](../public/guia.html#ultima) · [Pruebas del motor](../tests/ultima.test.ts)
+
+De dos a cinco personas reciben siete cartas cada una. Clásico usa 40 cartas, Con Comodines usa las 48 y dos comodines, y Doble Baraja usa dos barajas de 40 con dos comodines por baraja. Empieza el anfitrión en sentido horario con un descarte inicial sin efecto especial.
+
+Se juega una carta del palo activo, del mismo número que el descarte o un comodín. El as salta un asiento, el dos obliga a robar dos y pasar sin acumular, y el caballo invierte el sentido. Con dos personas, el as devuelve el turno a quien lo juega y el caballo lo pasa al rival. La sota requiere coincidencia de palo o número. Tanto la sota como el comodín exigen elegir palo al jugar. El rey es ordinario.
+
+Si hay una jugada válida, es obligatorio jugar. Sin jugada se roba una carta y se pasa. Cuando hace falta robar con el mazo vacío se mezclan todos los descartes salvo el superior. Si no bastan, se toman los disponibles. La penúltima carta activa el aviso al confirmar la jugada. La última termina la partida sin resolver penalizaciones posteriores. El anfitrión puede repartir otra vez con la misma variante.

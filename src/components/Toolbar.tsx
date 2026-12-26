@@ -10,6 +10,7 @@ const gameLogos = {
     chinchon: { file: "chinchon-title.webp", width: 1172 },
     cinquillo: { file: "cinquillo-clasico.webp", width: 1097 },
     seises: { file: "los-seises-clasico.webp", width: 1151 },
+    ultima: { file: "ultima-clasico.webp", width: 948 },
 } satisfies Record<GameId, { file: string; width: number }>;
 
 export default function Toolbar(props: {

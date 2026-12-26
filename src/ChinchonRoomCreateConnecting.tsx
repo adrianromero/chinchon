@@ -18,16 +18,13 @@ import {
 } from "./components/gamenames/Account";
 import { useRoomContext } from "./components/gamenames/Room";
 
-import type { GameId } from "./components/games/gameCatalog";
-import type { Variant } from "./components/games/chinchon/model";
+import type { GameOption } from "./components/games/gameCatalog";
 
 type ChinchonRoomCreateConnectingProps = {
     navigateBack: () => void;
     route: (page: string) => void;
-    gameId: GameId;
-    onGame: (id: GameId) => void;
-    variant: Variant;
-    onVariant: (variant: Variant) => void;
+    option: GameOption;
+    onGame: (option: GameOption) => void;
 };
 const ChinchonRoomCreateConnecting: Component<
     ChinchonRoomCreateConnectingProps
@@ -71,10 +68,8 @@ const ChinchonRoomCreateConnecting: Component<
                 })),
                 networkNotice: networkNotice(),
                 onStart: stopRoom,
-                gameId: props.gameId,
+                option: props.option,
                 onGame: props.onGame,
-                variant: props.variant,
-                onVariant: props.onVariant,
             }}
         />
     );

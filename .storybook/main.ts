@@ -5,6 +5,16 @@ import { defineMain } from "storybook-solidjs-vite/node";
 
 export default defineMain({
     stories: ["../stories/**/*.stories.tsx"],
+    storySorts: [
+        {
+            order: [
+                "Componentes",
+                "Baraja",
+                "Pantallas",
+                ["Chinchón", "Cinquillo", "Los Seises", "Última", "*"],
+            ],
+        },
+    ],
     addons: ["@storybook/addon-vitest"],
     framework: {
         name: "storybook-solidjs-vite",

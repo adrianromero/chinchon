@@ -1,6 +1,9 @@
 // Copyright (c) 2026 Adrián Romero
 // SPDX-License-Identifier: MIT
 
+import { canPlay, changesSuit } from "../src/components/games/ultima/model";
+import { parseView as ultimaView } from "../src/components/games/ultima/protocol";
+import { cardKey } from "../src/components/cards/spanishDeck";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { render } from "solid-js/web";
 import { type JSX } from "solid-js";
@@ -10,6 +13,8 @@ import { createGame } from "../src/components/games/chinchon/engine";
 import { cinquillo, seises } from "../src/components/games/cinquillo/engine";
 import {
     parseGameView,
+    gameOptions,
+    games,
     validateGameAction,
 } from "../src/components/games/gameCatalog";
 import {
@@ -455,5 +460,48 @@ it.each([
             expect(view.winner).toBeTruthy();
             expect(view.remainingHands).toEqual(hands);
         }
+    },
+);
+
+it.each(gameOptions.filter(o => o.gameId === "ultima"))(
+    "recupera la mano privada de $label al reconectar",
+    ({ value, Engine }) => {
+        const h = host(value, {
+            playerCounts: games.ultima.playerCounts,
+            validateAction: games.ultima.validateAction,
+            engine: () => <Engine />,
+        });
+        const g = guest(value, true);
+        h.host.stopRoom();
+        const mine = ultimaView(h.player.playerMessage().payload)!;
+        const before = ultimaView(g.player.playerMessage().payload)!;
+        expect(mine.self).not.toBe(before.self);
+        expect(new Set([...mine.hand, ...before.hand].map(cardKey)).size).toBe(
+            14,
+        );
+        g.socket.active = false;
+        g.socket.events.offline();
+        const card = mine.hand.find(c => canPlay(c, mine.top, mine.suit));
+        h.player.playerDispatch(
+            card
+                ? {
+                      type: "play",
+                      card,
+                      revision: 0,
+                      ...(changesSuit(card) ? { suit: "oros" } : {}),
+                  }
+                : { type: "draw", revision: 0 },
+        );
+        expect(ultimaView(g.player.playerMessage().payload)?.revision).toBe(0);
+        g.socket.active = true;
+        g.socket.events.online();
+        const restored = ultimaView(g.player.playerMessage().payload)!;
+        expect(restored).toMatchObject({
+            revision: 1,
+            self: before.self,
+            hand: before.hand,
+            variant: before.variant,
+        });
+        expect(restored).not.toHaveProperty("remainingHands");
     },
 );

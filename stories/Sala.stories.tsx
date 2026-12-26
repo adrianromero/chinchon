@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: MIT
 
 import { createSignal } from "solid-js";
-import type { Variant } from "../src/components/games/chinchon/model";
-import type { GameId } from "../src/components/games/gameCatalog";
+import {
+    gameOptions,
+    type GameOption,
+} from "../src/components/games/gameCatalog";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { expect, fn } from "storybook/test";
 import RoomLobby from "../src/components/RoomLobby";
@@ -11,10 +13,8 @@ import RoomLobby from "../src/components/RoomLobby";
 const player = { id: "host", account: { name: "Lola", avatar: 2 } };
 const guest = { id: "guest", account: { name: "Trotacartas", avatar: 18 } };
 const hostSettings = {
-    gameId: "chinchon",
+    option: gameOptions[0],
     onGame: fn(),
-    variant: "classic",
-    onVariant: fn(),
 } as const;
 
 const meta = {
@@ -29,11 +29,8 @@ const meta = {
         onBack: fn(),
     },
     render: args => {
-        const [gameId, setGameId] = createSignal<GameId>(
-            args.host?.gameId ?? "chinchon",
-        );
-        const [variant, setVariant] = createSignal<Variant>(
-            args.host?.variant ?? "classic",
+        const [option, setOption] = createSignal<GameOption>(
+            args.host?.option ?? gameOptions[0],
         );
         return (
             <RoomLobby
@@ -41,10 +38,8 @@ const meta = {
                 host={
                     args.host && {
                         ...args.host,
-                        gameId: gameId(),
-                        onGame: setGameId,
-                        variant: variant(),
-                        onVariant: setVariant,
+                        option: option(),
+                        onGame: setOption,
                     }
                 }
             />
@@ -108,6 +103,9 @@ export const ListaParaEmpezar: Story = {
             "Chinchón 48 Cartas",
             "Cinquillo",
             "Los Seises",
+            "Última Clásico",
+            "Última Con Comodines",
+            "Última Doble Baraja",
         ]);
         await expect(game).toHaveValue("chinchon-classic");
         await userEvent.selectOptions(game, "chinchon-quick");

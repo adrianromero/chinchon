@@ -17,14 +17,17 @@ export default defineConfig({
             workbox: {
                 skipWaiting: true,
                 clientsClaim: true,
-                navigateFallbackDenylist: [/^\/(?:[^/?]+\/)*storybook(?:[/?]|$)/],
+                navigateFallbackDenylist: [
+                    /^\/(?:[^/?]+\/)*storybook(?:[/?]|$)/,
+                ],
                 globPatterns: ["**/*.{js,css,html,ico,png,ttf,webp,svg}"],
                 maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
             },
             manifest: {
                 name: "Chinchón y más",
                 short_name: "Chinchón",
-                description: "Chinchón, Cinquillo y Los Seises con baraja española",
+                description:
+                    "Chinchón, Cinquillo, Los Seises y Última con baraja española",
                 lang: "es",
                 theme_color: "#ffffff",
                 background_color: "#ffffff",

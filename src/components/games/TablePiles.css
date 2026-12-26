@@ -1,0 +1,96 @@
+/* Copyright (C) 2026 Adrián Romero. SPDX-License-Identifier: MIT */
+
+.table-piles {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 12px;
+}
+.table-pile {
+    width: clamp(55px, min(22%, 14dvh), 93px);
+    appearance: none;
+    color: #fff7dd;
+    font: inherit;
+    background: none;
+    border: 0;
+    border-radius: 7px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    touch-action: manipulation;
+}
+.table-pile:not(:disabled) {
+    cursor: pointer;
+}
+.table-pile:focus-visible {
+    outline: 3px solid #177bce;
+    outline-offset: 3px;
+}
+.table-deck,
+.table-discard {
+    width: 100%;
+    aspect-ratio: var(--playing-card-ratio);
+    border-radius: 8%;
+}
+.table-deck {
+    transform: rotate(-4deg);
+    box-shadow:
+        1px 2px 0 #b8a892,
+        2px 4px 0 #635d52,
+        4px 6px 5px #152b2666;
+}
+.table-deck:empty,
+.table-discard:empty {
+    outline: 1px dashed #fff8cc6b;
+    outline-offset: -2px;
+    background: #152f273b;
+    box-shadow: none;
+}
+.table-pile > span {
+    font-size: 0.73rem;
+    padding: 5px 8px 4px;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    white-space: nowrap;
+}
+.table-pile:not(:disabled) > span {
+    border-color: #e9e2bb99;
+    background: #173c30;
+}
+.table-pile b {
+    margin-inline-start: 2px;
+    font-family: Sono, system-ui, sans-serif;
+    font-size: 0.63rem;
+}
+
+@media (hover: hover) {
+    .table-pile:not(:disabled):hover > span {
+        background: #0c3025;
+        border-color: #fff7dd;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .table-deck-refilling {
+        animation: table-stock-refill var(--motion-travel) var(--motion-out)
+            both;
+    }
+}
+
+@keyframes table-stock-refill {
+    from,
+    60% {
+        opacity: 0.55;
+        scale: 0.86;
+    }
+    87% {
+        opacity: 1;
+        scale: 1.05;
+    }
+    to {
+        scale: 1;
+    }
+}

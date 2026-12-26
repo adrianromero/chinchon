@@ -340,6 +340,21 @@ export const scenes = {
             await waitFor(() =>
                 expect(canvas.getByText(/^Turno de /)).toBeVisible(),
             );
+            const readOrder = () =>
+                [
+                    ...canvasElement.querySelectorAll(
+                        ".table-hand-cards .table-card",
+                    ),
+                ].map(card => card.getAttribute("aria-label"));
+            const bySuit = readOrder();
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Ordenar por número" }),
+            );
+            await expect(readOrder()).not.toEqual(bySuit);
+            await userEvent.click(
+                canvas.getByRole("button", { name: "Ordenar por palo" }),
+            );
+            await expect(readOrder()).toEqual(bySuit);
             await userEvent.click(
                 canvas.getByRole("button", { name: "Reiniciar escena" }),
             );

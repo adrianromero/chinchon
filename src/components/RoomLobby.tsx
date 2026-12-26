@@ -2,11 +2,15 @@
 // SPDX-License-Identifier: MIT
 
 import ChevronDown from "lucide-solid/icons/chevron-down";
-import { batch, createUniqueId, For, Show } from "solid-js";
+import { createUniqueId, For, Show } from "solid-js";
 import ChinchonRoomStatusConnecting from "../ChinchonRoomStatusConnecting";
 import Button from "./Button";
-import { games, isGameId, type GameId } from "./games/gameCatalog";
-import { isVariant, variants, type Variant } from "./games/chinchon/model";
+import {
+    games,
+    gameOptions,
+    type GameOption,
+    type GameId,
+} from "./games/gameCatalog";
 import type { Account } from "./gamenames/Account";
 import Player from "./Player";
 import Players, { type ComponentPlayer } from "./Players";
@@ -22,33 +26,12 @@ type RoomLobbyProps = {
     onBack: () => void;
     host?: {
         players: ComponentPlayer[];
-        gameId: GameId;
-        onGame: (id: GameId) => void;
+        option: GameOption;
+        onGame: (option: GameOption) => void;
         networkNotice: string;
         onStart: () => void;
-        variant: Variant;
-        onVariant: (variant: Variant) => void;
     };
 };
-
-const gameOptions = [
-    ...Object.keys(variants)
-        .filter(isVariant)
-        .map(variant => ({
-            value: variants[variant].optionId,
-            label: `${games.chinchon.label} ${variants[variant].titleSuffix}`,
-            gameId: "chinchon" as const,
-            variant,
-        })),
-    ...Object.keys(games)
-        .filter(isGameId)
-        .filter(id => id !== "chinchon")
-        .map(gameId => ({
-            value: gameId,
-            label: games[gameId].label,
-            gameId,
-        })),
-];
 
 export default function RoomLobby(props: RoomLobbyProps) {
     const gameSelectId = createUniqueId();
@@ -66,7 +49,7 @@ export default function RoomLobby(props: RoomLobbyProps) {
                         <Button
                             disabled={
                                 props.status !== "CONNECTED" ||
-                                !playerCounts(host().gameId).includes(
+                                !playerCounts(host().option.gameId).includes(
                                     host().players.length,
                                 ) ||
                                 !!host().networkNotice
@@ -97,7 +80,7 @@ export default function RoomLobby(props: RoomLobbyProps) {
             </div>
             <Show when={props.host}>
                 {host => {
-                    const counts = () => playerCounts(host().gameId);
+                    const counts = () => playerCounts(host().option.gameId);
                     const canSelectGame = (id: GameId) =>
                         host().players.length <= Math.max(...playerCounts(id));
                     return (
@@ -117,11 +100,7 @@ export default function RoomLobby(props: RoomLobbyProps) {
                                 <select
                                     class="chinchoncommons-input"
                                     id={gameSelectId}
-                                    value={
-                                        host().gameId === "chinchon"
-                                            ? variants[host().variant].optionId
-                                            : host().gameId
-                                    }
+                                    value={host().option.value}
                                     disabled={
                                         props.status === "CONNECTED-READY"
                                     }
@@ -135,13 +114,7 @@ export default function RoomLobby(props: RoomLobbyProps) {
                                             !canSelectGame(option.gameId)
                                         )
                                             return;
-                                        batch(() => {
-                                            if (option.gameId === "chinchon")
-                                                host().onVariant(
-                                                    option.variant,
-                                                );
-                                            host().onGame(option.gameId);
-                                        });
+                                        host().onGame(option);
                                     }}
                                 >
                                     <For each={gameOptions}>

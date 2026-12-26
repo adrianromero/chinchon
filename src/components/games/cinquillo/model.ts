@@ -2,6 +2,7 @@ import { ranks, suits } from "../../cards/spanishDeck";
 import type { Account } from "../../gamenames/Account";
 
 export type Card = {
+    deck: 0;
     suit: (typeof suits)[number];
     rank: (typeof ranks)[number];
 };

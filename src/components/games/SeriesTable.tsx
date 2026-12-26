@@ -15,13 +15,11 @@ import PlayingCard, { cardName } from "../cards/PlayingCard";
 import { ranks, suitedDeck, suits } from "../cards/spanishDeck";
 import GameContainer from "./GameContainer";
 import TableRoster from "./TableRoster";
+import { createHandOrder, HandOrderButton } from "./TableHandOrder";
 import TableFelt from "./TableFelt";
 import TableCardFlight from "./TableCardFlight";
+import EmptyHandResults from "./EmptyHandResults";
 import TableResultCards from "./TableResultCards";
-import TableResultHands from "./TableResultHands";
-import AnimatedOverlay from "../overlays/AnimatedOverlay";
-import { victoryFireworks } from "../overlays/victoryFireworks";
-import { defeatStamps } from "../overlays/defeatStamps";
 import { cardKey, createTableMotion, handAnchor } from "./tableMotion";
 import { seriesGames, type Series, type View } from "./cinquillo/model";
 import { seriesAnchor, seriesTransition } from "./cinquillo/tableMotion";
@@ -66,6 +64,7 @@ function SeriesBoard(props: {
                                 <For each={seriesExtremes(props.series[suit])}>
                                     {(rank, position) => {
                                         const anchor = seriesAnchor({
+                                            deck: 0,
                                             suit,
                                             rank,
                                         });
@@ -106,31 +105,8 @@ function SeriesBoard(props: {
 }
 
 function SeriesResults(props: { view: View; onRestart: () => void }) {
-    const winner = () =>
-        props.view.players.find(player => player.id === props.view.winner);
     return (
-        <section class="table-results series-results table-result-enter">
-            <div class="table-result-heading table-result-highlight">
-                <div role="status">
-                    <h2>Victoria de {winner()?.account.name}</h2>
-                    <p>Ha colocado todas sus cartas.</p>
-                </div>
-                <AnimatedOverlay
-                    animation={
-                        props.view.self === props.view.winner
-                            ? victoryFireworks
-                            : defeatStamps
-                    }
-                />
-                <Show
-                    when={props.view.self === props.view.host}
-                    fallback={<p>El anfitrión puede iniciar otro juego.</p>}
-                >
-                    <Button onClick={props.onRestart}>
-                        Iniciar nuevo juego
-                    </Button>
-                </Show>
-            </div>
+        <EmptyHandResults {...props}>
             <ul
                 class="table-hand-result series-result-board"
                 aria-label="Cartas en la mesa"
@@ -146,45 +122,28 @@ function SeriesResults(props: { view: View; onRestart: () => void }) {
                                 <TableResultCards
                                     cards={seriesExtremes(
                                         props.view.series[suit],
-                                    ).map(rank => ({ suit, rank }))}
+                                    ).map(rank => ({
+                                        deck: 0 as const,
+                                        suit,
+                                        rank,
+                                    }))}
                                 />
                             </Show>
                         </li>
                     )}
                 </For>
             </ul>
-            <Show when={props.view.remainingHands}>
-                {hands => (
-                    <TableResultHands title="Cartas restantes">
-                        <For each={props.view.players}>
-                            {(player, index) => (
-                                <section class="table-hand-result">
-                                    <h4>{player.account.name}</h4>
-                                    <Show
-                                        when={player.count}
-                                        fallback={<p>Sin cartas</p>}
-                                    >
-                                        <TableResultCards
-                                            cards={hands()[index()]}
-                                        />
-                                    </Show>
-                                </section>
-                            )}
-                        </For>
-                    </TableResultHands>
-                )}
-            </Show>
-        </section>
+        </EmptyHandResults>
     );
 }
-
 export default function SeriesTable(props: { navigateBack: () => void }) {
     const { playerMessage, playerDispatch, networkNotice } = useCommPlayer();
     const received = createMemo(() => parseSeriesView(playerMessage().payload));
     const motion = createTableMotion(received, networkNotice, seriesTransition);
     const { view } = motion;
-    const hand = createMemo(() =>
-        (view()?.hand ?? []).map(card => cardsByKey.get(cardKey(card))!),
+    const order = createHandOrder(
+        () => (view()?.hand ?? []).map(card => cardsByKey.get(cardKey(card))!),
+        motion.reorderHand,
     );
     const playable = createMemo(() => new Set(view()?.playable.map(cardKey)));
     const [passed, setPassed] = createSignal<string>();
@@ -280,11 +239,17 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                         />
                                     </TableFelt>
                                     <Show
-                                        when={!game().winner || hand().length}
+                                        when={
+                                            !game().winner ||
+                                            order.cards().length
+                                        }
                                     >
                                         <section class="table-hand">
                                             <header>
                                                 <h2>Tu mano</h2>
+                                                <HandOrderButton
+                                                    order={order}
+                                                />
                                             </header>
                                             <div
                                                 class="table-hand-cards"
@@ -293,7 +258,7 @@ export default function SeriesTable(props: { navigateBack: () => void }) {
                                                         motion.dealing(),
                                                 }}
                                             >
-                                                <For each={hand()}>
+                                                <For each={order.cards()}>
                                                     {(card, position) => (
                                                         <Button
                                                             variant="card"

@@ -1,8 +1,7 @@
+import { isCard } from "../../cards/spanishDeck";
 import { isRecord, parseAccount } from "../../../commons/validation";
 import {
-    fullRanks,
     isVariant,
-    suits,
     variants,
     type Card,
     type Action,
@@ -17,16 +16,7 @@ const hasExactFields = (value: Record<string, unknown>, fields: string[]) =>
     Object.keys(value).length === fields.length &&
     fields.every(field => Object.hasOwn(value, field));
 
-function card(v: unknown): v is Card {
-    if (!isRecord(v)) return false;
-    if (hasExactFields(v, ["joker"])) return v.joker === 1 || v.joker === 2;
-    return (
-        hasExactFields(v, ["suit", "rank"]) &&
-        suits.some(s => s === v.suit) &&
-        fullRanks.some(r => r === v.rank)
-    );
-}
-
+const card = (v: unknown): v is Card => isCard(v) && v.deck === 0;
 export function isAction(v: unknown): v is Action {
     if (!isRecord(v) || !uint(v.revision)) return false;
     switch (v.type) {

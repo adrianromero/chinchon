@@ -1,4 +1,4 @@
-import { suitedDeck, suits } from "../../cards/spanishDeck";
+import { buildDeck, suits } from "../../cards/spanishDeck";
 import { variants, type Card, type SuitedCard, type Variant } from "./model";
 
 function position(card: SuitedCard, variant: Variant) {
@@ -10,10 +10,7 @@ const value = (card: Card, variant: Variant) =>
     card.joker ? 10 : position(card, variant) + 1;
 
 export function deck(variant: Variant = "classic"): Card[] {
-    const { ranks, jokers } = variants[variant];
-    const cards: Card[] = suitedDeck(ranks);
-    if (jokers) cards.push({ joker: 1 }, { joker: 2 });
-    return cards;
+    return buildDeck(variants[variant]);
 }
 
 export function isRun(cards: Card[], variant: Variant = "classic"): boolean {

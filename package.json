@@ -1,7 +1,7 @@
 {
     "name": "chinchon",
     "version": "0.0.0",
-    "description": "Chinchón y más — Chinchón, Cinquillo y Los Seises con MQTT",
+    "description": "Chinchón y más — Chinchón, Cinquillo, Los Seises y Última con MQTT",
     "type": "module",
     "packageManager": "npm@11.21.2",
     "engines": {

@@ -13,12 +13,16 @@ import {
 
 it("mantiene las ilustraciones, el índice y la cantidad de motivos al cambiar el descarte", () => {
     const target = document.createElement("div");
-    const [card, setCard] = createSignal<Card>({ suit: "oros", rank: 1 });
+    const [card, setCard] = createSignal<Card>({
+        deck: 0,
+        suit: "oros",
+        rank: 1,
+    });
     const dispose = render(() => <PlayingCard {...card()} />, target);
     try {
         for (const suit of suits) {
             for (const rank of [...ranks, 8, 9] as const) {
-                setCard({ suit, rank });
+                setCard({ deck: 0 as const, suit, rank });
                 expect(target.querySelectorAll("text")).toHaveLength(1);
                 expect(target.querySelector("text")?.textContent).toBe(
                     String(rank),
@@ -62,7 +66,7 @@ it("mantiene el reverso oculto al alternarlo con una cara", () => {
             <PlayingCard
                 {...(back()
                     ? { faceDown: true as const }
-                    : { suit: "bastos" as const, rank: 12 as const })}
+                    : { deck: 0, suit: "bastos" as const, rank: 12 as const })}
             />
         ),
         target,

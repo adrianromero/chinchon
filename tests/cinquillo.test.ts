@@ -22,19 +22,19 @@ const message = (conn: string, payload: Action) => ({
 
 it("abre por el cinco de oros y sigue los índices impresos de una baraja de 40", () => {
     const series: Series = { oros: [], copas: [], espadas: [], bastos: [] };
-    expect(canPlay({ suit: "copas", rank: 5 }, series)).toBe(false);
-    expect(canPlay({ suit: "oros", rank: 5 }, series)).toBe(true);
+    expect(canPlay({ deck: 0, suit: "copas", rank: 5 }, series)).toBe(false);
+    expect(canPlay({ deck: 0, suit: "oros", rank: 5 }, series)).toBe(true);
     series.oros = [5, 6, 7];
-    expect(canPlay({ suit: "oros", rank: 10 }, series)).toBe(true);
-    expect(canPlay({ suit: "oros", rank: 11 }, series)).toBe(false);
-    expect(canPlay({ suit: "oros", rank: 4 }, series)).toBe(true);
-    expect(canPlay({ suit: "copas", rank: 5 }, series)).toBe(true);
+    expect(canPlay({ deck: 0, suit: "oros", rank: 10 }, series)).toBe(true);
+    expect(canPlay({ deck: 0, suit: "oros", rank: 11 }, series)).toBe(false);
+    expect(canPlay({ deck: 0, suit: "oros", rank: 4 }, series)).toBe(true);
+    expect(canPlay({ deck: 0, suit: "copas", rank: 5 }, series)).toBe(true);
 });
 
 it("rechaza acciones fuera de turno, pases indebidos y revisiones antiguas", () => {
     const state = cinquillo.init(players);
     const conn = state.seats[state.current].id;
-    const card = { suit: "oros", rank: 5 } as const;
+    const card = { deck: 0, suit: "oros", rank: 5 } as const;
     expect(
         cinquillo.next(state, message(conn, { type: "pass", revision: 0 })),
     ).toBe(state);
@@ -136,8 +136,8 @@ it.each([
 
 it("en Los Seises da prioridad a oros solo en la respuesta a la apertura", () => {
     const series: Series = { oros: [6], copas: [], espadas: [], bastos: [] };
-    const nextInOros = { suit: "oros", rank: 7 } as const;
-    const anotherSix = { suit: "copas", rank: 6 } as const;
+    const nextInOros = { deck: 0, suit: "oros", rank: 7 } as const;
+    const anotherSix = { deck: 0, suit: "copas", rank: 6 } as const;
     expect(
         playableCards([nextInOros, anotherSix], series, "seises", true),
     ).toEqual([nextInOros]);

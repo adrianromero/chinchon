@@ -10,5 +10,5 @@ El título de portada se ilustró a partir del rótulo de la versión anterior. 
 - `assets/design/chinchon-icon.png` contiene la ilustración del as de oros en un lienzo cuadrado transparente.
 - `npm run generate-pwa-assets` lee ese PNG y genera el favicon y los iconos de instalación en `public/`.
 - En el icono de inicio de iOS, el as ocupa aproximadamente el 93 % de la altura para aprovechar el espacio y dejar un pequeño margen junto al borde.
-- La barra de la mesa muestra el logo de Chinchón, [Cinquillo](../../public/images/logos/cinquillo-clasico.webp) o [Los Seises](../../public/images/logos/los-seises-clasico.webp), según el juego, a la misma altura.
-- En la mesa de Chinchón, el logo y el texto a su derecha forman el nombre del juego en el encabezado.
+- La barra de la mesa muestra el logo de Chinchón, [Cinquillo](../../public/images/logos/cinquillo-clasico.webp), [Los Seises](../../public/images/logos/los-seises-clasico.webp) o [Última](../../public/images/logos/ultima-clasico.webp), según el juego, a la misma altura.
+- En las mesas de Chinchón y Última, el logo y el texto a su derecha forman el nombre del juego en el encabezado.

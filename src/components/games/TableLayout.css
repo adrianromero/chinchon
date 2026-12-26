@@ -237,3 +237,29 @@
     outline: 2px solid var(--primary);
     outline-offset: -2px;
 }
+
+.table-card-chosen {
+    transform: translateY(-4px);
+}
+.table-card-chosen .playing-card > svg {
+    overflow: visible;
+}
+.table-card-chosen .playing-card-frame {
+    stroke: var(--primary);
+    stroke-width: 4px;
+    vector-effect: non-scaling-stroke;
+}
+.empty-hand-results .table-result-grid {
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+}
+
+.empty-hand-results .table-result-grid .table-hand-result {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.empty-hand-results .table-result-grid .table-result-cards {
+    flex-wrap: wrap;
+}

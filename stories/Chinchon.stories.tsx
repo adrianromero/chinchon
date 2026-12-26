@@ -39,14 +39,14 @@ const accounts = [
     { name: "Mirlitón", avatar: 32 },
 ];
 const closingHand: Card[] = [
-    { suit: "oros", rank: 5 },
-    { suit: "oros", rank: 6 },
-    { suit: "oros", rank: 7 },
-    { suit: "copas", rank: 10 },
-    { suit: "copas", rank: 11 },
-    { suit: "copas", rank: 12 },
-    { suit: "bastos", rank: 2 },
-    { suit: "bastos", rank: 3 },
+    { deck: 0, suit: "oros", rank: 5 },
+    { deck: 0, suit: "oros", rank: 6 },
+    { deck: 0, suit: "oros", rank: 7 },
+    { deck: 0, suit: "copas", rank: 10 },
+    { deck: 0, suit: "copas", rank: 11 },
+    { deck: 0, suit: "copas", rank: 12 },
+    { deck: 0, suit: "bastos", rank: 2 },
+    { deck: 0, suit: "bastos", rank: 3 },
 ];
 const host = {
     conn: HOST_PLAYER,
@@ -76,12 +76,15 @@ function exampleMatch(stage: Stage, playerCount = accounts.length): Match {
     const featureCards: Card[] =
         variant === "full"
             ? [
-                  { joker: 1 },
-                  { suit: "copas", rank: 8 },
-                  { suit: "copas", rank: 9 },
+                  { deck: 0, joker: 1 },
+                  { deck: 0, suit: "copas", rank: 8 },
+                  { deck: 0, suit: "copas", rank: 9 },
               ]
             : variant === "quick"
-              ? [{ joker: 1 }, { joker: 2 }]
+              ? [
+                    { deck: 0, joker: 1 },
+                    { deck: 0, joker: 2 },
+                ]
               : [];
     const variantCards = [
         ...featureCards,

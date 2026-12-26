@@ -10,7 +10,10 @@ Ejecuta `npm run storybook` y abre [el catálogo local](http://localhost:6006/).
 | Chinchón | [Robar](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--robar), descarte, cierre, recuento, resultado y reconexión. |
 | Cinquillo | [Abrir](http://localhost:6006/?path=/story/pantallas-cinquillo--abrir) con el cinco de oros, [colocar una carta](http://localhost:6006/?path=/story/pantallas-cinquillo--colocar-carta), [pasar](http://localhost:6006/?path=/story/pantallas-cinquillo--pasar) y [resultado final](http://localhost:6006/?path=/story/pantallas-cinquillo--resultado-final). |
 | Los Seises | [Abrir](http://localhost:6006/?path=/story/pantallas-los-seises--abrir) con cinco jugadores o [con cuatro](http://localhost:6006/?path=/story/pantallas-los-seises--abrir-con-cuatro), [primera respuesta](http://localhost:6006/?path=/story/pantallas-los-seises--primera-respuesta) y los estados de turno y final de partida. |
+| Última | [Reparto](http://localhost:6006/?path=/story/pantallas-%C3%BAltima--reparto), [elegir palo](http://localhost:6006/?path=/story/pantallas-%C3%BAltima--elegir-palo), [doble baraja](http://localhost:6006/?path=/story/pantallas-%C3%BAltima--doble), robo normal y forzoso, aviso, victoria, sentido inverso y reconexión. |
 | Baraja | [Baraja completa](http://localhost:6006/?path=/story/baraja--completa), con las 48 cartas de los cuatro palos, tres comodines y el reverso. |
+
+Cuando aparezca **Reiniciar escena** en una historia de Última, pulsa el botón para recuperar el reparto y el turno iniciales. En **Resultado Final**, pulsa **Iniciar nuevo juego** para repartir otra vez. **Jugar Carta** se activa al seleccionar una carta válida y, cuando corresponde, elegir palo.
 
 En **Componentes → Barra de jugadores** puedes comparar [Mi turno](http://localhost:6006/?path=/story/componentes-barra-de-jugadores--mi-turno), [Turno de otro jugador](http://localhost:6006/?path=/story/componentes-barra-de-jugadores--turno-de-otro-jugador) y [Mi asiento eliminado](http://localhost:6006/?path=/story/componentes-barra-de-jugadores--mi-asiento-eliminado). La silueta dorada identifica tu asiento y el borde verde indica el turno. El fondo gris y el avatar en blanco y negro indican eliminación. Si tu asiento queda eliminado, conserva la silueta dorada.
 
@@ -39,11 +42,11 @@ En [Lista para empezar](http://localhost:6006/?path=/story/pantallas-sala-de-jue
 | [Reponer el mazo](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--reponer-el-mazo) | Roba la última carta y descarta para ver cómo se repone el mazo. |
 | [Reconexión](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--reconectando) | Alterna entre simular la reconexión y recuperarla para ver entrar y salir el aviso. |
 
-Las escenas de Cinquillo y Los Seises usan un reparto fijo y el motor de cada juego. **Abrir** muestra la entrada escalonada de la mano y el vuelo de la primera carta. Pulsa **Reiniciar escena** para repetir el reparto. **Colocar carta** y **Prolongar por arriba** muestran la llegada a los dos extremos de una serie. En **Jugada remota** y **Última carta remota**, pulsa **Simular carta remota** para ver el vuelo desde el avatar. **Pasar** muestra quién pasa junto al aviso del turno siguiente. En **Última carta** y **Última carta remota**, la victoria aparece después de que aterrice la carta. En **Resultado final**, pulsa **Iniciar nuevo juego** para repetir el reparto.
+Las escenas de Cinquillo y Los Seises usan un reparto fijo y el motor de cada juego. **Abrir** muestra la entrada escalonada de la mano y el vuelo de la primera carta. Pulsa **Reiniciar escena** para repetir el reparto. **Colocar carta** y **Prolongar por arriba** muestran la llegada a los dos extremos de una serie. En **Jugada remota** y **Última remota**, pulsa **Simular carta remota** para ver el vuelo desde el avatar. **Pasar** muestra quién pasa junto al aviso del turno siguiente. En **Última** y **Última remota**, la victoria aparece después de que aterrice la carta. En **Resultado final**, pulsa **Iniciar nuevo juego** para repetir el reparto.
 
 Usa **Reiniciar escena** para repetir las jugadas. También puedes activar la preferencia de movimiento reducido del sistema o emularla en el navegador para comparar el resultado.
 
-En Chinchón, **Resultado final** y [Resultado final · Derrota](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--resultado-final-derrota) muestran el mismo resultado desde dos asientos. En Cinquillo y Los Seises, **Última carta** muestra los fuegos y **Última carta remota** muestra los sellos al simular la jugada.
+En Chinchón, **Resultado final** y [Resultado final · Derrota](http://localhost:6006/?path=/story/pantallas-chinch%C3%B3n--resultado-final-derrota) muestran el mismo resultado desde dos asientos. En Cinquillo y Los Seises, **Última** muestra los fuegos y **Última remota** muestra los sellos al simular la jugada.
 
 ## Probar las historias
 

@@ -4,10 +4,10 @@
 import Button from "../Button";
 import { For, Show, createMemo, createSignal } from "solid-js";
 import { useCommPlayer } from "../../gamecomm/CommContextHooks";
-import PlayingCard, { cardName } from "../cards/PlayingCard";
+import TablePiles, { cardLabel } from "./TablePiles";
+import PlayingCard from "../cards/PlayingCard";
 import {
     sameCard,
-    suits,
     variants,
     type Card,
     type RoundHand,
@@ -15,6 +15,7 @@ import {
 } from "./chinchon/model";
 import GameContainer from "./GameContainer";
 import TableRoster from "./TableRoster";
+import { createHandOrder, HandOrderButton } from "./TableHandOrder";
 import TableFelt from "./TableFelt";
 import TableCardFlight from "./TableCardFlight";
 import TableResultCards from "./TableResultCards";
@@ -30,8 +31,6 @@ import "./TableLayout.css";
 import "./ChinchonTable.css";
 
 const cardsByKey = new Map(deck("full").map(card => [cardKey(card), card]));
-const cardLabel = (card: Card) =>
-    card.joker ? `Comodín ${card.joker}` : cardName(card.suit, card.rank);
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 const playerName = (view: TableView, id: string | null) =>
     view.players.find(p => p.id === id)?.account.name ?? "Jugador";
@@ -157,18 +156,9 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
         revision: number;
         card: Card;
     }>();
-    const [sortByRank, setSortByRank] = createSignal(false);
-
-    const cards = createMemo(() =>
-        (view()?.hand ?? [])
-            .map(card => cardsByKey.get(cardKey(card))!)
-            .sort((a, b) => {
-                if (a.joker || b.joker) return (a.joker ?? 0) - (b.joker ?? 0);
-                const suitOrder = suits.indexOf(a.suit) - suits.indexOf(b.suit);
-                return sortByRank()
-                    ? a.rank - b.rank || suitOrder
-                    : suitOrder || a.rank - b.rank;
-            }),
+    const order = createHandOrder(
+        () => (view()?.hand ?? []).map(card => cardsByKey.get(cardKey(card))!),
+        motion.reorderHand,
     );
     const selected = () =>
         selection()?.revision === view()?.revision
@@ -266,62 +256,25 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                     </>
                                 }
                             >
-                                <div class="table-piles">
-                                    <button
-                                        class="table-pile"
-                                        aria-label="Robar del mazo"
-                                        aria-description={`${game().stockCount} cartas`}
-                                        disabled={!drawing()}
-                                        onClick={() => draw("stock")}
-                                    >
-                                        <div
-                                            class="table-deck"
-                                            data-motion-anchor="stock"
-                                            classList={{
-                                                "table-deck-refilling":
-                                                    motion.arriving(
-                                                        "discard",
-                                                    ) &&
-                                                    !!motion.transition()
-                                                        ?.refillsStock,
-                                            }}
-                                        >
-                                            <Show when={game().stockCount}>
-                                                <PlayingCard faceDown />
-                                            </Show>
-                                        </div>
-                                        <span>
-                                            Mazo <b>{game().stockCount}</b>
-                                        </span>
-                                    </button>
-                                    <button
-                                        class="table-pile"
-                                        aria-label="Robar del descarte"
-                                        aria-description={
-                                            game().top
-                                                ? cardLabel(game().top!)
-                                                : "Vacío"
-                                        }
-                                        disabled={!drawing() || !game().top}
-                                        onClick={() => draw("discard")}
-                                    >
-                                        <div
-                                            class="table-discard"
-                                            data-motion-anchor="discard"
-                                            classList={{
-                                                "table-card-in-flight":
-                                                    motion.arriving("discard"),
-                                            }}
-                                        >
-                                            <Show when={game().top}>
-                                                {top => (
-                                                    <PlayingCard {...top()} />
-                                                )}
-                                            </Show>
-                                        </div>
-                                        <span>Descarte</span>
-                                    </button>
-                                </div>
+                                <TablePiles
+                                    top={game().top}
+                                    stockCount={game().stockCount}
+                                    arriving={motion.arriving("discard")}
+                                    refilling={
+                                        motion.arriving("discard") &&
+                                        !!motion.transition()?.refillsStock
+                                    }
+                                    onStock={
+                                        drawing()
+                                            ? () => draw("stock")
+                                            : undefined
+                                    }
+                                    onDiscard={
+                                        drawing()
+                                            ? () => draw("discard")
+                                            : undefined
+                                    }
+                                />
                             </TableFelt>
                             <Show when={spectating()}>
                                 <p class="table-hint">
@@ -332,19 +285,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                             <section class="table-hand" hidden={spectating()}>
                                 <header>
                                     <h2>Tu mano</h2>
-                                    <Button
-                                        variant="secondary"
-                                        compact
-                                        onClick={() =>
-                                            motion.reorderHand(() =>
-                                                setSortByRank(value => !value),
-                                            )
-                                        }
-                                    >
-                                        {sortByRank()
-                                            ? "Ordenar por palo"
-                                            : "Ordenar por número"}
-                                    </Button>
+                                    <HandOrderButton order={order} />
                                 </header>
                                 <div
                                     class="table-hand-cards"
@@ -352,7 +293,7 @@ export default function ChinchonTable(props: { navigateBack: () => void }) {
                                         "table-hand-dealing": motion.dealing(),
                                     }}
                                 >
-                                    <For each={cards()}>
+                                    <For each={order.cards()}>
                                         {(card, position) => {
                                             const chosen = () =>
                                                 !!selected() &&

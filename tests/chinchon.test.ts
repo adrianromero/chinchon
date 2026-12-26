@@ -33,13 +33,13 @@ const players = ["Ana", "Luis", "Leo", "Mar", "Paz"].map((name, avatar) => ({
 function cards(spec: string): Card[] {
     return spec.split(" ").map(token => {
         if (token === "J1" || token === "J2")
-            return { joker: token === "J1" ? 1 : 2 };
+            return { deck: 0, joker: token === "J1" ? 1 : 2 };
         const rank = fullRanks.find(
             rank => rank === Number(token.slice(0, -1)),
         );
         const suit = suits["OCEB".indexOf(token.slice(-1))];
         if (!rank || !suit) throw Error(`Carta desconocida: ${token}`);
-        return { rank, suit };
+        return { deck: 0, rank, suit };
     });
 }
 

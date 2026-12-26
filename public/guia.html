@@ -42,6 +42,7 @@
                 <a href="#como-jugar">Chinchón</a>
                 <a href="#cinquillo">Cinquillo</a>
                 <a href="#seises">Los Seises</a>
+                <a href="#ultima">Última</a>
                 <a href="#instalacion">Instalación</a>
                 <a href="#sin-conexion">Sin conexión</a>
                 <a href="#elegir-broker">Conexión MQTT</a>
@@ -66,7 +67,7 @@
                 </div>
                 <h1>Guía de juego</h1>
                 <p>
-                    Chinchón y más reúne tres juegos de cartas de la baraja
+                    Chinchón y más reúne cuatro juegos de cartas de la baraja
                     española. Elige uno para ver cómo se juega.
                 </p>
                 <nav class="games" aria-label="Reglas por juego">
@@ -77,6 +78,7 @@
                     <a href="#seises"
                         >Los Seises<small>4 o 5 jugadores</small></a
                     >
+                    <a href="#ultima">Última<small>2 a 5 jugadores</small></a>
                 </nav>
             </header>
 
@@ -88,11 +90,11 @@
                 </li>
                 <li>
                     Tocad <strong>Configurar conexión MQTT</strong> en la
-                    portada. Introducid la misma
-                    dirección MQTT sobre WebSocket en todos los dispositivos y,
-                    si el broker las pide, las credenciales de cada persona.
-                    Pulsad <strong>Aceptar</strong> para guardar los cambios. En
-                    GitHub Pages usad una dirección que empiece por
+                    portada. Introducid la misma dirección MQTT sobre WebSocket
+                    en todos los dispositivos y, si el broker las pide, las
+                    credenciales de cada persona. Pulsad
+                    <strong>Aceptar</strong> para guardar los cambios. En GitHub
+                    Pages usad una dirección que empiece por
                     <code>wss://</code>. Si todavía no tenéis un servidor,
                     consultad
                     <a href="#elegir-broker">cómo elegir un broker</a>. El móvil
@@ -125,6 +127,13 @@
                 height="1100"
                 alt="Sala con dos jugadores, Chinchón Clásico seleccionado y el botón Comenzar disponible."
             />
+
+            <p>
+                En todos los juegos puedes alternar entre
+                <strong>Ordenar por número</strong> y
+                <strong>Ordenar por palo</strong> para cambiar el orden de tu
+                mano.
+            </p>
 
             <h2 id="como-jugar">Cómo jugar al Chinchón</h2>
             <p>
@@ -320,6 +329,99 @@
                 ver qué cartas le quedaban a cada jugador. El anfitrión puede
                 pulsar <strong>Iniciar nuevo juego</strong> para volver a jugar
                 con las mismas personas.
+            </p>
+
+            <h2 id="ultima">Cómo jugar a Última</h2>
+            <p>
+                De dos a cinco personas intentan quedarse sin cartas. En el
+                selector <strong>Juego</strong> de la sala, el anfitrión elige
+                una de estas tres opciones.
+            </p>
+            <ul>
+                <li>
+                    <strong>Última Clásico</strong> usa 40 cartas, sin ochos,
+                    nueves ni comodines.
+                </li>
+                <li>
+                    <strong>Última Con Comodines</strong> usa las 48 cartas,
+                    incluidos ochos y nueves, y dos comodines.
+                </li>
+                <li>
+                    <strong>Última Doble Baraja</strong> reúne dos barajas de 40
+                    con dos comodines cada una. Hay 84 cartas. Si tienes dos
+                    iguales, puedes jugar cualquiera de las dos.
+                </li>
+            </ul>
+            <h3>Tu turno</h3>
+            <p>
+                Cada persona recibe siete cartas. Empieza el anfitrión y se
+                juega en sentido horario. La primera carta del descarte es
+                ordinaria. El tapete indica el sentido de juego y el palo
+                activo.
+            </p>
+            <ol>
+                <li>
+                    Elige una carta del palo activo o del mismo número que la
+                    del descarte. También puedes jugar un comodín. Las cartas
+                    que no puedes jugar se atenúan.
+                </li>
+                <li>
+                    Si eliges una sota o un comodín, toca uno de los cuatro ases
+                    para indicar el siguiente palo. Puedes cambiar de elección
+                    antes de pulsar <strong>Jugar Carta</strong>.
+                </li>
+                <li>
+                    Si tienes una jugada válida, debes jugar. Si no tienes
+                    jugada, pulsa
+                    <strong>Robar una carta</strong> o toca el mazo. El turno
+                    pasa a la siguiente persona aunque puedas jugar la carta
+                    robada.
+                </li>
+            </ol>
+            <img
+                src="./images/mesa-ultima.webp"
+                width="1680"
+                height="1428"
+                alt="Última Clásico. Sobre el cinco de copas, Lola puede jugar el seis de copas o el cinco de espadas."
+            />
+            <h3>Cartas especiales</h3>
+            <ul>
+                <li>
+                    El <strong>as</strong> salta a la siguiente persona. Si sois
+                    dos, vuelves a jugar.
+                </li>
+                <li>
+                    El <strong>dos</strong> obliga a la siguiente persona a
+                    pulsar <strong>Robar 2 y pasar</strong>. No se puede
+                    responder con otro dos.
+                </li>
+                <li>
+                    La <strong>sota</strong> permite elegir palo. Para jugarla
+                    debe coincidir con el palo activo o con otra sota.
+                </li>
+                <li>
+                    El <strong>caballo</strong> invierte el sentido. Si sois
+                    dos, juega la otra persona.
+                </li>
+                <li>
+                    El <strong>comodín</strong> se puede jugar sobre cualquier
+                    carta y permite elegir palo. Después se juega ese palo u
+                    otro comodín.
+                </li>
+            </ul>
+            <p>
+                El rey y las demás cartas no tienen efecto especial. Si se agota
+                el mazo, se barajan los descartes salvo la carta visible. Si no
+                hay suficientes cartas, robas las que queden y pasas.
+            </p>
+            <h3>Cómo termina la partida</h3>
+            <p>
+                Al jugar la penúltima carta, pulsa
+                <strong>Jugar y decir «¡Última!»</strong>. El aviso aparece
+                junto a tu avatar. Gana quien se queda sin cartas, aunque
+                termine con una carta especial. La partida acaba de inmediato.
+                Podéis consultar las manos restantes y el anfitrión puede pulsar
+                <strong>Iniciar nuevo juego</strong> con la misma variante.
             </p>
 
             <h2 id="instalacion">Instala Chinchón y más como aplicación</h2>

@@ -7,13 +7,11 @@ SPDX-License-Identifier: MIT
 import { createSignal, Show, type Component } from "solid-js";
 
 import { Dynamic } from "solid-js/web";
-import { games, type GameId } from "./components/games/gameCatalog";
+import { games, gameOptions } from "./components/games/gameCatalog";
 import CommGameProvider from "./gamecomm/CommGameProvider";
 import ChinchonRoomCreateConnecting from "./ChinchonRoomCreateConnecting";
 
 import { changeScreen } from "./components/ScreenTransition";
-
-import type { Variant } from "./components/games/chinchon/model";
 
 type ChinchonRoomCreateProps = {
     navigateBack: () => void;
@@ -22,23 +20,20 @@ const ChinchonRoomCreate: Component<ChinchonRoomCreateProps> = ({
     navigateBack,
 }) => {
     const [page, setPage] = createSignal("connecting");
-    const [variant, setVariant] = createSignal<Variant>("classic");
-    const [gameId, setGameId] = createSignal<GameId>("chinchon");
-    const game = () => games[gameId()];
+    const [option, setOption] = createSignal(gameOptions[0]);
+    const game = () => games[option().gameId];
 
     return (
         <CommGameProvider
             validateAction={value => game().validateAction(value)}
             playerCounts={game().playerCounts}
         >
-            <Dynamic component={game().Engine} variant={variant} />
+            <Dynamic component={option().Engine} />
             <Show when={page() === "connecting"}>
                 <ChinchonRoomCreateConnecting
                     navigateBack={navigateBack}
-                    gameId={gameId()}
-                    onGame={setGameId}
-                    variant={variant()}
-                    onVariant={setVariant}
+                    option={option()}
+                    onGame={setOption}
                     route={next => changeScreen(() => setPage(next))}
                 />
             </Show>

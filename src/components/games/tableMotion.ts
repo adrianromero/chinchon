@@ -10,11 +10,10 @@ import {
     onMount,
     type Accessor,
 } from "solid-js";
-import type { Card } from "../cards/spanishDeck";
+import { cardKey, type Card } from "../cards/spanishDeck";
 import "./TableMotion.css";
 
-export const cardKey = (card: Card) =>
-    card.joker ? `joker-${card.joker}` : `${card.suit}-${card.rank}`;
+export { cardKey };
 export const handAnchor = (card: Card) => `hand:${cardKey(card)}`;
 export const avatarAnchor = (player: string) => `avatar:${player}`;
 

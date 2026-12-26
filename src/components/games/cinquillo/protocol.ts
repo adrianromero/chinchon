@@ -1,5 +1,9 @@
 import { isRecord, parseAccount } from "../../../commons/validation";
-import { sameCard, suits } from "../../cards/spanishDeck";
+import {
+    isCard as isSpanishCard,
+    sameCard,
+    suits,
+} from "../../cards/spanishDeck";
 import {
     playableCards,
     deckRanks,
@@ -15,10 +19,7 @@ const uint = (value: unknown): value is number =>
 const isRank = (value: unknown): value is Card["rank"] =>
     deckRanks.some(rank => rank === value);
 const isCard = (value: unknown): value is Card =>
-    isRecord(value) &&
-    Object.keys(value).length === 2 &&
-    suits.some(suit => suit === value.suit) &&
-    isRank(value.rank);
+    isSpanishCard(value) && value.deck === 0 && isRank(value.rank);
 const isHand = (value: unknown, limit: number): value is Card[] =>
     Array.isArray(value) &&
     value.length <= limit &&

@@ -20,21 +20,6 @@
     max-width: 100%;
 }
 
-.series-results .table-result-grid {
-    grid-auto-rows: 1fr;
-    align-items: stretch;
-}
-
-.series-results .table-result-grid .table-hand-result {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.series-results .table-result-grid .table-result-cards {
-    flex-wrap: wrap;
-}
-
 .cinquillo-series {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

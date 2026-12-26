@@ -1,7 +1,7 @@
 # Chinchón y más
 
 <p align="center">
-  Tres juegos de cartas de la baraja española para jugar desde el móvil, la tableta o el ordenador.
+  Cuatro juegos de cartas de la baraja española para jugar desde el móvil, la tableta o el ordenador.
 </p>
 
 <p align="center">
@@ -17,6 +17,7 @@
 - **Chinchón** (2 a 5 personas). Forma grupos del mismo valor o escaleras del mismo palo y reduce los puntos de tus cartas sueltas.
 - **Cinquillo** (4 personas). Abre con el cinco de oros y completa las series de cada palo para quedarte sin cartas.
 - **Los Seises** (4 o 5 personas). Empieza con el seis de oros y amplía las series en ambos sentidos para quedarte sin cartas.
+- **Última** (2 a 5 personas). Juega por palo o número y avisa al quedarte con una carta. Elige Clásico, Con Comodines o Doble Baraja.
 
 1. Abre el juego y elige tu alias y tu avatar.
 2. En **Conexión MQTT**, configura el mismo servidor WebSocket que el resto del grupo. Si juegas desde GitHub Pages, usa una dirección `wss://`.
